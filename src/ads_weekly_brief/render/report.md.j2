@@ -1,0 +1,70 @@
+# Relatório semanal de mídia
+
+**Semana de {{ period.current_start | date }} a {{ period.current_end | date }}**, comparada com {{ period.previous_start | date }} a {{ period.previous_end | date }}.
+
+## Resumo
+
+{% for s in r.summary %}
+{{ s | md }}
+{% endfor %}
+
+## O que mudou em cada canal
+
+{% for note in r.channels %}
+### {{ note.channel | channel }}
+
+{{ note.text | md }}
+
+{% endfor %}
+## Campanhas que mais puxaram para cima
+
+{% for note in r.movers_up %}
+- **{{ note.campaign_id | campaign }}**: {{ note.text | md }}
+{% else %}
+Nenhuma campanha teve alta de receita nesta semana.
+{% endfor %}
+
+## Campanhas que mais puxaram para baixo
+
+{% for note in r.movers_down %}
+- **{{ note.campaign_id | campaign }}**: {{ note.text | md }}
+{% else %}
+Nenhuma campanha teve queda de receita nesta semana.
+{% endfor %}
+
+## Alertas
+
+{% for a in r.alerts %}
+- {{ a | md }}
+{% else %}
+Nenhum alerta disparado.
+{% endfor %}
+
+## Próximos passos
+
+{% for s in r.next_steps %}
+- {{ s | md }}
+{% endfor %}
+
+## Como este relatório foi feito
+
+- Redação: {{ writer_label }}{% if ctx.model and ctx.writer != "template" %} — modelo `{{ ctx.model }}`{% endif %}.
+{% if ctx.writer != "template" %}
+- Tentativas de envio ao validador: {{ ctx.submit_attempts }}.
+{% endif %}
+{% if ctx.fallback_reason %}
+- Motivo do template: {{ ctx.fallback_reason | md_escape }}.
+{% endif %}
+- Todo número citado vem de uma consulta SQL; o validador conferiu cada número contra os fatos citados.
+- Consultas feitas, em ordem:
+{% for s in steps %}
+  {{ loop.index }}. {{ s }}
+{% endfor %}
+
+---
+
+Gerado em {{ generated }}.
+
+{% for f in facts %}
+[^{{ f.id }}]: **{{ f.id }}** · {{ f.label | md_escape }}: {{ f.display | md_escape }} (`{{ f.source }}`)
+{% endfor %}

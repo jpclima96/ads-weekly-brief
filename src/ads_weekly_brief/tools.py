@@ -7,7 +7,10 @@ from exactly the same facts.
 
 from __future__ import annotations
 
+import functools
+import inspect
 import json
+from collections.abc import Callable
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Any
@@ -54,6 +57,7 @@ class Alert:
     campaign_id: str | None
     campaign_name: str | None
     facts: dict[str, Fact]  # role -> fact (current, previous, delta, threshold...)
+    flags: dict[str, bool] = field(default_factory=dict)  # rule results computed in SQL
 
     @property
     def fact_ids(self) -> list[str]:
@@ -66,6 +70,28 @@ class ToolCall:
     arguments: dict[str, Any]
     fact_ids: list[str]
     error: str | None = None
+
+
+def recorded(method: Callable[..., dict[str, Any]]) -> Callable[..., dict[str, Any]]:
+    """Record every tool use (by the agent or the template) with the facts it produced."""
+    signature = inspect.signature(method)
+
+    @functools.wraps(method)
+    def wrapper(self: Toolbox, *args: Any, **kwargs: Any) -> dict[str, Any]:
+        bound = signature.bind(self, *args, **kwargs)
+        bound.apply_defaults()
+        arguments = {k: v for k, v in bound.arguments.items() if k != "self"}
+        before = len(self.registry)
+        try:
+            result = method(self, *args, **kwargs)
+        except ToolInputError as exc:
+            self.calls.append(ToolCall(method.__name__, arguments, [], error=str(exc)))
+            raise
+        new_ids = [f.id for f in self.registry.all()[before:]]
+        self.calls.append(ToolCall(method.__name__, arguments, new_ids))
+        return result
+
+    return wrapper
 
 
 def _nullable(schema: dict[str, Any], description: str) -> dict[str, Any]:
@@ -328,6 +354,7 @@ class Toolbox:
 
     # -------------------------------------------------------------------- tools
 
+    @recorded
     def get_week_overview(self) -> dict[str, Any]:
         rows = self.warehouse.query("overview")
         scopes: dict[str, dict[str, Any]] = {}
@@ -342,6 +369,7 @@ class Toolbox:
             )
         return {"period": self.period_payload(), "scopes": list(scopes.values())}
 
+    @recorded
     def rank_campaigns(
         self, metric: str, direction: str, channel: str | None = None, limit: int = 3
     ) -> dict[str, Any]:
@@ -369,6 +397,7 @@ class Toolbox:
             ],
         }
 
+    @recorded
     def get_funnel_breakdown(
         self, channel: str | None = None, campaign_id: str | None = None
     ) -> dict[str, Any]:
@@ -391,6 +420,7 @@ class Toolbox:
             "metrics": [self._metric_cells(r, "funnel.sql") for r in rows],
         }
 
+    @recorded
     def get_daily_series(
         self, metric: str, channel: str | None = None, campaign_id: str | None = None
     ) -> dict[str, Any]:
@@ -470,6 +500,7 @@ class Toolbox:
             )
         return out
 
+    @recorded
     def check_conversion_reconciliation(self) -> dict[str, Any]:
         threshold = self._threshold(
             "min_capture_rate",
@@ -516,6 +547,7 @@ class Toolbox:
             **scope,
         )
 
+    @recorded
     def check_data_quality(self) -> dict[str, Any]:
         coverage = []
         for r in self.warehouse.query("coverage"):
@@ -577,6 +609,7 @@ class Toolbox:
         for r in self.warehouse.query("alerts", self.params):
             kind = r["alert_type"]
             facts: dict[str, Fact] = {}
+            flags: dict[str, bool] = {}
             if kind == "reconciliation_gap":
                 rec = next(
                     x
@@ -584,6 +617,10 @@ class Toolbox:
                     if x["channel"] == r["channel"]
                 )
                 f = self._reconciliation_facts(rec)
+                flags = {
+                    "below_threshold": rec["is_low_capture"],
+                    "dropped": rec["is_capture_drop"],
+                }
                 for role, column in (
                     ("current", "capture_current"),
                     ("previous", "capture_previous"),
@@ -646,9 +683,16 @@ class Toolbox:
                         "gasto mínimo para alertas de campanha",
                         pct=False,
                     )
-            alerts.append(Alert(kind, r["channel"], r["campaign_id"], r["campaign_name"], facts))
+            alerts.append(
+                Alert(kind, r["channel"], r["campaign_id"], r["campaign_name"], facts, flags)
+            )
         return alerts
 
+    def channels(self) -> list[str]:
+        """Channels with data in the two weeks (each needs a section in the report)."""
+        return [r["channel"] for r in self.warehouse.query("coverage")]
+
+    @recorded
     def get_alerts(self) -> dict[str, Any]:
         return {
             "alerts": [
@@ -667,7 +711,6 @@ class Toolbox:
 
     def call(self, name: str, arguments: dict[str, Any]) -> dict[str, Any]:
         """Run a tool by name (used by the agent loop). Records the call for the trace."""
-        before = len(self.registry)
         handlers = {
             "get_week_overview": lambda a: self.get_week_overview(),
             "rank_campaigns": lambda a: self.rank_campaigns(
@@ -685,14 +728,7 @@ class Toolbox:
         }
         if name not in handlers:
             raise ToolInputError(f"Ferramenta desconhecida: {name!r}.")
-        try:
-            result = handlers[name](arguments or {})
-        except ToolInputError as exc:
-            self.calls.append(ToolCall(name, dict(arguments or {}), [], error=str(exc)))
-            raise
-        new_ids = [f.id for f in self.registry.all()[before:]]
-        self.calls.append(ToolCall(name, dict(arguments or {}), new_ids))
-        return result
+        return handlers[name](arguments or {})
 
 
 def to_json(payload: dict[str, Any]) -> str:
