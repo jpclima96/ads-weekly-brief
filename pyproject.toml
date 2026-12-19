@@ -1,0 +1,48 @@
+[project]
+name = "ads-weekly-brief"
+version = "0.1.0"
+description = "Agente de IA que investiga a semana de mídia paga (Google Ads + Meta Ads) e escreve um relatório em português, com todos os números vindos de SQL."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "João Lima" }]
+
+# Dependências mínimas:
+# - duckdb: warehouse local (demo) e motor das consultas .sql
+# - anthropic: SDK do Claude (agente)
+# - jinja2: renderização do relatório em Markdown e HTML
+dependencies = [
+    "duckdb>=1.1",
+    "anthropic>=2.0",
+    "jinja2>=3.1",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "ruff>=0.6",
+]
+
+[project.scripts]
+ads-brief = "ads_weekly_brief.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/ads_weekly_brief"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "W", "SIM", "RUF"]
+# RUF001/RUF003: textos em português usam caracteres como "–" e "º" de propósito.
+ignore = ["RUF001", "RUF002", "RUF003"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
