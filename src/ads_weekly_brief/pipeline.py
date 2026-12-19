@@ -37,7 +37,7 @@ def resolve_writer(writer: str, settings: Settings, client: Any) -> str:
     if writer not in WRITERS:
         raise ValueError(f"writer inválido: {writer!r} (use {', '.join(WRITERS)})")
     if writer == "auto":
-        return "agent" if (settings.has_api_key or client is not None) else "template"
+        return "agent" if (settings.has_credentials or client is not None) else "template"
     return writer
 
 

@@ -2,7 +2,11 @@ name: Agent eval (manual, usa a API)
 
 # The only workflow that calls the Anthropic API. It runs only when a person
 # starts it (Actions → "Agent eval" → Run workflow), never on push or pull request.
-# Needs the repository secret ANTHROPIC_API_KEY.
+# No API key: it authenticates with workload identity federation. GitHub issues an
+# OIDC token for this job and the SDK exchanges it for a short-lived Anthropic token.
+# Repository variables (Settings → Secrets and variables → Actions → Variables):
+#   ANTHROPIC_FEDERATION_RULE_ID (fdrl_...), ANTHROPIC_ORGANIZATION_ID,
+#   ANTHROPIC_SERVICE_ACCOUNT_ID (svac_..., optional), ANTHROPIC_WORKSPACE_ID (optional).
 on:
   workflow_dispatch:
     inputs:
@@ -39,6 +43,9 @@ jobs:
   eval:
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    permissions:
+      contents: read
+      id-token: write  # lets the job request its OIDC token for the federation exchange
     env:
       SCENARIOS: ${{ inputs.scenarios }}
       SEEDS: ${{ inputs.seeds }}
@@ -58,11 +65,38 @@ jobs:
           [[ "$SEED_START" =~ ^[0-9]{1,6}$ ]] || { echo "seed_start inválido: $SEED_START"; exit 1; }
           [[ "$SCENARIOS" =~ ^[a-z_\ ]+$ ]] || { echo "cenários inválidos: $SCENARIOS"; exit 1; }
           [[ -z "$ADS_BRIEF_MODEL" || "$ADS_BRIEF_MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "modelo inválido"; exit 1; }
-      - name: Run agent and template on the same cases
+      - name: Configure Anthropic federation
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
+          ORG_ID: ${{ vars.ANTHROPIC_ORGANIZATION_ID }}
+          SERVICE_ACCOUNT_ID: ${{ vars.ANTHROPIC_SERVICE_ACCOUNT_ID }}
+          WORKSPACE_ID: ${{ vars.ANTHROPIC_WORKSPACE_ID }}
         run: |
-          [[ -n "$ANTHROPIC_API_KEY" ]] || { echo "Crie o segredo ANTHROPIC_API_KEY em Settings → Secrets → Actions."; exit 1; }
+          if [[ -z "$RULE_ID" || -z "$ORG_ID" ]]; then
+            echo "Crie as variáveis ANTHROPIC_FEDERATION_RULE_ID e ANTHROPIC_ORGANIZATION_ID em Settings → Secrets and variables → Actions → Variables."
+            exit 1
+          fi
+          # Only non-empty values are exported: an empty variable would still count as set.
+          {
+            echo "ANTHROPIC_FEDERATION_RULE_ID=$RULE_ID"
+            echo "ANTHROPIC_ORGANIZATION_ID=$ORG_ID"
+            if [[ -n "$SERVICE_ACCOUNT_ID" ]]; then echo "ANTHROPIC_SERVICE_ACCOUNT_ID=$SERVICE_ACCOUNT_ID"; fi
+            if [[ -n "$WORKSPACE_ID" ]]; then echo "ANTHROPIC_WORKSPACE_ID=$WORKSPACE_ID"; fi
+            echo "ANTHROPIC_IDENTITY_TOKEN_FILE=$RUNNER_TEMP/gha-jwt"
+          } >> "$GITHUB_ENV"
+      - name: Run agent and template on the same cases
+        run: |
+          fetch_token() {
+            curl -sSf -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" \
+              "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=https://api.anthropic.com" \
+              | jq -r .value > "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp"
+            mv "$ANTHROPIC_IDENTITY_TOKEN_FILE.tmp" "$ANTHROPIC_IDENTITY_TOKEN_FILE"
+          }
+          fetch_token
+          # The GitHub token lasts about 5 minutes; the SDK rereads the file on each exchange.
+          ( while sleep 240; do fetch_token || echo "falha ao renovar o token OIDC"; done ) &
+          refresher=$!
+          trap 'kill "$refresher" 2>/dev/null || true' EXIT
           # shellcheck disable=SC2086  # word splitting of the scenario list is intended
           ads-brief eval --writer agent --compare --out evals/results \
             --seeds "$SEEDS" --seed-start "$SEED_START" --scenarios $SCENARIOS

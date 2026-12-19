@@ -169,19 +169,29 @@ ads-brief eval --writer agent --compare --seed-start 100     # confirma em seeds
 #### Rodando a avaliação do agente no GitHub
 
 O workflow **Agent eval** (`agent-eval.yml`) é o único que chama a API, e só roda quando alguém
-dispara:
+dispara. Ele não usa chave de API: autentica por **federação de identidade de carga de trabalho**.
+O GitHub emite um token OIDC para o job, e o SDK troca esse token por um token de acesso curto
+da Anthropic.
 
-1. Crie o segredo `ANTHROPIC_API_KEY` em *Settings → Secrets and variables → Actions*.
-2. Em *Actions → Agent eval → Run workflow*, escolha cenários, seeds, esforço e modelo. Comece
+1. No Console (*platform.claude.com → Workload identity → Conectar carga de trabalho*), registre
+   o emissor do GitHub Actions e crie uma regra para este repositório (dono `jpclima96`,
+   repositório `ads-weekly-brief`, audiência `https://api.anthropic.com`). Anote o id da regra
+   (`fdrl_...`), o da conta de serviço (`svac_...`) e o id da organização.
+2. No GitHub, em *Settings → Secrets and variables → Actions → Variables*, crie
+   `ANTHROPIC_FEDERATION_RULE_ID` e `ANTHROPIC_ORGANIZATION_ID`; se quiser, também
+   `ANTHROPIC_SERVICE_ACCOUNT_ID` e `ANTHROPIC_WORKSPACE_ID` (este último é obrigatório se a
+   regra valer para mais de um workspace). Esses ids não são segredos.
+3. Em *Actions → Agent eval → Run workflow*, escolha cenários, seeds, esforço e modelo. Comece
    pequeno (`default`, 1 seed) para ver os tokens por caso antes de uma rodada completa.
-3. A comparação agente × template aparece no resumo do job; os relatórios de cada caso ficam no
-   artefato `agent-eval-N`.
+4. A comparação agente × template aparece no resumo do job; os relatórios de cada caso ficam no
+   artefato `agent-eval-N`. Se a autenticação falhar, o motivo aparece no histórico de
+   autenticação da federação, no Console.
 
 ## Configuração
 
 | variável | padrão | efeito |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | | ativa o agente |
+| `ANTHROPIC_API_KEY` | | ativa o agente (ou `ant auth login`, ou federação de identidade, como no workflow) |
 | `ADS_BRIEF_MODEL` | `claude-opus-5-5` | modelo do agente |
 | `ADS_BRIEF_EFFORT` | `high` | esforço de raciocínio: `low`, `medium`, `high`, `xhigh`, `max` |
 | `ADS_BRIEF_MAX_TOOL_CALLS` | `20` | limite de consultas por relatório |

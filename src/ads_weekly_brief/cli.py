@@ -94,8 +94,12 @@ def cmd_eval(args: argparse.Namespace) -> int:
     from ads_weekly_brief.evals import run_suite
 
     settings = load_settings()
-    if args.writer == "agent" and not settings.has_api_key:
-        print("A avaliação do agente precisa de ANTHROPIC_API_KEY.", file=sys.stderr)
+    if args.writer == "agent" and not settings.has_credentials:
+        print(
+            "A avaliação do agente precisa de credenciais da API: ANTHROPIC_API_KEY ou "
+            "federação de identidade (veja o README).",
+            file=sys.stderr,
+        )
         return 2
     path = run_suite(
         writer=args.writer,
@@ -115,7 +119,7 @@ def _writer_args(p: argparse.ArgumentParser) -> None:
         "--writer",
         choices=WRITERS,
         default="auto",
-        help="auto: agente se houver ANTHROPIC_API_KEY, senão template",
+        help="auto: agente se houver credenciais da API, senão template",
     )
     p.add_argument("--out", default=str(DEFAULT_OUT), help="pasta de saída (padrão: out/)")
     p.add_argument(

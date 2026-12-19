@@ -26,6 +26,7 @@ def test_automatic_workflows_never_see_the_api_key():
             assert "secrets.ANTHROPIC_API_KEY" not in text, path.name
             assert "ANTHROPIC_API_KEY:" not in text, path.name
             assert "--writer agent" not in text, path.name
+            assert "id-token: write" not in text, path.name
 
 
 def test_agent_eval_is_manual_only():
@@ -33,5 +34,9 @@ def test_agent_eval_is_manual_only():
     triggers = _on_block(text)
     assert "workflow_dispatch" in triggers
     assert "push" not in triggers and "pull_request" not in triggers and "schedule" not in triggers
-    assert "secrets.ANTHROPIC_API_KEY" in text
+    # Keyless: workload identity federation, never a stored API key.
+    assert "id-token: write" in text
+    assert "vars.ANTHROPIC_FEDERATION_RULE_ID" in text
+    assert "audience=https://api.anthropic.com" in text
+    assert "ANTHROPIC_API_KEY" not in text
     assert "${{ inputs." not in text.split("steps:", 1)[1]  # inputs only through env vars

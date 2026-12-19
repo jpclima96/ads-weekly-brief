@@ -126,7 +126,8 @@ Se mudar o texto do template ou dos renderizadores, regenere o exemplo (o teste
 - README, relatório, prompts de redação e textos dos templates em português.
 - Os testes não acessam a rede. O cliente da Anthropic é injetado e substituído por um falso nos
   testes. O CI (push/PR) nunca chama a API. A única exceção é `agent-eval.yml`, que só roda
-  quando uma pessoa dispara (`workflow_dispatch`) e usa o segredo `ANTHROPIC_API_KEY`;
+  quando uma pessoa dispara (`workflow_dispatch`) e autentica por federação de identidade
+  (OIDC do GitHub, sem chave guardada; ids em variáveis do repositório);
   `tests/test_workflows.py` garante isso.
 - Nenhum segredo no repositório. `.env` fica no `.gitignore`; só existe `.env.example`.
 - Clones de outros repositórios ficam em `.external/` (ignorada pelo git), só para leitura.

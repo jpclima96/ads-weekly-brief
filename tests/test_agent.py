@@ -200,8 +200,16 @@ def test_real_client_request_shape():
 
 def test_settings_from_env():
     s = load_settings({})
-    assert s.model == "claude-opus-5-5" and not s.has_api_key
-    assert load_settings({"ANTHROPIC_API_KEY": "x"}).has_api_key
+    assert s.model == "claude-opus-5-5" and not s.has_credentials
+    assert load_settings({"ANTHROPIC_API_KEY": "x"}).has_credentials
+    assert not load_settings({"ANTHROPIC_API_KEY": " "}).has_credentials
+    federation = {
+        "ANTHROPIC_FEDERATION_RULE_ID": "fdrl_x",
+        "ANTHROPIC_ORGANIZATION_ID": "org",
+        "ANTHROPIC_IDENTITY_TOKEN_FILE": "/tmp/jwt",
+    }
+    assert load_settings(federation).has_credentials
+    assert not load_settings({**federation, "ANTHROPIC_IDENTITY_TOKEN_FILE": ""}).has_credentials
     assert not load_settings({"ADS_BRIEF_REFUSAL_FALLBACK": "0"}).refusal_fallback
     with pytest.raises(ValueError):
         load_settings({"ADS_BRIEF_EFFORT": "turbo"})

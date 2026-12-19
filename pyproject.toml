@@ -13,7 +13,7 @@ authors = [{ name = "João Lima" }]
 # - jinja2: renderização do relatório em Markdown e HTML
 dependencies = [
     "duckdb>=1.1",
-    "anthropic>=2.0",
+    "anthropic>=2.23",  # workload identity federation in the SDK
     "jinja2>=3.1",
 ]
 
