@@ -1,0 +1,26 @@
+# Read-only clones of external repositories (e.g. Framework-Meta-Ads)
+.external/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+build/
+dist/
+
+# Tooling caches
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local data and generated reports
+*.duckdb
+*.duckdb.wal
+data/
+out/
+
+# Secrets
+.env

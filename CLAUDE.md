@@ -1,0 +1,129 @@
+# CLAUDE.md — ads-weekly-brief
+
+## Objetivo
+
+Agente que lê a tabela `fct_campaign_daily` do [Framework-Meta-Ads](https://github.com/jpclima96/Framework-Meta-Ads)
+(Google Ads + Meta Ads), compara a última semana com a anterior e escreve um relatório semanal
+de mídia em português. A IA só redige: todo número vem de SQL e passa por um validador.
+
+## Regra de ouro
+
+1. **Números só de SQL.** Todo número que aparece no relatório (totais, variações, KPIs,
+   rankings, contagens, datas do período) é calculado por uma consulta num arquivo `.sql`.
+   O Python executa as consultas, monta os fatos e formata os valores para exibição
+   (arredondar e formatar em pt-BR não conta como calcular). O Python não calcula métricas.
+2. **A IA escreve a partir de fatos com id.** O modelo recebe só a lista de fatos já calculados
+   e formatados (`F1`, `F2`, ...) e cita os ids no texto. Ele nunca recebe as tabelas e nunca
+   soma, subtrai, arredonda, compara numericamente nem infere um número novo.
+3. **O validador é obrigatório.** Todo texto, da IA ou dos templates, passa pelo validador antes
+   de virar relatório. Cada número do texto precisa ser igual ao valor exibido de um fato citado
+   na mesma frase, e todo id citado precisa existir. Se a validação falhar, o texto é regerado
+   uma vez, com os erros enviados ao modelo. Se falhar de novo, o relatório inteiro sai pelo
+   modo template. Nunca desligue, contorne ou afrouxe o validador para um teste passar.
+4. **KPIs de período vêm das somas.** CPA, ROAS, CTR, CPC e CPM da semana são recalculados no
+   SQL a partir das somas do período (`sum(spend) / sum(conversions)`), nunca como média das
+   razões diárias. Divisões usam `x / nullif(y, 0)`, como no framework.
+
+## Fluxo
+
+```
+dados          DuckDB do modo demo (padrão) ou BigQuery
+  ↓
+consultas SQL  comparação semanal: semana atual vs semana anterior (arquivos .sql)
+  ↓
+fatos (JSON)   cada fato tem id, valor bruto, valor formatado e a consulta de origem
+  ↓
+redação        API do Claude, ou templates determinísticos quando não há chave
+  ↓
+validador      números do texto ⊆ fatos; ids existem; 1 nova tentativa; senão, template
+  ↓
+relatório      Markdown e HTML (+ facts.json para auditoria)
+```
+
+## Relatório
+
+Seções, nesta ordem:
+
+1. **Resumo**: exatamente 3 frases.
+2. **O que mudou em cada canal**: Google e Meta (gasto, conversões, receita, CPA, ROAS, CTR,
+   CPC, CPM), sempre semana atual vs anterior.
+3. **Campanhas que mais puxaram para cima e para baixo**: o ranking é feito no SQL.
+4. **Alertas**: por exemplo, divergência na reconciliação de conversões (server-side vs
+   plataforma), dias sem dados, campanha com gasto e sem conversão. A regra de cada alerta
+   (limiar) é aplicada no SQL.
+5. **Próximos passos**: cada item começa com "Sugestão:". Sugestão não é fato e não pode trazer
+   número que não esteja nos fatos.
+
+O rodapé informa o período, o modo de redação (IA validada, template ou template após falha
+da IA), o modelo usado e a data de geração.
+
+## Stack
+
+- Python 3.11+
+- DuckDB
+- SQL em arquivos `.sql` (dentro do pacote, carregados por nome, com parâmetros nomeados;
+  nunca interpolar valores em strings SQL)
+- SDK da Anthropic (`anthropic`)
+- pytest
+- ruff (lint e formatação)
+- GitHub Actions
+
+Mantenha as dependências no mínimo. Uma dependência nova precisa de justificativa.
+
+## Modo demo
+
+- Roda sem nenhuma credencial.
+- Sem `ANTHROPIC_API_KEY`, o texto sai pelos templates determinísticos: mesma seed e mesma data
+  geram o mesmo relatório.
+- O modelo da API fica numa variável de ambiente (`ADS_BRIEF_MODEL`, padrão `claude-opus-5-5`).
+  Nenhum nome de modelo fica fixo no código fora desse padrão.
+
+## Convenções
+
+- Código, nomes de arquivos, funções, variáveis e colunas em inglês.
+- README, relatório, prompts de redação e textos dos templates em português.
+- Os testes não acessam a rede. O cliente da Anthropic é injetado e substituído por um falso nos
+  testes. O CI nunca chama a API.
+- Nenhum segredo no repositório. `.env` fica no `.gitignore`; só existe `.env.example`.
+- Clones de outros repositórios ficam em `.external/` (ignorada pelo git), só para leitura.
+  Nada deste projeto importa código de lá.
+
+## Definição de pronto
+
+- Um único comando gera o relatório da última semana do demo (Markdown e HTML).
+- Os testes passam no CI.
+- O README explica como rodar e traz um relatório de exemplo.
+
+## Fora do escopo por enquanto
+
+- Envio por e-mail ou Slack.
+- Dashboards.
+- Dados reais de clientes.
+
+## Referência: dados do Framework-Meta-Ads
+
+Lido do clone em `.external/Framework-Meta-Ads` (commit `cf53ff4`).
+
+**`fct_campaign_daily`** (dbt, materializada como tabela): uma linha por
+`event_date × channel × account_id × campaign_id × campaign_name`.
+
+| coluna | tipo | observação |
+|---|---|---|
+| `event_date` | date | |
+| `channel` | string | `google` ou `meta` |
+| `account_id`, `campaign_id`, `campaign_name` | string | se a campanha for renomeada, ela aparece com dois nomes; agrupe por `campaign_id` |
+| `impressions`, `clicks` | int64 | |
+| `spend`, `conversions`, `conversion_value` | float | `conversions` pode ser fracionária |
+| `cpc`, `ctr`, `cpm`, `cpa`, `roas` | float | razões diárias, NULL quando o denominador é 0; não use para semanas |
+
+**`fct_conversion_reconciliation`**: uma linha por `event_date × channel` (`google`, `meta` ou
+`unknown`), com `platform_conversions`, `server_conversions`, `platform_value`, `server_value` e
+`server_capture_rate = server_conversions / platform_conversions`. No demo, os eventos
+server-side só cobrem os últimos 30 dias (cerca de 78% das conversões da plataforma). Fora dessa
+janela, `server_conversions` é 0 e a taxa não tem significado.
+
+**`dim_campaign`**: uma linha por campanha, com o nome mais recente e a janela de atividade.
+
+**Demo do framework** (`ads-demo`): gera 12 meses de dados sintéticos até ontem (`date.today()`),
+com seed 42, 4 campanhas Google e 3 Meta, 2 anúncios cada. Carrega `raw_*` num DuckDB, gera os
+eventos server-side e roda `dbt build`.
