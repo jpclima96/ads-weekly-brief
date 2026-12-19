@@ -46,8 +46,12 @@ def _decimals(metric: str, value: float) -> int:
 
 
 def format_number(value: float, decimals: int) -> str:
-    """pt-BR notation: 12.345,67."""
-    text = f"{abs(value):,.{decimals}f}"
+    """pt-BR notation: 12.345,67.
+
+    The value is first rounded to 9 decimals, so float noise from summation order
+    (1825.4999999998 vs 1825.5000000001) never changes the displayed digits.
+    """
+    text = f"{round(abs(value), 9):,.{decimals}f}"
     return text.replace(",", "_").replace(".", ",").replace("_", ".")
 
 

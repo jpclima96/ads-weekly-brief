@@ -1,7 +1,7 @@
 """Read-only access to the marts and execution of the named .sql files.
 
 The source DuckDB file is attached READ_ONLY to an in-memory database, so the
-session can create temporary working tables (see sql/prepare.sql) without ever
+session can create temporary working tables (see sql/prepare_*.sql) without ever
 writing to the source. Values always go in as named parameters ($name).
 """
 

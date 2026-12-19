@@ -34,7 +34,7 @@ from typing import Any
 from ads_weekly_brief.config import Settings, load_settings
 from ads_weekly_brief.demo.generator import build_demo_database
 from ads_weekly_brief.demo.scenarios import SCENARIOS, Effect, get_scenario
-from ads_weekly_brief.facts import Fact
+from ads_weekly_brief.facts import Fact, format_number
 from ads_weekly_brief.pipeline import BriefResult, generate_brief
 
 EVAL_END_DATE = date(2026, 12, 13)
@@ -207,7 +207,11 @@ def summarize(cases: list[CaseResult]) -> dict[str, Any]:
 
 
 def _pct(value: float | None) -> str:
-    return "—" if value is None else f"{value * 100:.0f}%".replace(".", ",")
+    return "—" if value is None else f"{format_number(value * 100, 0)}%"
+
+
+def _num(value: float | None) -> str:
+    return "—" if value is None else format_number(value, 1)
 
 
 def summary_markdown(writer: str, summary: dict[str, Any], cases: list[CaseResult]) -> str:
@@ -223,11 +227,11 @@ def summary_markdown(writer: str, summary: dict[str, Any], cases: list[CaseResul
         f"| efeitos investigados | {_pct(summary['diagnosis_rate'])} |",
         f"| válido na 1ª tentativa | {_pct(summary['first_try_valid_rate'])} |",
         f"| caiu no template | {_pct(summary['fallback_rate'])} |",
-        f"| chamadas de ferramenta (média) | {summary['mean_tool_calls']} |",
-        f"| fatos citados (média) | {summary['mean_facts_cited']} |",
-        f"| tokens de entrada (média) | {summary['mean_input_tokens']} |",
-        f"| tokens de saída (média) | {summary['mean_output_tokens']} |",
-        f"| segundos (média) | {summary['mean_seconds']} |",
+        f"| chamadas de ferramenta (média) | {_num(summary['mean_tool_calls'])} |",
+        f"| fatos citados (média) | {_num(summary['mean_facts_cited'])} |",
+        f"| tokens de entrada (média) | {_num(summary['mean_input_tokens'])} |",
+        f"| tokens de saída (média) | {_num(summary['mean_output_tokens'])} |",
+        f"| segundos (média) | {_num(summary['mean_seconds'])} |",
         "",
         "## Por efeito",
         "",

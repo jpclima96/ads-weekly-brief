@@ -189,7 +189,8 @@ def build_demo_database(
     path.parent.mkdir(parents=True, exist_ok=True)
     if path.exists():
         path.unlink()
-    con = duckdb.connect(str(path))
+    # One thread: the marts are stored in the same row order on every build.
+    con = duckdb.connect(str(path), config={"threads": 1})
     try:
         con.execute(
             """
