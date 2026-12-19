@@ -28,7 +28,9 @@ _NUMBER = (
     r"\d+(?:\.\d{3})*(?:,\d+)?"
     r"(?:\s?%|\s?p\.\s?p\.)?"
 )
-NUMBER_TOKEN = re.compile(rf"(?<![\w/]){_DATE}|(?<![\w,.]){_NUMBER}")
+# A number may follow a letter ("x2", "Q4" are still numbers); it may not start in the
+# middle of another number ("1.050" is one token, not "1" and "050").
+NUMBER_TOKEN = re.compile(rf"(?<![\d/]){_DATE}|(?<![\d,.]){_NUMBER}")
 SENTENCE_BREAK = re.compile(r"(?<=[.!?])\s+(?=[A-ZÁÉÍÓÚÂÊÔÃÕÀÇ\"“(])")
 # A comma followed by a space separates clauses; "20,7" (decimal comma) does not.
 CLAUSE_BREAK = re.compile(r";|,\s|\s(?:e|mas|enquanto|porém|já|com)\s", re.IGNORECASE)

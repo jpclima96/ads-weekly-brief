@@ -45,7 +45,9 @@ class Warehouse:
         if not path.exists():
             raise FileNotFoundError(f"Banco DuckDB não encontrado: {path}")
         self.path = path
-        self.con = duckdb.connect(":memory:")
+        # One thread: float sums always add rows in the same order, so a value that sits on a
+        # rounding boundary (e.g. 1.825,50) is displayed the same way in every run.
+        self.con = duckdb.connect(":memory:", config={"threads": 1})
         escaped = str(path).replace("'", "''")
         self.con.execute(f"attach '{escaped}' as src (read_only)")
         problems = check_contract(self.con, catalog="src")

@@ -185,6 +185,10 @@ class FactRegistry:
             item = asdict(fact)
             if isinstance(item["value"], date):
                 item["value"] = item["value"].isoformat()
+            elif isinstance(item["value"], float):
+                # Parallel float sums can differ in the last bits between runs; keep the
+                # audit file reproducible without touching the displayed value.
+                item["value"] = round(item["value"], 9)
             out.append(item)
         return out
 

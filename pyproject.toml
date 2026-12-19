@@ -50,3 +50,4 @@ addopts = "-q"
 [tool.ruff.lint.per-file-ignores]
 # Portuguese sentence templates read better unbroken.
 "src/ads_weekly_brief/template_writer.py" = ["E501"]
+"tests/*" = ["E501"]  # long literal report sentences

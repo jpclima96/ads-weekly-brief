@@ -727,7 +727,9 @@ class Toolbox:
             "get_alerts": lambda a: self.get_alerts(),
         }
         if name not in handlers:
-            raise ToolInputError(f"Ferramenta desconhecida: {name!r}.")
+            error = f"Ferramenta desconhecida: {name!r}."
+            self.calls.append(ToolCall(name, dict(arguments or {}), [], error=error))
+            raise ToolInputError(error)
         return handlers[name](arguments or {})
 
 

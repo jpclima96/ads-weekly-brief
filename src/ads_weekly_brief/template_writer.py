@@ -31,6 +31,16 @@ def moved(fact: Fact | None, up: str = "subiu", down: str = "caiu") -> str:
 class TemplateWriter:
     def __init__(self, toolbox: Toolbox):
         self.tb = toolbox
+        self._funnels: dict[tuple[str | None, str | None], dict] = {}
+
+    def _funnel(self, channel: str | None = None, campaign_id: str | None = None) -> dict:
+        """Funnel breakdown, queried once per scope."""
+        key = (channel, campaign_id)
+        if key not in self._funnels:
+            self._funnels[key] = self.tb.get_funnel_breakdown(
+                channel=channel, campaign_id=campaign_id
+            )
+        return self._funnels[key]
 
     def _f(self, scope_key: str, metric: str, field: str) -> Fact | None:
         return self.tb.registry.by_key(f"{scope_key}|{metric}|{field}")
@@ -100,7 +110,7 @@ class TemplateWriter:
             kpis.append(f"{metric_label(metric)} de {ref(cur)}{paren(change)}")
         if kpis:
             sentences.append("Indicadores: " + "; ".join(kpis) + ".")
-        funnel = self.tb.get_funnel_breakdown(channel=channel)
+        funnel = self._funnel(channel=channel)
         driver = funnel["main_driver"]
         if driver:
             fact = self._f(k, driver, "delta_pct")
@@ -123,7 +133,7 @@ class TemplateWriter:
             + (f" ({ref(pct, signed=False)})" if pct else "")
             + f", indo de {ref(prev)} para {ref(cur)}."
         ]
-        funnel = self.tb.get_funnel_breakdown(campaign_id=cid)
+        funnel = self._funnel(campaign_id=cid)
         driver = funnel["main_driver"]
         driver_fact = self._f(k, driver, "delta_pct") if driver else None
         cpa = self._f(k, "cpa", "current_value")
@@ -201,7 +211,7 @@ class TemplateWriter:
                 )
             elif alert.alert_type == "cpa_spike":
                 k = f"campaign:{alert.campaign_id}"
-                driver = self.tb.get_funnel_breakdown(campaign_id=alert.campaign_id)["main_driver"]
+                driver = self._funnel(campaign_id=alert.campaign_id)["main_driver"]
                 fact = self._f(k, driver, "delta_pct") if driver else None
                 if driver == "cpc" and fact:
                     steps.append(
