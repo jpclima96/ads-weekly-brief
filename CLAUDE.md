@@ -55,8 +55,12 @@ relatório      relatorio.md, relatorio.html, facts.json (fatos) e trace.json (a
   fallback de recusa do servidor (desligável). O conteúdo da resposta volta inteiro ao histórico.
 - Prompt de sistema em `agent/prompts/system.md` (português).
 - Avaliações em `evals.py` (`ads-brief eval`): os cenários do demo plantam efeitos conhecidos;
-  mede detecção, destaque (resumo/alertas), investigação, validade na 1ª tentativa, fallback,
-  ferramentas, tokens e tempo. O template é a linha de base.
+  mede detecção, destaque (resumo/alertas), destaques indevidos, investigação, validade na 1ª
+  tentativa (erros por tipo), fallback, ferramentas, tokens e tempo. O template é a linha de base;
+  `--compare` roda os dois nos mesmos casos e escreve `comparacao.md`.
+- Ajuste de prompt: meça nas seeds 42–44 e confirme nas seeds 100+ (`--seed-start 100`), uma
+  mudança por vez. Resumos que valem guardar vão para `evals/RESULTADOS.md`; `evals/results/`
+  é ignorada pelo git. Nunca afrouxe o validador para melhorar uma métrica.
 
 ## Relatório
 
@@ -108,7 +112,7 @@ pip install -e ".[dev]"
 ads-brief demo [--writer auto|agent|template] [--end-date AAAA-MM-DD] [--scenario ...]
 ads-brief report --duckdb banco.duckdb [--week-ending AAAA-MM-DD]
 ads-brief check-contract --duckdb banco.duckdb
-ads-brief eval --writer template|agent
+ads-brief eval --writer template|agent [--compare] [--seeds N] [--seed-start 42]
 pytest && ruff check src tests && ruff format --check src tests
 ```
 
@@ -121,7 +125,9 @@ Se mudar o texto do template ou dos renderizadores, regenere o exemplo (o teste
 - Código, nomes de arquivos, funções, variáveis e colunas em inglês.
 - README, relatório, prompts de redação e textos dos templates em português.
 - Os testes não acessam a rede. O cliente da Anthropic é injetado e substituído por um falso nos
-  testes. O CI nunca chama a API.
+  testes. O CI (push/PR) nunca chama a API. A única exceção é `agent-eval.yml`, que só roda
+  quando uma pessoa dispara (`workflow_dispatch`) e usa o segredo `ANTHROPIC_API_KEY`;
+  `tests/test_workflows.py` garante isso.
 - Nenhum segredo no repositório. `.env` fica no `.gitignore`; só existe `.env.example`.
 - Clones de outros repositórios ficam em `.external/` (ignorada pelo git), só para leitura.
   Nada deste projeto importa código de lá.

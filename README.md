@@ -153,8 +153,29 @@ cenários × seeds e mede se o relatório encontrou cada efeito, se o pôs no re
 o investigou (funil ou série diária da campanha afetada), se passou no validador na primeira
 tentativa, e quanto custou (ferramentas, tokens, tempo).
 
+Também conta **destaques indevidos** (campanhas no resumo ou nos alertas sem efeito plantado nem
+alerta do SQL) e, quando o agente falha na 1ª tentativa, **o tipo de erro** (número inexistente,
+fato não citado na frase, verbo contra o sinal, alerta faltando...). Cada caso guarda
+`relatorio.md` e `trace.json` em `cases/`, para ler o que o agente escreveu e consultou.
+
 Linha de base do template (6 cenários × 3 seeds): detecta 100% dos efeitos, mas só 75% aparecem no
 resumo ou nos alertas: o aumento de orçamento nunca chega lá. É a régua para o agente.
+
+```bash
+ads-brief eval --writer agent --compare                      # agente e template nos mesmos casos
+ads-brief eval --writer agent --compare --seed-start 100     # confirma em seeds não usadas no ajuste
+```
+
+#### Rodando a avaliação do agente no GitHub
+
+O workflow **Agent eval** (`agent-eval.yml`) é o único que chama a API, e só roda quando alguém
+dispara:
+
+1. Crie o segredo `ANTHROPIC_API_KEY` em *Settings → Secrets and variables → Actions*.
+2. Em *Actions → Agent eval → Run workflow*, escolha cenários, seeds, esforço e modelo. Comece
+   pequeno (`default`, 1 seed) para ver os tokens por caso antes de uma rodada completa.
+3. A comparação agente × template aparece no resumo do job; os relatórios de cada caso ficam no
+   artefato `agent-eval-N`.
 
 ## Configuração
 
@@ -196,7 +217,7 @@ ruff format src tests
 ```
 
 O CI roda lint, testes em Python 3.11, 3.12 e 3.13, e `ads-brief demo`; o relatório gerado fica
-como artefato. O CI nunca chama a API.
+como artefato. O CI nunca chama a API: só o workflow manual *Agent eval* faz isso.
 
 ## Fora do escopo por enquanto
 

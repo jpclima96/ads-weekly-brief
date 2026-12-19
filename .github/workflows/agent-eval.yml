@@ -1,0 +1,81 @@
+name: Agent eval (manual, usa a API)
+
+# The only workflow that calls the Anthropic API. It runs only when a person
+# starts it (Actions → "Agent eval" → Run workflow), never on push or pull request.
+# Needs the repository secret ANTHROPIC_API_KEY.
+on:
+  workflow_dispatch:
+    inputs:
+      scenarios:
+        description: "Cenários, separados por espaço (none default cpc_spike conversion_drop budget_boost tracking_gap)"
+        default: "default none"
+        required: true
+      seeds:
+        description: "Quantas seeds por cenário"
+        default: "1"
+        required: true
+      seed_start:
+        description: "Primeira seed (42 para ajustar o prompt, 100 para confirmar)"
+        default: "42"
+        required: true
+      effort:
+        description: "Esforço de raciocínio"
+        type: choice
+        options: [high, medium, low, xhigh, max]
+        default: high
+      model:
+        description: "Modelo (vazio = padrão do projeto)"
+        default: ""
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: agent-eval
+  cancel-in-progress: false
+
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      SCENARIOS: ${{ inputs.scenarios }}
+      SEEDS: ${{ inputs.seeds }}
+      SEED_START: ${{ inputs.seed_start }}
+      ADS_BRIEF_EFFORT: ${{ inputs.effort }}
+      ADS_BRIEF_MODEL: ${{ inputs.model }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -e .
+      - name: Check inputs
+        run: |
+          [[ "$SEEDS" =~ ^[1-9][0-9]?$ ]] || { echo "seeds inválido: $SEEDS"; exit 1; }
+          [[ "$SEED_START" =~ ^[0-9]{1,6}$ ]] || { echo "seed_start inválido: $SEED_START"; exit 1; }
+          [[ "$SCENARIOS" =~ ^[a-z_\ ]+$ ]] || { echo "cenários inválidos: $SCENARIOS"; exit 1; }
+          [[ -z "$ADS_BRIEF_MODEL" || "$ADS_BRIEF_MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "modelo inválido"; exit 1; }
+      - name: Run agent and template on the same cases
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          [[ -n "$ANTHROPIC_API_KEY" ]] || { echo "Crie o segredo ANTHROPIC_API_KEY em Settings → Secrets → Actions."; exit 1; }
+          # shellcheck disable=SC2086  # word splitting of the scenario list is intended
+          ads-brief eval --writer agent --compare --out evals/results \
+            --seeds "$SEEDS" --seed-start "$SEED_START" --scenarios $SCENARIOS
+      - name: Job summary
+        if: always()
+        run: |
+          run_dir=$(ls -d evals/results/agent-*/ 2>/dev/null | tail -1)
+          if [[ -n "$run_dir" && -f "$run_dir/comparacao.md" ]]; then
+            cat "$run_dir/comparacao.md" >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: agent-eval-${{ github.run_number }}
+          path: evals/results/
+          if-no-files-found: ignore

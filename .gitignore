@@ -24,3 +24,6 @@ out/
 
 # Secrets
 .env
+
+# eval runs (summaries worth keeping go to evals/RESULTADOS.md)
+evals/results/
