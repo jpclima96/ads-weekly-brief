@@ -1,0 +1,60 @@
+"""Configuration loaded from environment variables (never hardcoded secrets)."""
+
+from __future__ import annotations
+
+import os
+from collections.abc import Mapping
+from dataclasses import dataclass, field
+
+DEFAULT_MODEL = "claude-opus-5-5"
+VALID_EFFORTS = ("low", "medium", "high", "xhigh", "max")
+
+
+@dataclass(frozen=True)
+class Thresholds:
+    """Alert rules. They are passed as parameters to the SQL; the comparison happens in SQL."""
+
+    min_capture_rate: float = 0.70  # server-side / platform conversions below this -> alert
+    capture_drop_pp: float = 0.05  # capture rate fell by more than 5 p.p. week over week
+    cpa_increase_pct: float = 0.30  # campaign CPA up 30% or more -> alert
+    min_spend_for_alert: float = 500.0  # campaign alerts only above this weekly spend
+    top_n: int = 3  # campaigns listed as top movers by default
+
+
+@dataclass(frozen=True)
+class Settings:
+    model: str = DEFAULT_MODEL
+    effort: str = "high"
+    max_tokens: int = 16000
+    max_tool_calls: int = 20
+    max_turns: int = 30
+    refusal_fallback: bool = True
+    has_api_key: bool = False
+    thresholds: Thresholds = field(default_factory=Thresholds)
+
+
+def _int(env: Mapping[str, str], name: str, default: int) -> int:
+    raw = env.get(name, "").strip()
+    return int(raw) if raw else default
+
+
+def load_settings(env: Mapping[str, str] | None = None) -> Settings:
+    """Build Settings from environment variables.
+
+    ADS_BRIEF_MODEL            model id (default claude-opus-5-5)
+    ADS_BRIEF_EFFORT           low | medium | high | xhigh | max (default high)
+    ADS_BRIEF_MAX_TOOL_CALLS   agent query budget (default 20)
+    ADS_BRIEF_REFUSAL_FALLBACK "0" disables the server-side refusal fallback
+    ANTHROPIC_API_KEY          only its presence is read here; the SDK reads the value
+    """
+    env = os.environ if env is None else env
+    effort = env.get("ADS_BRIEF_EFFORT", "high").strip() or "high"
+    if effort not in VALID_EFFORTS:
+        raise ValueError(f"ADS_BRIEF_EFFORT inválido: {effort!r} (use {', '.join(VALID_EFFORTS)})")
+    return Settings(
+        model=env.get("ADS_BRIEF_MODEL", "").strip() or DEFAULT_MODEL,
+        effort=effort,
+        max_tool_calls=_int(env, "ADS_BRIEF_MAX_TOOL_CALLS", 20),
+        refusal_fallback=env.get("ADS_BRIEF_REFUSAL_FALLBACK", "1").strip() != "0",
+        has_api_key=bool(env.get("ANTHROPIC_API_KEY", "").strip()),
+    )

@@ -2,9 +2,9 @@
 
 ## Objetivo
 
-Agente que lê a tabela `fct_campaign_daily` do [Framework-Meta-Ads](https://github.com/jpclima96/Framework-Meta-Ads)
+Agente de IA que investiga a tabela `fct_campaign_daily` do [Framework-Meta-Ads](https://github.com/jpclima96/Framework-Meta-Ads)
 (Google Ads + Meta Ads), compara a última semana com a anterior e escreve um relatório semanal
-de mídia em português. A IA só redige: todo número vem de SQL e passa por um validador.
+de mídia em português. A IA investiga e redige; todo número vem de SQL e passa por um validador.
 
 ## Regra de ouro
 
@@ -27,18 +27,36 @@ de mídia em português. A IA só redige: todo número vem de SQL e passa por um
 ## Fluxo
 
 ```
-dados          DuckDB do modo demo (padrão) ou BigQuery
+dados          DuckDB do modo demo (padrão) ou do framework; BigQuery depois
   ↓
-consultas SQL  comparação semanal: semana atual vs semana anterior (arquivos .sql)
+ferramentas    cada uma roda um .sql e devolve fatos {id, valor exibido}; o modelo nunca vê tabelas
   ↓
-fatos (JSON)   cada fato tem id, valor bruto, valor formatado e a consulta de origem
+redação        agente (Claude chama as ferramentas e envia com submit_report),
+               ou template determinístico (mesmas ferramentas) quando não há chave
   ↓
-redação        API do Claude, ou templates determinísticos quando não há chave
+validador      dentro de submit_report: números do texto ⊆ fatos citados na frase; ids existem;
+               1 nova tentativa com os erros; senão, o relatório inteiro sai pelo template
   ↓
-validador      números do texto ⊆ fatos; ids existem; 1 nova tentativa; senão, template
-  ↓
-relatório      Markdown e HTML (+ facts.json para auditoria)
+relatório      relatorio.md, relatorio.html, facts.json (fatos) e trace.json (auditoria)
 ```
+
+## Agente
+
+- Loop próprio sobre a Messages API (`agent/loop.py`), não o tool runner nem Managed Agents:
+  o código controla a validação, a nova tentativa única e o fallback.
+- Ferramentas em `tools.py` (`Toolbox`): `get_week_overview`, `rank_campaigns`,
+  `get_funnel_breakdown`, `get_daily_series`, `check_conversion_reconciliation`,
+  `check_data_quality`, `get_alerts`, mais `submit_report` (`report.py`). Todas com `strict`.
+  O template usa os mesmos métodos, então os dois registram fatos do mesmo jeito.
+- Limite de consultas (`ADS_BRIEF_MAX_TOOL_CALLS`, padrão 20) e de turnos. Qualquer parada
+  sem relatório válido (erro da API, recusa, `max_tokens`, não enviou, 2 falhas na validação)
+  vira `template_fallback`, com o motivo no rodapé.
+- Pedido: sem `temperature`, sem `tool_choice` forçado, `output_config.effort`, cache no topo,
+  fallback de recusa do servidor (desligável). O conteúdo da resposta volta inteiro ao histórico.
+- Prompt de sistema em `agent/prompts/system.md` (português).
+- Avaliações em `evals.py` (`ads-brief eval`): os cenários do demo plantam efeitos conhecidos;
+  mede detecção, destaque (resumo/alertas), investigação, validade na 1ª tentativa, fallback,
+  ferramentas, tokens e tempo. O template é a linha de base.
 
 ## Relatório
 
@@ -64,6 +82,7 @@ da IA), o modelo usado e a data de geração.
 - SQL em arquivos `.sql` (dentro do pacote, carregados por nome, com parâmetros nomeados;
   nunca interpolar valores em strings SQL)
 - SDK da Anthropic (`anthropic`)
+- Jinja2: templates do Markdown e do HTML, com escape automático no HTML (o texto vem do modelo)
 - pytest
 - ruff (lint e formatação)
 - GitHub Actions
@@ -76,7 +95,26 @@ Mantenha as dependências no mínimo. Uma dependência nova precisa de justifica
 - Sem `ANTHROPIC_API_KEY`, o texto sai pelos templates determinísticos: mesma seed e mesma data
   geram o mesmo relatório.
 - O modelo da API fica numa variável de ambiente (`ADS_BRIEF_MODEL`, padrão `claude-opus-5-5`).
-  Nenhum nome de modelo fica fixo no código fora desse padrão.
+  Nenhum nome de modelo fica fixo no código fora desse padrão. Outras: `ADS_BRIEF_EFFORT`,
+  `ADS_BRIEF_MAX_TOOL_CALLS`, `ADS_BRIEF_REFUSAL_FALLBACK` (ver `.env.example`).
+- Cenários do demo em `demo/scenarios.py`; a data final é sempre um domingo.
+- O DuckDB roda com 1 thread para que somas de float (e o arredondamento exibido) sejam iguais
+  em toda execução.
+
+## Comandos
+
+```
+pip install -e ".[dev]"
+ads-brief demo [--writer auto|agent|template] [--end-date AAAA-MM-DD] [--scenario ...]
+ads-brief report --duckdb banco.duckdb [--week-ending AAAA-MM-DD]
+ads-brief check-contract --duckdb banco.duckdb
+ads-brief eval --writer template|agent
+pytest && ruff check src tests && ruff format --check src tests
+```
+
+Se mudar o texto do template ou dos renderizadores, regenere o exemplo (o teste
+`test_committed_example_is_up_to_date` falha até lá):
+`ads-brief demo --end-date 2026-12-13 --generated-at 2026-12-14T08:00 --writer template --out examples`
 
 ## Convenções
 
