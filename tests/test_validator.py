@@ -215,3 +215,23 @@ def test_extract_numbers(tb):
         "-14,3%",
         "07/12/2026",
     ]
+
+
+@pytest.mark.parametrize(
+    ("text", "kind"),
+    [
+        ("O gasto subiu bastante [F9999].", "unknown_fact"),
+        ("O gasto foi de R$ 1.051 [F1].", "invented_number"),
+        ("O gasto do Google dobrou [F1].", "number_words"),
+    ],
+)
+def test_issue_kinds(tb, base, text, kind):
+    assert kind in {i.kind for i in check(tb, with_summary(base, text))}
+
+
+def test_issue_kinds_direction_and_alerts(tb, base):
+    up = fact(tb, "channel:google|spend|delta_pct")
+    assert {i.kind for i in check(tb, with_summary(base, f"Caiu {up.display} [{up.id}]."))} == {
+        "direction"
+    }
+    assert {i.kind for i in check(tb, replace(base, alerts=[]))} == {"missing_alert"}

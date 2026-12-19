@@ -103,6 +103,8 @@ def cmd_eval(args: argparse.Namespace) -> int:
         scenarios=args.scenarios,
         out_dir=Path(args.out),
         settings=settings,
+        seed_start=args.seed_start,
+        compare=args.compare,
     )
     print(f"Resultados: {path}", file=sys.stderr)
     return 0
@@ -161,6 +163,17 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("eval", help="avalia o redator nos cenários do demo")
     p.add_argument("--writer", choices=["agent", "template"], default="agent")
     p.add_argument("--seeds", type=int, default=3)
+    p.add_argument(
+        "--seed-start",
+        type=int,
+        default=42,
+        help="primeira seed (42-44 para ajustar o prompt; 100+ para confirmar)",
+    )
+    p.add_argument(
+        "--compare",
+        action="store_true",
+        help="roda também o template nos mesmos casos e escreve comparacao.md",
+    )
     p.add_argument("--scenarios", nargs="*", default=None, help="padrão: todos")
     p.add_argument("--out", default="evals/results")
     p.set_defaults(func=cmd_eval)

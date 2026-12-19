@@ -64,7 +64,10 @@ class AnthropicMessages:
             # On a policy refusal, the API retries the same request on a fallback model.
             kwargs["betas"] = [REFUSAL_FALLBACK_BETA]
             kwargs["fallbacks"] = "default"
-        return self.client.beta.messages.create(**kwargs)
+        # Streaming: long thinking at high effort must not hit the HTTP timeout of a single
+        # non-streaming request. get_final_message() returns the same message object.
+        with self.client.beta.messages.stream(**kwargs) as stream:
+            return stream.get_final_message()
 
 
 @dataclass
@@ -76,6 +79,7 @@ class AgentResult:
     tool_calls: int = 0
     turns: int = 0
     issues: list[Issue] = field(default_factory=list)
+    attempt_issues: list[list[Issue]] = field(default_factory=list)  # one list per submit
     usage: dict[str, int] = field(default_factory=dict)
     transcript: list[dict[str, Any]] = field(default_factory=list)
     error: str | None = None
@@ -126,7 +130,7 @@ class BriefAgent:
         try:
             report = parse_report(tool_input)
         except ReportFormatError as exc:
-            return None, [Issue("formato", str(exc))]
+            return None, [Issue("formato", str(exc), "format")]
         issues = validate_report(
             report,
             self.toolbox.registry,
@@ -187,6 +191,7 @@ class BriefAgent:
                     result.submit_attempts += 1
                     report, issues = self._validate(block.input)
                     result.issues = issues
+                    result.attempt_issues.append(list(issues))
                     if report is not None and not issues:
                         return finish("submitted", report)
                     if result.submit_attempts >= MAX_SUBMIT_ATTEMPTS:

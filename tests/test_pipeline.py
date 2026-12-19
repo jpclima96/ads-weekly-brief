@@ -64,6 +64,8 @@ def test_agent_fails_twice_template_takes_over(demo_db, captured):
     assert "R$ 123.456" not in result.markdown
     assert "falhou na validação duas vezes" in result.markdown
     assert result.trace["agent"]["submit_attempts"] == 2
+    kinds = [{i["kind"] for i in a} for a in result.trace["agent"]["attempt_issues"]]
+    assert kinds == [{"invented_number"}, {"invented_number"}]
 
 
 def test_unexpected_client_error_falls_back(demo_db):

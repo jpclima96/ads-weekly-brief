@@ -105,6 +105,10 @@ def generate_brief(
                 {"name": c.name, "arguments": c.arguments, "facts": c.fact_ids, "error": c.error}
                 for c in toolbox.calls
             ],
+            "alerts": [
+                {"type": a.alert_type, "channel": a.channel, "campaign_id": a.campaign_id}
+                for a in toolbox.triggered_alerts()
+            ],
             "agent": None
             if agent_result is None
             else {
@@ -114,6 +118,10 @@ def generate_brief(
                 "turns": agent_result.turns,
                 "usage": agent_result.usage,
                 "issues": [str(i) for i in agent_result.issues],
+                "attempt_issues": [
+                    [{"kind": i.kind, "section": i.section, "message": i.message} for i in attempt]
+                    for attempt in agent_result.attempt_issues
+                ],
                 "error": agent_result.error,
                 "transcript": agent_result.transcript,
             },
