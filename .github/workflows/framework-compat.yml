@@ -1,0 +1,38 @@
+name: Framework compatibility
+
+# Runs the real Framework-Meta-Ads demo (synthetic data -> DuckDB -> dbt) and
+# checks that this project reads its marts. Manual and weekly: it depends on
+# another repository, so it is kept out of the regular CI.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 9 * * 1"
+
+permissions:
+  contents: read
+
+jobs:
+  compat:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: jpclima96/Framework-Meta-Ads
+          path: .external/Framework-Meta-Ads
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Framework demo (venv of its own)
+        working-directory: .external/Framework-Meta-Ads
+        run: |
+          python -m venv .venv
+          .venv/bin/pip install -e ".[demo]"
+          .venv/bin/ads-demo
+      - run: pip install -e .
+      - run: ads-brief check-contract --duckdb .external/Framework-Meta-Ads/data/ads_framework.duckdb
+      - run: ads-brief report --duckdb .external/Framework-Meta-Ads/data/ads_framework.duckdb --writer template
+      - uses: actions/upload-artifact@v4
+        with:
+          name: relatorio-framework
+          path: out/
