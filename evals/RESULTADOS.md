@@ -188,10 +188,31 @@ alertas traz a alta de 49,9% e o limiar. Os 6 relatórios passaram no validador 
 tokens de entrada subiram porque há mais alertas e fatos para ler, mas o custo ficou igual
 (a maior parte vem do cache).
 
-Falta a seed 42 para fechar o protocolo.
+### Agente com a regra nova (seed 42, `default` e `none`)
+
+A rodada da seed 42 saiu com os cenários padrão do workflow (`default none`), não com os 6. O
+`default` traz os 4 efeitos juntos, então ainda mede o aumento de orçamento.
+
+| métrica | agente | template |
+|---|---|---|
+| efeitos no resumo ou nos alertas | **100%** (4/4) | 100% |
+| efeitos investigados | 75% (o budget_boost não foi aberto) | 100% |
+| válido na 1ª tentativa | 100% | 100% |
+| destaques indevidos | 0 | 0 |
+| chamadas de ferramenta (média) | 8,5 | 13,0 |
+| custo da rodada (estimado) | US$ 0,10 | — |
+
+No `default`, os 5 alertas do SQL aparecem na seção de alertas, incluindo o gasto em alta da m-0002
+(+32,3%) e da g-0002 (+31,3%), e a 3ª frase do resumo é o alerta de reconciliação da Meta. No
+`none`, nenhum alerta e nenhum destaque.
+
+Conclusão da mudança 4: o aumento de orçamento passa de 0% para 100% em destaque no agente (seed
+100, 2/2; seed 42, 1/1), sem perder validade nem criar destaques indevidos.
 
 ## Próximos passos
 
-1. Medir a mudança 4 com o agente na seed 42 (a seed 100 já está acima).
+1. Investigação do aumento de orçamento: o agente cita o alerta, mas abre o funil da m-0002 só em
+   1 de 3 casos. Se valer a pena, é um ajuste de prompt (investigar a campanha de cada alerta),
+   medido como os outros.
 2. Alta de CPC sem alerta (seed 101): o CPA da g-0002 subiu menos de 30%. Avaliar uma regra de CPC
    em alta só se aparecer em mais seeds; não baixar limiares para encaixar uma seed.
