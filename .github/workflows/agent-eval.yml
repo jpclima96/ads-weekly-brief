@@ -107,6 +107,33 @@ jobs:
           if [[ -n "$run_dir" && -f "$run_dir/comparacao.md" ]]; then
             cat "$run_dir/comparacao.md" >> "$GITHUB_STEP_SUMMARY"
           fi
+      # Also print the results to the log, which can be read through the API without
+      # downloading the artifact.
+      - name: Print results to the log
+        if: always()
+        run: |
+          run_dir=$(ls -d evals/results/agent-*/ 2>/dev/null | tail -1)
+          if [[ -z "$run_dir" ]]; then
+            echo "Nenhum resultado encontrado."
+            exit 0
+          fi
+          if [[ -f "$run_dir/comparacao.md" ]]; then
+            echo "===== comparacao.md ====="
+            cat "$run_dir/comparacao.md"
+          fi
+          for case_dir in "$run_dir"cases/*/; do
+            [[ -d "$case_dir" ]] || continue
+            echo
+            echo "===== caso $(basename "$case_dir") ====="
+            if [[ -f "$case_dir/trace.json" ]]; then
+              jq -c '{writer, agent: (.agent // {} | {stop, submit_attempts, tool_calls, turns, usage, error, attempt_issues}), alerts}' \
+                "$case_dir/trace.json" || true
+            fi
+            if [[ -f "$case_dir/relatorio.md" ]]; then
+              awk '/^## Resumo/{p=1} /^## O que mudou/{p=0} /^## Alertas/{p=1} /^## Próximos passos/{p=0} p' \
+                "$case_dir/relatorio.md"
+            fi
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
