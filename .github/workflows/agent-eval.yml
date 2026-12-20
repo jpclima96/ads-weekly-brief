@@ -54,8 +54,8 @@ jobs:
       RAW_EFFORT: ${{ inputs.effort }}
       RAW_MODEL: ${{ inputs.model }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
           cache: pip
@@ -139,6 +139,20 @@ jobs:
             echo "===== comparacao.md ====="
             cat "$run_dir/comparacao.md"
           fi
+          # The job still passes when the agent falls back to the template (that is a valid
+          # result), so API failures are flagged here, where they would otherwise go unseen.
+          total=0; api_errors=0; first_error=""
+          for trace in "$run_dir"cases/*/trace.json; do
+            [[ -f "$trace" ]] || continue
+            total=$((total + 1))
+            if [[ "$(jq -r '.agent.stop // ""' "$trace")" == "api_error" ]]; then
+              api_errors=$((api_errors + 1))
+              [[ -n "$first_error" ]] || first_error=$(jq -r '.agent.error // ""' "$trace" | head -c 300)
+            fi
+          done
+          if (( api_errors > 0 )); then
+            echo "::warning title=Erro de API::$api_errors de $total casos do agente caíram no template por erro de API: $first_error"
+          fi
           for case_dir in "$run_dir"cases/*/; do
             [[ -d "$case_dir" ]] || continue
             echo
@@ -152,7 +166,11 @@ jobs:
                 "$case_dir/relatorio.md"
             fi
           done
-      - uses: actions/upload-artifact@v4
+          if (( total > 0 && api_errors == total )); then
+            echo "::error title=Erro de API::Nenhum caso chegou ao agente. Veja a autenticação e os créditos no Console."
+            exit 1
+          fi
+      - uses: actions/upload-artifact@v6
         if: always()
         with:
           name: agent-eval-${{ github.run_number }}

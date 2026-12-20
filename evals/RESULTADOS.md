@@ -77,9 +77,39 @@ O "dois canais" sumiu. A validade não mudou porque o erro que mais pesa é outr
 traduz ou encurta o nome `meta_conv_retargeting_7d`, e o "7" vira um número sem fato. O validador
 está certo em recusar; os nomes só são texto quando escritos como aparecem.
 
-## Mudança 3: nomes de campanha sem paráfrase
+## Mudança 3: nomes de campanha sem paráfrase — confirmada
 
 `agent/prompts/system.md`: ao falar de uma campanha, usar o id ou o nome exatamente como a
 ferramenta devolve; não traduzir nem encurtar nomes que contêm números. O exemplo do prompt é
-genérico (não cita campanhas do demo), para não decorar o caso. Alvo: validade na 1ª tentativa.
-Confirmação pendente: mesma rodada.
+genérico (não cita campanhas do demo), para não decorar o caso.
+
+| métrica | linha de base | mudança 1 | mudança 2 | mudança 3 |
+|---|---|---|---|---|
+| válido na 1ª tentativa | 50% | 50% | 50% | **100%** |
+| caiu no template | 0% | 0% | 0% | 0% |
+| destaques indevidos | 1 | 0 | 0 | 0 |
+| efeitos no resumo ou nos alertas | 75% | 75% | 75% | 75% |
+| efeitos investigados | 88% | 88% | 88% | 75% |
+| tokens de entrada / saída (média) | 46.827 / 2.672 | 38.350 / 2.705 | 39.443 / 2.536 | 30.685 / 1.860 |
+| segundos (média) | 19,4 | 18,6 | 17,5 | 13,2 |
+| custo da rodada (estimado) | US$ 0,40 | US$ 0,35 | US$ 0,33 | US$ 0,29 |
+
+Nenhum erro na 1ª tentativa: os 6 relatórios passaram no validador de primeira. Sem a 2ª
+tentativa, cada caso ficou mais barato e mais rápido.
+
+A queda em "investigados" é o `budget_boost` (m-0002), que o agente não abriu no funil em
+nenhum dos 2 casos (antes, em 1 de 2). Com uma seed por cenário, a diferença é de um caso só.
+
+## Régua de destaque indevido: nomes sem citação
+
+A partir daqui, uma campanha nomeada na 3ª frase ou nos alertas conta mesmo sem fato citado
+(antes só contavam as citadas). Nas rodadas acima, isso só muda a linha de base: no `none`, a 3ª
+frase nomeava a g-0002 sem citar fato dela, então a linha de base teria 2 destaques indevidos, não
+1. As mudanças 1 a 3 continuam com 0.
+
+## Próximos passos
+
+1. Confirmar as três mudanças nas seeds de teste (`seed_start` 100), que não foram usadas no
+   ajuste, antes de mexer em mais coisa.
+2. Aumento de orçamento (`budget_boost`): nenhum dos dois redatores o põe no resumo, e o agente
+   quase não o investiga. É o próximo alvo de ajuste.

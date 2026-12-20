@@ -36,7 +36,7 @@ def test_committed_example_is_up_to_date(tmp_path):
         ]
     )
     fresh = out / "2026-12-07_a_2026-12-13"
-    for name in ("relatorio.md", "relatorio.html", "facts.json"):
+    for name in ("relatorio.md", "relatorio.html", "facts.json", "trace.json"):
         assert (fresh / name).read_text() == (EXAMPLE / name).read_text(), (
             f"examples/ desatualizado ({name}): regenere com "
             "`ads-brief demo --end-date 2026-12-13 --generated-at 2026-12-14T08:00 "

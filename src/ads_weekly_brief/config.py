@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 from collections.abc import Mapping
 from dataclasses import dataclass, field
+from pathlib import Path
 
 DEFAULT_MODEL = "claude-opus-5-5"
 VALID_EFFORTS = ("low", "medium", "high", "xhigh", "max")
@@ -38,8 +39,23 @@ def _int(env: Mapping[str, str], name: str, default: int) -> int:
     return int(raw) if raw else default
 
 
+def _config_dir(env: Mapping[str, str]) -> Path | None:
+    """Where `ant auth login` keeps profiles, resolved like the SDK does."""
+    if env.get("ANTHROPIC_CONFIG_DIR", "").strip():
+        return Path(env["ANTHROPIC_CONFIG_DIR"].strip())
+    if env.get("APPDATA", "").strip() and os.name == "nt":
+        return Path(env["APPDATA"].strip()) / "Anthropic"
+    if env.get("HOME", "").strip():
+        return Path(env["HOME"].strip()) / ".config" / "anthropic"
+    return None
+
+
 def has_credentials(env: Mapping[str, str]) -> bool:
-    """True when the SDK has a way to authenticate (same sources it reads, minus disk profiles)."""
+    """True when the SDK has a way to authenticate: the same sources it reads, in its order.
+
+    Only presence is checked; the SDK reads the values. An empty ANTHROPIC_API_KEY does not
+    count here, but the SDK still prefers it, so leave it unset rather than empty.
+    """
 
     def present(name: str) -> bool:
         return bool(env.get(name, "").strip())
@@ -48,7 +64,15 @@ def has_credentials(env: Mapping[str, str]) -> bool:
         return True
     federation = present("ANTHROPIC_FEDERATION_RULE_ID") and present("ANTHROPIC_ORGANIZATION_ID")
     token = present("ANTHROPIC_IDENTITY_TOKEN_FILE") or present("ANTHROPIC_IDENTITY_TOKEN")
-    return federation and token
+    if federation and token:
+        return True
+    # Profile saved by `ant auth login`: an active_config pointer or the default profile.
+    config_dir = _config_dir(env)
+    if config_dir is None:
+        return False
+    return (config_dir / "active_config").is_file() or (
+        config_dir / "configs" / "default.json"
+    ).is_file()
 
 
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
@@ -59,9 +83,10 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
     ADS_BRIEF_MAX_TOOL_CALLS   agent query budget (default 20)
     ADS_BRIEF_REFUSAL_FALLBACK "0" disables the server-side refusal fallback
     Credentials: only their presence is read here; the SDK reads the values.
-    ANTHROPIC_API_KEY | ANTHROPIC_AUTH_TOKEN | ANTHROPIC_PROFILE, or workload identity
+    ANTHROPIC_API_KEY | ANTHROPIC_AUTH_TOKEN | ANTHROPIC_PROFILE, workload identity
     federation (ANTHROPIC_FEDERATION_RULE_ID + ANTHROPIC_ORGANIZATION_ID + an identity
-    token in ANTHROPIC_IDENTITY_TOKEN_FILE or ANTHROPIC_IDENTITY_TOKEN), as in GitHub Actions.
+    token in ANTHROPIC_IDENTITY_TOKEN_FILE or ANTHROPIC_IDENTITY_TOKEN), as in GitHub Actions,
+    or a profile saved by `ant auth login` (ANTHROPIC_CONFIG_DIR or ~/.config/anthropic).
     """
     env = os.environ if env is None else env
     effort = env.get("ADS_BRIEF_EFFORT", "high").strip() or "high"

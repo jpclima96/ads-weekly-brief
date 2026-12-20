@@ -147,10 +147,14 @@ def spurious_highlights(scenario: str, result: BriefResult) -> list[str]:
     flagged = set()
     for section, text in result.report.texts():
         if section == RISK_SECTIONS[0] or _section(section) in RISK_SECTIONS[1:]:
+            # A campaign counts whether the sentence cites one of its facts or only names it.
             for fact_id in CITATION.findall(text):
                 fact = registry.get(fact_id)
                 if fact is not None and fact.campaign_id:
                     flagged.add(fact.campaign_id)
+            for campaign_id, entity in registry.entities.items():
+                if campaign_id in text or entity["name"] in text:
+                    flagged.add(campaign_id)
     return sorted(flagged - planted - alerted)
 
 

@@ -96,8 +96,8 @@ def cmd_eval(args: argparse.Namespace) -> int:
     settings = load_settings()
     if args.writer == "agent" and not settings.has_credentials:
         print(
-            "A avaliação do agente precisa de credenciais da API: ANTHROPIC_API_KEY ou "
-            "federação de identidade (veja o README).",
+            "A avaliação do agente precisa de credenciais da API: `ant auth login`, "
+            "ANTHROPIC_API_KEY ou federação de identidade (veja o README).",
             file=sys.stderr,
         )
         return 2

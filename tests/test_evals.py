@@ -171,3 +171,26 @@ def test_campaign_driving_the_result_is_not_spurious(tmp_path, captured):
     case = json.loads((run_dir / "results.json").read_text())["cases"][0]
     assert case["writer"] == "agent" and case["first_try_valid"] is True
     assert case["spurious_highlights"] == []
+
+
+def test_campaign_named_without_citation_is_spurious(tmp_path, captured):
+    """Naming a campaign as the point of attention counts even with no fact of it cited."""
+
+    def names_campaign(messages):
+        tb = captured["toolbox"]
+        report = _template_report(captured)
+        alerted = {a.campaign_id for a in tb.triggered_alerts()}
+        campaign = next(c for c in sorted(tb.registry.entities) if c not in alerted)
+        report["summary"][2] = f"O ponto de atenção é a campanha {campaign}."
+        return message(tool_use("submit_report", report))
+
+    run_dir = run_suite(
+        "agent",
+        seeds=1,
+        scenarios=["none"],
+        out_dir=tmp_path,
+        client_factory=lambda: ScriptedClient([names_campaign]),
+    )
+    case = json.loads((run_dir / "results.json").read_text())["cases"][0]
+    assert case["writer"] == "agent"
+    assert len(case["spurious_highlights"]) == 1

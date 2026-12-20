@@ -15,12 +15,12 @@ jobs:
   compat:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
+      - uses: actions/checkout@v5
         with:
           repository: jpclima96/Framework-Meta-Ads
           path: .external/Framework-Meta-Ads
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v6
         with:
           python-version: "3.11"
       - name: Framework demo (venv of its own)
@@ -32,7 +32,7 @@ jobs:
       - run: pip install -e .
       - run: ads-brief check-contract --duckdb .external/Framework-Meta-Ads/data/ads_framework.duckdb
       - run: ads-brief report --duckdb .external/Framework-Meta-Ads/data/ads_framework.duckdb --writer template
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v6
         with:
           name: relatorio-framework
           path: out/
