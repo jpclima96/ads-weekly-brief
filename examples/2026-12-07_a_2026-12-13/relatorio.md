@@ -20,28 +20,30 @@ No Meta Ads, o gasto foi de R\$ 2.641 [^F85] (+12,8% [^F88]), com 156 [^F89] con
 
 ## Campanhas que mais puxaram para cima
 
-- **google_search_branded_institucional (Google Ads)**: A receita subiu R\$ 17.236 [^F156] (25,4% [^F157]), indo de R\$ 67.950 [^F155] para R\$ 85.186 [^F154]. O componente do funil que mais mudou foi impressões (+13,2% [^F197]); o CPA ficou em R\$ 8,31 [^F226] (-8,2% [^F229]).
-- **meta_conv_retargeting_7d (Meta Ads)**: A receita subiu R\$ 6.776 [^F160] (25,9% [^F161]), indo de R\$ 26.155 [^F159] para R\$ 32.931 [^F158]. O componente do funil que mais mudou foi impressões (+52,8% [^F237]); o CPA ficou em R\$ 6,98 [^F266] (+0,8% [^F269]).
-- **google_pmax_catalogo_full (Google Ads)**: A receita subiu R\$ 1.093 [^F164] (7,4% [^F165]), indo de R\$ 14.736 [^F163] para R\$ 15.829 [^F162]. O componente do funil que mais mudou foi impressões (+11,1% [^F277]); o CPA ficou em R\$ 30,14 [^F306] (+0,2% [^F309]).
+- **google_search_branded_institucional (Google Ads)**: A receita subiu R\$ 17.236 [^F165] (25,4% [^F166]), indo de R\$ 67.950 [^F164] para R\$ 85.186 [^F163]. O componente do funil que mais mudou foi impressões (+13,2% [^F206]); o CPA ficou em R\$ 8,31 [^F235] (-8,2% [^F238]).
+- **meta_conv_retargeting_7d (Meta Ads)**: A receita subiu R\$ 6.776 [^F169] (25,9% [^F170]), indo de R\$ 26.155 [^F168] para R\$ 32.931 [^F167]. O componente do funil que mais mudou foi impressões (+52,8% [^F246]); o CPA ficou em R\$ 6,98 [^F271] (+0,8% [^F274]).
+- **google_pmax_catalogo_full (Google Ads)**: A receita subiu R\$ 1.093 [^F173] (7,4% [^F174]), indo de R\$ 14.736 [^F172] para R\$ 15.829 [^F171]. O componente do funil que mais mudou foi impressões (+11,1% [^F282]); o CPA ficou em R\$ 30,14 [^F311] (+0,2% [^F314]).
 
 ## Campanhas que mais puxaram para baixo
 
-- **google_search_generica_aquisicao (Google Ads)**: A receita caiu R\$ 5.954 [^F168] (18,3% [^F169]), indo de R\$ 32.466 [^F167] para R\$ 26.512 [^F166]. O componente do funil que mais mudou foi CPC (+42,0% [^F329]); o CPA ficou em R\$ 77,59 [^F145] (+54,4% [^F148]).
-- **meta_conv_prospecting_interesses (Meta Ads)**: A receita caiu R\$ 2.450 [^F172] (36,7% [^F173]), indo de R\$ 6.679 [^F171] para R\$ 4.229 [^F170]. O componente do funil que mais mudou foi taxa de conversão (-42,2% [^F373]); o CPA ficou em R\$ 71,84 [^F150] (+91,0% [^F153]).
-- **meta_conv_lookalike_compradores (Meta Ads)**: A receita caiu R\$ 1.507 [^F176] (13,8% [^F177]), indo de R\$ 10.938 [^F175] para R\$ 9.431 [^F174]. O componente do funil que mais mudou foi ticket médio (-7,2% [^F417]); o CPA ficou em R\$ 26,64 [^F418] (+3,7% [^F421]).
+- **google_search_generica_aquisicao (Google Ads)**: A receita caiu R\$ 5.954 [^F177] (18,3% [^F178]), indo de R\$ 32.466 [^F176] para R\$ 26.512 [^F175]. O componente do funil que mais mudou foi CPC (+42,0% [^F334]); o CPA ficou em R\$ 77,59 [^F145] (+54,4% [^F148]).
+- **meta_conv_prospecting_interesses (Meta Ads)**: A receita caiu R\$ 2.450 [^F181] (36,7% [^F182]), indo de R\$ 6.679 [^F180] para R\$ 4.229 [^F179]. O componente do funil que mais mudou foi taxa de conversão (-42,2% [^F374]); o CPA ficou em R\$ 71,84 [^F150] (+91,0% [^F153]).
+- **meta_conv_lookalike_compradores (Meta Ads)**: A receita caiu R\$ 1.507 [^F185] (13,8% [^F186]), indo de R\$ 10.938 [^F184] para R\$ 9.431 [^F183]. O componente do funil que mais mudou foi ticket médio (-7,2% [^F418]); o CPA ficou em R\$ 26,64 [^F419] (+3,7% [^F422]).
 
 ## Alertas
 
 - Reconciliação de conversões em Meta Ads: a captura server-side ficou em 55,0% [^F133], contra 79,7% [^F134] na semana anterior, uma queda de 24,8 p.p. [^F135]; o limiar mínimo é 70,0% [^F125]. As conversões reportadas pela plataforma nesse canal devem ser lidas com cautela até a causa ser encontrada.
 - CPA em alta em google_search_generica_aquisicao: R\$ 77,59 [^F145] contra R\$ 50,27 [^F146] na semana anterior (+54,4% [^F148]), acima do limiar de alerta de 30,0% [^F149].
 - CPA em alta em meta_conv_prospecting_interesses: R\$ 71,84 [^F150] contra R\$ 37,62 [^F151] na semana anterior (+91,0% [^F153]), acima do limiar de alerta de 30,0% [^F149].
+- Gasto em alta em google_search_generica_aquisicao: R\$ 7.661 [^F154] contra R\$ 5.835 [^F155] na semana anterior (+31,3% [^F157]), acima do limiar de alerta de 30,0% [^F158]. Confirme se o aumento foi planejado.
+- Gasto em alta em meta_conv_retargeting_7d: R\$ 768 [^F159] contra R\$ 581 [^F160] na semana anterior (+32,3% [^F162]), acima do limiar de alerta de 30,0% [^F158]. Confirme se o aumento foi planejado.
 
 ## Próximos passos
 
 - Sugestão: auditar o tracking server-side de Meta Ads (Pixel/CAPI e deduplicação por event_id) antes de mudar orçamento com base nas conversões da plataforma.
-- Sugestão: revisar lances, palavras-chave e concorrência em google_search_generica_aquisicao, onde o CPC variou +42,0% [^F329].
-- Sugestão: revisar oferta, página de destino e público de meta_conv_prospecting_interesses, onde a taxa de conversão variou -42,2% [^F373].
-- Sugestão: avaliar ampliar aos poucos o orçamento de google_search_branded_institucional, a campanha com a maior alta de receita da semana, acompanhando o ROAS.
+- Sugestão: revisar lances, palavras-chave e concorrência em google_search_generica_aquisicao, onde o CPC variou +42,0% [^F334].
+- Sugestão: revisar oferta, página de destino e público de meta_conv_prospecting_interesses, onde a taxa de conversão variou -42,2% [^F374].
+- Sugestão: confirmar se o aumento de gasto em meta_conv_retargeting_7d foi planejado e acompanhar se o CPA e o ROAS da campanha se sustentam com o novo volume.
 
 ## Como este relatório foi feito
 
@@ -108,51 +110,58 @@ Gerado em 14/12/2026 08:00.
 [^F113]: **F113** · CPM — Meta Ads — semana atual: R\$ 10,56 (`overview.sql`)
 [^F116]: **F116** · CPM — Meta Ads — variação percentual: +4,5% (`overview.sql`)
 [^F124]: **F124** · impressões — Meta Ads — variação percentual: +7,9% (`overview.sql`)
-[^F156]: **F156** · receita — google_search_branded_institucional — variação absoluta: +R\$ 17.236 (`rank_campaigns.sql`)
-[^F157]: **F157** · receita — google_search_branded_institucional — variação percentual: +25,4% (`rank_campaigns.sql`)
-[^F155]: **F155** · receita — google_search_branded_institucional — semana anterior: R\$ 67.950 (`rank_campaigns.sql`)
-[^F154]: **F154** · receita — google_search_branded_institucional — semana atual: R\$ 85.186 (`rank_campaigns.sql`)
-[^F197]: **F197** · impressões — google_search_branded_institucional — variação percentual: +13,2% (`funnel.sql`)
-[^F226]: **F226** · CPA — google_search_branded_institucional — semana atual: R\$ 8,31 (`funnel.sql`)
-[^F229]: **F229** · CPA — google_search_branded_institucional — variação percentual: -8,2% (`funnel.sql`)
-[^F160]: **F160** · receita — meta_conv_retargeting_7d — variação absoluta: +R\$ 6.776 (`rank_campaigns.sql`)
-[^F161]: **F161** · receita — meta_conv_retargeting_7d — variação percentual: +25,9% (`rank_campaigns.sql`)
-[^F159]: **F159** · receita — meta_conv_retargeting_7d — semana anterior: R\$ 26.155 (`rank_campaigns.sql`)
-[^F158]: **F158** · receita — meta_conv_retargeting_7d — semana atual: R\$ 32.931 (`rank_campaigns.sql`)
-[^F237]: **F237** · impressões — meta_conv_retargeting_7d — variação percentual: +52,8% (`funnel.sql`)
-[^F266]: **F266** · CPA — meta_conv_retargeting_7d — semana atual: R\$ 6,98 (`funnel.sql`)
-[^F269]: **F269** · CPA — meta_conv_retargeting_7d — variação percentual: +0,8% (`funnel.sql`)
-[^F164]: **F164** · receita — google_pmax_catalogo_full — variação absoluta: +R\$ 1.093 (`rank_campaigns.sql`)
-[^F165]: **F165** · receita — google_pmax_catalogo_full — variação percentual: +7,4% (`rank_campaigns.sql`)
-[^F163]: **F163** · receita — google_pmax_catalogo_full — semana anterior: R\$ 14.736 (`rank_campaigns.sql`)
-[^F162]: **F162** · receita — google_pmax_catalogo_full — semana atual: R\$ 15.829 (`rank_campaigns.sql`)
-[^F277]: **F277** · impressões — google_pmax_catalogo_full — variação percentual: +11,1% (`funnel.sql`)
-[^F306]: **F306** · CPA — google_pmax_catalogo_full — semana atual: R\$ 30,14 (`funnel.sql`)
-[^F309]: **F309** · CPA — google_pmax_catalogo_full — variação percentual: +0,2% (`funnel.sql`)
-[^F168]: **F168** · receita — google_search_generica_aquisicao — variação absoluta: -R\$ 5.954 (`rank_campaigns.sql`)
-[^F169]: **F169** · receita — google_search_generica_aquisicao — variação percentual: -18,3% (`rank_campaigns.sql`)
-[^F167]: **F167** · receita — google_search_generica_aquisicao — semana anterior: R\$ 32.466 (`rank_campaigns.sql`)
-[^F166]: **F166** · receita — google_search_generica_aquisicao — semana atual: R\$ 26.512 (`rank_campaigns.sql`)
-[^F329]: **F329** · CPC — google_search_generica_aquisicao — variação percentual: +42,0% (`funnel.sql`)
+[^F165]: **F165** · receita — google_search_branded_institucional — variação absoluta: +R\$ 17.236 (`rank_campaigns.sql`)
+[^F166]: **F166** · receita — google_search_branded_institucional — variação percentual: +25,4% (`rank_campaigns.sql`)
+[^F164]: **F164** · receita — google_search_branded_institucional — semana anterior: R\$ 67.950 (`rank_campaigns.sql`)
+[^F163]: **F163** · receita — google_search_branded_institucional — semana atual: R\$ 85.186 (`rank_campaigns.sql`)
+[^F206]: **F206** · impressões — google_search_branded_institucional — variação percentual: +13,2% (`funnel.sql`)
+[^F235]: **F235** · CPA — google_search_branded_institucional — semana atual: R\$ 8,31 (`funnel.sql`)
+[^F238]: **F238** · CPA — google_search_branded_institucional — variação percentual: -8,2% (`funnel.sql`)
+[^F169]: **F169** · receita — meta_conv_retargeting_7d — variação absoluta: +R\$ 6.776 (`rank_campaigns.sql`)
+[^F170]: **F170** · receita — meta_conv_retargeting_7d — variação percentual: +25,9% (`rank_campaigns.sql`)
+[^F168]: **F168** · receita — meta_conv_retargeting_7d — semana anterior: R\$ 26.155 (`rank_campaigns.sql`)
+[^F167]: **F167** · receita — meta_conv_retargeting_7d — semana atual: R\$ 32.931 (`rank_campaigns.sql`)
+[^F246]: **F246** · impressões — meta_conv_retargeting_7d — variação percentual: +52,8% (`funnel.sql`)
+[^F271]: **F271** · CPA — meta_conv_retargeting_7d — semana atual: R\$ 6,98 (`funnel.sql`)
+[^F274]: **F274** · CPA — meta_conv_retargeting_7d — variação percentual: +0,8% (`funnel.sql`)
+[^F173]: **F173** · receita — google_pmax_catalogo_full — variação absoluta: +R\$ 1.093 (`rank_campaigns.sql`)
+[^F174]: **F174** · receita — google_pmax_catalogo_full — variação percentual: +7,4% (`rank_campaigns.sql`)
+[^F172]: **F172** · receita — google_pmax_catalogo_full — semana anterior: R\$ 14.736 (`rank_campaigns.sql`)
+[^F171]: **F171** · receita — google_pmax_catalogo_full — semana atual: R\$ 15.829 (`rank_campaigns.sql`)
+[^F282]: **F282** · impressões — google_pmax_catalogo_full — variação percentual: +11,1% (`funnel.sql`)
+[^F311]: **F311** · CPA — google_pmax_catalogo_full — semana atual: R\$ 30,14 (`funnel.sql`)
+[^F314]: **F314** · CPA — google_pmax_catalogo_full — variação percentual: +0,2% (`funnel.sql`)
+[^F177]: **F177** · receita — google_search_generica_aquisicao — variação absoluta: -R\$ 5.954 (`rank_campaigns.sql`)
+[^F178]: **F178** · receita — google_search_generica_aquisicao — variação percentual: -18,3% (`rank_campaigns.sql`)
+[^F176]: **F176** · receita — google_search_generica_aquisicao — semana anterior: R\$ 32.466 (`rank_campaigns.sql`)
+[^F175]: **F175** · receita — google_search_generica_aquisicao — semana atual: R\$ 26.512 (`rank_campaigns.sql`)
+[^F334]: **F334** · CPC — google_search_generica_aquisicao — variação percentual: +42,0% (`funnel.sql`)
 [^F145]: **F145** · CPA — google_search_generica_aquisicao — semana atual: R\$ 77,59 (`alerts.sql`)
 [^F148]: **F148** · CPA — google_search_generica_aquisicao — variação percentual: +54,4% (`alerts.sql`)
-[^F172]: **F172** · receita — meta_conv_prospecting_interesses — variação absoluta: -R\$ 2.450 (`rank_campaigns.sql`)
-[^F173]: **F173** · receita — meta_conv_prospecting_interesses — variação percentual: -36,7% (`rank_campaigns.sql`)
-[^F171]: **F171** · receita — meta_conv_prospecting_interesses — semana anterior: R\$ 6.679 (`rank_campaigns.sql`)
-[^F170]: **F170** · receita — meta_conv_prospecting_interesses — semana atual: R\$ 4.229 (`rank_campaigns.sql`)
-[^F373]: **F373** · taxa de conversão — meta_conv_prospecting_interesses — variação percentual: -42,2% (`funnel.sql`)
+[^F181]: **F181** · receita — meta_conv_prospecting_interesses — variação absoluta: -R\$ 2.450 (`rank_campaigns.sql`)
+[^F182]: **F182** · receita — meta_conv_prospecting_interesses — variação percentual: -36,7% (`rank_campaigns.sql`)
+[^F180]: **F180** · receita — meta_conv_prospecting_interesses — semana anterior: R\$ 6.679 (`rank_campaigns.sql`)
+[^F179]: **F179** · receita — meta_conv_prospecting_interesses — semana atual: R\$ 4.229 (`rank_campaigns.sql`)
+[^F374]: **F374** · taxa de conversão — meta_conv_prospecting_interesses — variação percentual: -42,2% (`funnel.sql`)
 [^F150]: **F150** · CPA — meta_conv_prospecting_interesses — semana atual: R\$ 71,84 (`alerts.sql`)
 [^F153]: **F153** · CPA — meta_conv_prospecting_interesses — variação percentual: +91,0% (`alerts.sql`)
-[^F176]: **F176** · receita — meta_conv_lookalike_compradores — variação absoluta: -R\$ 1.507 (`rank_campaigns.sql`)
-[^F177]: **F177** · receita — meta_conv_lookalike_compradores — variação percentual: -13,8% (`rank_campaigns.sql`)
-[^F175]: **F175** · receita — meta_conv_lookalike_compradores — semana anterior: R\$ 10.938 (`rank_campaigns.sql`)
-[^F174]: **F174** · receita — meta_conv_lookalike_compradores — semana atual: R\$ 9.431 (`rank_campaigns.sql`)
-[^F417]: **F417** · ticket médio — meta_conv_lookalike_compradores — variação percentual: -7,2% (`funnel.sql`)
-[^F418]: **F418** · CPA — meta_conv_lookalike_compradores — semana atual: R\$ 26,64 (`funnel.sql`)
-[^F421]: **F421** · CPA — meta_conv_lookalike_compradores — variação percentual: +3,7% (`funnel.sql`)
+[^F185]: **F185** · receita — meta_conv_lookalike_compradores — variação absoluta: -R\$ 1.507 (`rank_campaigns.sql`)
+[^F186]: **F186** · receita — meta_conv_lookalike_compradores — variação percentual: -13,8% (`rank_campaigns.sql`)
+[^F184]: **F184** · receita — meta_conv_lookalike_compradores — semana anterior: R\$ 10.938 (`rank_campaigns.sql`)
+[^F183]: **F183** · receita — meta_conv_lookalike_compradores — semana atual: R\$ 9.431 (`rank_campaigns.sql`)
+[^F418]: **F418** · ticket médio — meta_conv_lookalike_compradores — variação percentual: -7,2% (`funnel.sql`)
+[^F419]: **F419** · CPA — meta_conv_lookalike_compradores — semana atual: R\$ 26,64 (`funnel.sql`)
+[^F422]: **F422** · CPA — meta_conv_lookalike_compradores — variação percentual: +3,7% (`funnel.sql`)
 [^F134]: **F134** · captura server-side — Meta Ads — semana anterior: 79,7% (`reconciliation.sql`)
 [^F135]: **F135** · captura server-side — Meta Ads — variação: -24,8 p.p. (`reconciliation.sql`)
 [^F125]: **F125** · limiar mínimo de captura server-side: 70,0% (`config (parâmetro do SQL)`)
 [^F146]: **F146** · CPA — google_search_generica_aquisicao — semana anterior: R\$ 50,27 (`alerts.sql`)
 [^F149]: **F149** · limiar de alta do CPA: 30,0% (`config (parâmetro do SQL)`)
 [^F151]: **F151** · CPA — meta_conv_prospecting_interesses — semana anterior: R\$ 37,62 (`alerts.sql`)
+[^F154]: **F154** · gasto — google_search_generica_aquisicao — semana atual: R\$ 7.661 (`alerts.sql`)
+[^F155]: **F155** · gasto — google_search_generica_aquisicao — semana anterior: R\$ 5.835 (`alerts.sql`)
+[^F157]: **F157** · gasto — google_search_generica_aquisicao — variação percentual: +31,3% (`alerts.sql`)
+[^F158]: **F158** · limiar de alta do gasto: 30,0% (`config (parâmetro do SQL)`)
+[^F159]: **F159** · gasto — meta_conv_retargeting_7d — semana atual: R\$ 768 (`alerts.sql`)
+[^F160]: **F160** · gasto — meta_conv_retargeting_7d — semana anterior: R\$ 581 (`alerts.sql`)
+[^F162]: **F162** · gasto — meta_conv_retargeting_7d — variação percentual: +32,3% (`alerts.sql`)

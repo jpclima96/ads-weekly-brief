@@ -53,6 +53,18 @@ alerts as (
     union all
 
     select
+        'spend_spike', 2, channel, campaign_id, campaign_name, 'spend',
+        current_value, previous_value, delta_abs, delta_pct,
+        cast($spend_increase as double)
+    from weekly_metrics
+    where scope_type = 'campaign'
+      and metric = 'spend'
+      and delta_pct >= $spend_increase
+      and current_value >= $min_spend
+
+    union all
+
+    select
         'spend_without_conversions', 2, w.channel, w.campaign_id, w.campaign_name, 'spend',
         w.current_value, w.previous_value, w.delta_abs, w.delta_pct,
         cast($min_spend as double)

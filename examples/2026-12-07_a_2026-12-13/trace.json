@@ -184,18 +184,18 @@
         "limit": 3
       },
       "facts": [
-        "F154",
-        "F155",
-        "F156",
-        "F157",
-        "F158",
-        "F159",
-        "F160",
-        "F161",
-        "F162",
         "F163",
         "F164",
-        "F165"
+        "F165",
+        "F166",
+        "F167",
+        "F168",
+        "F169",
+        "F170",
+        "F171",
+        "F172",
+        "F173",
+        "F174"
       ],
       "error": null
     },
@@ -208,18 +208,18 @@
         "limit": 3
       },
       "facts": [
-        "F166",
-        "F167",
-        "F168",
-        "F169",
-        "F170",
-        "F171",
-        "F172",
-        "F173",
-        "F174",
         "F175",
         "F176",
-        "F177"
+        "F177",
+        "F178",
+        "F179",
+        "F180",
+        "F181",
+        "F182",
+        "F183",
+        "F184",
+        "F185",
+        "F186"
       ],
       "error": null
     },
@@ -230,14 +230,14 @@
         "campaign_id": null
       },
       "facts": [
-        "F178",
-        "F179",
-        "F180",
-        "F181",
-        "F182",
-        "F183",
-        "F184",
-        "F185"
+        "F187",
+        "F188",
+        "F189",
+        "F190",
+        "F191",
+        "F192",
+        "F193",
+        "F194"
       ],
       "error": null
     },
@@ -248,14 +248,14 @@
         "campaign_id": null
       },
       "facts": [
-        "F186",
-        "F187",
-        "F188",
-        "F189",
-        "F190",
-        "F191",
-        "F192",
-        "F193"
+        "F195",
+        "F196",
+        "F197",
+        "F198",
+        "F199",
+        "F200",
+        "F201",
+        "F202"
       ],
       "error": null
     },
@@ -266,15 +266,6 @@
         "campaign_id": "g-0001"
       },
       "facts": [
-        "F194",
-        "F195",
-        "F196",
-        "F197",
-        "F198",
-        "F199",
-        "F200",
-        "F201",
-        "F202",
         "F203",
         "F204",
         "F205",
@@ -305,7 +296,16 @@
         "F230",
         "F231",
         "F232",
-        "F233"
+        "F233",
+        "F234",
+        "F235",
+        "F236",
+        "F237",
+        "F238",
+        "F239",
+        "F240",
+        "F241",
+        "F242"
       ],
       "error": null
     },
@@ -316,15 +316,6 @@
         "campaign_id": "m-0002"
       },
       "facts": [
-        "F234",
-        "F235",
-        "F236",
-        "F237",
-        "F238",
-        "F239",
-        "F240",
-        "F241",
-        "F242",
         "F243",
         "F244",
         "F245",
@@ -355,7 +346,12 @@
         "F270",
         "F271",
         "F272",
-        "F273"
+        "F273",
+        "F274",
+        "F275",
+        "F276",
+        "F277",
+        "F278"
       ],
       "error": null
     },
@@ -366,11 +362,6 @@
         "campaign_id": "g-0003"
       },
       "facts": [
-        "F274",
-        "F275",
-        "F276",
-        "F277",
-        "F278",
         "F279",
         "F280",
         "F281",
@@ -405,7 +396,12 @@
         "F310",
         "F311",
         "F312",
-        "F313"
+        "F313",
+        "F314",
+        "F315",
+        "F316",
+        "F317",
+        "F318"
       ],
       "error": null
     },
@@ -416,11 +412,6 @@
         "campaign_id": "g-0002"
       },
       "facts": [
-        "F314",
-        "F315",
-        "F316",
-        "F317",
-        "F318",
         "F319",
         "F320",
         "F321",
@@ -451,7 +442,8 @@
         "F346",
         "F347",
         "F348",
-        "F349"
+        "F349",
+        "F350"
       ],
       "error": null
     },
@@ -462,7 +454,6 @@
         "campaign_id": "m-0001"
       },
       "facts": [
-        "F350",
         "F351",
         "F352",
         "F353",
@@ -497,7 +488,8 @@
         "F382",
         "F383",
         "F384",
-        "F385"
+        "F385",
+        "F386"
       ],
       "error": null
     },
@@ -508,7 +500,6 @@
         "campaign_id": "m-0003"
       },
       "facts": [
-        "F386",
         "F387",
         "F388",
         "F389",
@@ -547,7 +538,8 @@
         "F422",
         "F423",
         "F424",
-        "F425"
+        "F425",
+        "F426"
       ],
       "error": null
     }
@@ -567,6 +559,16 @@
       "type": "cpa_spike",
       "channel": "meta",
       "campaign_id": "m-0001"
+    },
+    {
+      "type": "spend_spike",
+      "channel": "google",
+      "campaign_id": "g-0002"
+    },
+    {
+      "type": "spend_spike",
+      "channel": "meta",
+      "campaign_id": "m-0002"
     }
   ],
   "agent": null,
@@ -589,41 +591,43 @@
     "movers_up": [
       {
         "campaign_id": "g-0001",
-        "text": "A receita subiu R$ 17.236 [F156] (25,4% [F157]), indo de R$ 67.950 [F155] para R$ 85.186 [F154]. O componente do funil que mais mudou foi impressões (+13,2% [F197]); o CPA ficou em R$ 8,31 [F226] (-8,2% [F229])."
+        "text": "A receita subiu R$ 17.236 [F165] (25,4% [F166]), indo de R$ 67.950 [F164] para R$ 85.186 [F163]. O componente do funil que mais mudou foi impressões (+13,2% [F206]); o CPA ficou em R$ 8,31 [F235] (-8,2% [F238])."
       },
       {
         "campaign_id": "m-0002",
-        "text": "A receita subiu R$ 6.776 [F160] (25,9% [F161]), indo de R$ 26.155 [F159] para R$ 32.931 [F158]. O componente do funil que mais mudou foi impressões (+52,8% [F237]); o CPA ficou em R$ 6,98 [F266] (+0,8% [F269])."
+        "text": "A receita subiu R$ 6.776 [F169] (25,9% [F170]), indo de R$ 26.155 [F168] para R$ 32.931 [F167]. O componente do funil que mais mudou foi impressões (+52,8% [F246]); o CPA ficou em R$ 6,98 [F271] (+0,8% [F274])."
       },
       {
         "campaign_id": "g-0003",
-        "text": "A receita subiu R$ 1.093 [F164] (7,4% [F165]), indo de R$ 14.736 [F163] para R$ 15.829 [F162]. O componente do funil que mais mudou foi impressões (+11,1% [F277]); o CPA ficou em R$ 30,14 [F306] (+0,2% [F309])."
+        "text": "A receita subiu R$ 1.093 [F173] (7,4% [F174]), indo de R$ 14.736 [F172] para R$ 15.829 [F171]. O componente do funil que mais mudou foi impressões (+11,1% [F282]); o CPA ficou em R$ 30,14 [F311] (+0,2% [F314])."
       }
     ],
     "movers_down": [
       {
         "campaign_id": "g-0002",
-        "text": "A receita caiu R$ 5.954 [F168] (18,3% [F169]), indo de R$ 32.466 [F167] para R$ 26.512 [F166]. O componente do funil que mais mudou foi CPC (+42,0% [F329]); o CPA ficou em R$ 77,59 [F145] (+54,4% [F148])."
+        "text": "A receita caiu R$ 5.954 [F177] (18,3% [F178]), indo de R$ 32.466 [F176] para R$ 26.512 [F175]. O componente do funil que mais mudou foi CPC (+42,0% [F334]); o CPA ficou em R$ 77,59 [F145] (+54,4% [F148])."
       },
       {
         "campaign_id": "m-0001",
-        "text": "A receita caiu R$ 2.450 [F172] (36,7% [F173]), indo de R$ 6.679 [F171] para R$ 4.229 [F170]. O componente do funil que mais mudou foi taxa de conversão (-42,2% [F373]); o CPA ficou em R$ 71,84 [F150] (+91,0% [F153])."
+        "text": "A receita caiu R$ 2.450 [F181] (36,7% [F182]), indo de R$ 6.679 [F180] para R$ 4.229 [F179]. O componente do funil que mais mudou foi taxa de conversão (-42,2% [F374]); o CPA ficou em R$ 71,84 [F150] (+91,0% [F153])."
       },
       {
         "campaign_id": "m-0003",
-        "text": "A receita caiu R$ 1.507 [F176] (13,8% [F177]), indo de R$ 10.938 [F175] para R$ 9.431 [F174]. O componente do funil que mais mudou foi ticket médio (-7,2% [F417]); o CPA ficou em R$ 26,64 [F418] (+3,7% [F421])."
+        "text": "A receita caiu R$ 1.507 [F185] (13,8% [F186]), indo de R$ 10.938 [F184] para R$ 9.431 [F183]. O componente do funil que mais mudou foi ticket médio (-7,2% [F418]); o CPA ficou em R$ 26,64 [F419] (+3,7% [F422])."
       }
     ],
     "alerts": [
       "Reconciliação de conversões em Meta Ads: a captura server-side ficou em 55,0% [F133], contra 79,7% [F134] na semana anterior, uma queda de 24,8 p.p. [F135]; o limiar mínimo é 70,0% [F125]. As conversões reportadas pela plataforma nesse canal devem ser lidas com cautela até a causa ser encontrada.",
       "CPA em alta em google_search_generica_aquisicao: R$ 77,59 [F145] contra R$ 50,27 [F146] na semana anterior (+54,4% [F148]), acima do limiar de alerta de 30,0% [F149].",
-      "CPA em alta em meta_conv_prospecting_interesses: R$ 71,84 [F150] contra R$ 37,62 [F151] na semana anterior (+91,0% [F153]), acima do limiar de alerta de 30,0% [F149]."
+      "CPA em alta em meta_conv_prospecting_interesses: R$ 71,84 [F150] contra R$ 37,62 [F151] na semana anterior (+91,0% [F153]), acima do limiar de alerta de 30,0% [F149].",
+      "Gasto em alta em google_search_generica_aquisicao: R$ 7.661 [F154] contra R$ 5.835 [F155] na semana anterior (+31,3% [F157]), acima do limiar de alerta de 30,0% [F158]. Confirme se o aumento foi planejado.",
+      "Gasto em alta em meta_conv_retargeting_7d: R$ 768 [F159] contra R$ 581 [F160] na semana anterior (+32,3% [F162]), acima do limiar de alerta de 30,0% [F158]. Confirme se o aumento foi planejado."
     ],
     "next_steps": [
       "Sugestão: auditar o tracking server-side de Meta Ads (Pixel/CAPI e deduplicação por event_id) antes de mudar orçamento com base nas conversões da plataforma.",
-      "Sugestão: revisar lances, palavras-chave e concorrência em google_search_generica_aquisicao, onde o CPC variou +42,0% [F329].",
-      "Sugestão: revisar oferta, página de destino e público de meta_conv_prospecting_interesses, onde a taxa de conversão variou -42,2% [F373].",
-      "Sugestão: avaliar ampliar aos poucos o orçamento de google_search_branded_institucional, a campanha com a maior alta de receita da semana, acompanhando o ROAS."
+      "Sugestão: revisar lances, palavras-chave e concorrência em google_search_generica_aquisicao, onde o CPC variou +42,0% [F334].",
+      "Sugestão: revisar oferta, página de destino e público de meta_conv_prospecting_interesses, onde a taxa de conversão variou -42,2% [F374].",
+      "Sugestão: confirmar se o aumento de gasto em meta_conv_retargeting_7d foi planejado e acompanhar se o CPA e o ROAS da campanha se sustentam com o novo volume."
     ]
   }
 }

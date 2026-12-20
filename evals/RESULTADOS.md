@@ -133,8 +133,40 @@ destaque com menos consultas e menos da metade dos fatos citados.
 O que não mudou: o `budget_boost` (m-0002) segue fora do resumo e dos alertas nos dois redatores
 (0 de 2), e o agente investigou esse efeito em 1 de 2 casos.
 
+## Mudança 4: alerta de gasto em alta (`spend_spike`) — regra no SQL, não no prompt
+
+Como o template também deixava o aumento de orçamento de fora, a lacuna estava nas regras: nada
+apontava um salto de gasto. Regra nova em `alerts.sql`: gasto da campanha com alta de 30% ou mais
+sobre a semana anterior, com pelo menos R$ 500 na semana (o mesmo piso dos outros alertas de
+campanha). O prompt não mudou: todo alerta já é obrigatório na seção de alertas.
+
+Limiar medido no demo antes de escolher: em 720 semanas-campanha sem efeito plantado (6 cenários
+× seeds 42–51 e 100–109), a maior alta natural de gasto foi de 28%, então nenhum alarme falso a 30%.
+No aumento de orçamento plantado, a alta foi de 24% a 71%: o alerta dispara em 38 de 40 casos (só a
+seed 49 fica abaixo, com 24%).
+
+Template, offline (as duas colunas rodam o mesmo código, antes e depois da regra):
+
+| efeito em destaque (resumo ou alertas) | seeds 42–44 antes | seeds 42–44 depois | seeds 100–102 antes | seeds 100–102 depois |
+|---|---|---|---|---|
+| budget_boost | 0/6 | **6/6** | 0/6 | **6/6** |
+| cpc_spike | 6/6 | 6/6 | 2/6 | **4/6** |
+| conversion_drop | 6/6 | 6/6 | 6/6 | 6/6 |
+| tracking_gap | 6/6 | 6/6 | 6/6 | 6/6 |
+| **total** | 75% | **100%** | 58% | **92%** |
+
+Destaques indevidos seguem em 0 e o template segue 100% válido. O cenário `none` continua sem
+nenhum alerta. A alta de CPC também ganha com a regra: com +35% de CPC o gasto da g-0002 sobe, e
+na seed 102 o CPA não chegava a +30% mas o gasto passou. Na seed 101, nem o CPA nem o gasto da
+g-0002 passam de 30%, e nenhuma regra dispara.
+
+No template, os próximos passos não repetem a campanha que já tem sugestão de CPA, e não sugerem
+ampliar o orçamento da campanha cujo salto de gasto ainda precisa ser confirmado.
+
+Agente: falta medir no workflow (seeds 42 e 100).
+
 ## Próximos passos
 
-1. Aumento de orçamento (`budget_boost`): como o template também não o destaca, a lacuna está nas
-   regras de alerta, não no prompt. Não há alerta para um salto de gasto, então nada obriga o
-   relatório a apontá-lo.
+1. Medir a mudança 4 com o agente: 6 cenários × seed 42 e depois × seed 100.
+2. Alta de CPC sem alerta (seed 101): o CPA da g-0002 subiu menos de 30%. Avaliar uma regra de CPC
+   em alta só se aparecer em mais seeds; não baixar limiares para encaixar uma seed.

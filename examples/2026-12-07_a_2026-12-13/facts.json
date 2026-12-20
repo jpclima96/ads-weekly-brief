@@ -2143,6 +2143,132 @@
   },
   {
     "id": "F154",
+    "key": "campaign:g-0002|spend|current_value",
+    "label": "gasto — google_search_generica_aquisicao — semana atual",
+    "value": 7660.88,
+    "display": "R$ 7.661",
+    "kind": "value",
+    "source": "alerts.sql",
+    "sign": 0,
+    "channel": "google",
+    "campaign_id": "g-0002",
+    "metric": "spend",
+    "period": "current"
+  },
+  {
+    "id": "F155",
+    "key": "campaign:g-0002|spend|previous_value",
+    "label": "gasto — google_search_generica_aquisicao — semana anterior",
+    "value": 5835.38,
+    "display": "R$ 5.835",
+    "kind": "value",
+    "source": "alerts.sql",
+    "sign": 0,
+    "channel": "google",
+    "campaign_id": "g-0002",
+    "metric": "spend",
+    "period": "previous"
+  },
+  {
+    "id": "F156",
+    "key": "campaign:g-0002|spend|delta_abs",
+    "label": "gasto — google_search_generica_aquisicao — variação absoluta",
+    "value": 1825.5,
+    "display": "+R$ 1.826",
+    "kind": "delta_abs",
+    "source": "alerts.sql",
+    "sign": 1,
+    "channel": "google",
+    "campaign_id": "g-0002",
+    "metric": "spend",
+    "period": null
+  },
+  {
+    "id": "F157",
+    "key": "campaign:g-0002|spend|delta_pct",
+    "label": "gasto — google_search_generica_aquisicao — variação percentual",
+    "value": 0.312833097,
+    "display": "+31,3%",
+    "kind": "delta_pct",
+    "source": "alerts.sql",
+    "sign": 1,
+    "channel": "google",
+    "campaign_id": "g-0002",
+    "metric": "spend",
+    "period": null
+  },
+  {
+    "id": "F158",
+    "key": "threshold|spend_increase_pct",
+    "label": "limiar de alta do gasto",
+    "value": 0.3,
+    "display": "30,0%",
+    "kind": "threshold",
+    "source": "config (parâmetro do SQL)",
+    "sign": 0,
+    "channel": null,
+    "campaign_id": null,
+    "metric": "spend",
+    "period": null
+  },
+  {
+    "id": "F159",
+    "key": "campaign:m-0002|spend|current_value",
+    "label": "gasto — meta_conv_retargeting_7d — semana atual",
+    "value": 768.09,
+    "display": "R$ 768",
+    "kind": "value",
+    "source": "alerts.sql",
+    "sign": 0,
+    "channel": "meta",
+    "campaign_id": "m-0002",
+    "metric": "spend",
+    "period": "current"
+  },
+  {
+    "id": "F160",
+    "key": "campaign:m-0002|spend|previous_value",
+    "label": "gasto — meta_conv_retargeting_7d — semana anterior",
+    "value": 580.74,
+    "display": "R$ 581",
+    "kind": "value",
+    "source": "alerts.sql",
+    "sign": 0,
+    "channel": "meta",
+    "campaign_id": "m-0002",
+    "metric": "spend",
+    "period": "previous"
+  },
+  {
+    "id": "F161",
+    "key": "campaign:m-0002|spend|delta_abs",
+    "label": "gasto — meta_conv_retargeting_7d — variação absoluta",
+    "value": 187.35,
+    "display": "+R$ 187",
+    "kind": "delta_abs",
+    "source": "alerts.sql",
+    "sign": 1,
+    "channel": "meta",
+    "campaign_id": "m-0002",
+    "metric": "spend",
+    "period": null
+  },
+  {
+    "id": "F162",
+    "key": "campaign:m-0002|spend|delta_pct",
+    "label": "gasto — meta_conv_retargeting_7d — variação percentual",
+    "value": 0.322605641,
+    "display": "+32,3%",
+    "kind": "delta_pct",
+    "source": "alerts.sql",
+    "sign": 1,
+    "channel": "meta",
+    "campaign_id": "m-0002",
+    "metric": "spend",
+    "period": null
+  },
+  {
+    "id": "F163",
     "key": "campaign:g-0001|conversion_value|current_value",
     "label": "receita — google_search_branded_institucional — semana atual",
     "value": 85186.5,
@@ -2156,7 +2282,7 @@
     "period": "current"
   },
   {
-    "id": "F155",
+    "id": "F164",
     "key": "campaign:g-0001|conversion_value|previous_value",
     "label": "receita — google_search_branded_institucional — semana anterior",
     "value": 67950.25,
@@ -2170,7 +2296,7 @@
     "period": "previous"
   },
   {
-    "id": "F156",
+    "id": "F165",
     "key": "campaign:g-0001|conversion_value|delta_abs",
     "label": "receita — google_search_branded_institucional — variação absoluta",
     "value": 17236.25,
@@ -2184,7 +2310,7 @@
     "period": null
   },
   {
-    "id": "F157",
+    "id": "F166",
     "key": "campaign:g-0001|conversion_value|delta_pct",
     "label": "receita — google_search_branded_institucional — variação percentual",
     "value": 0.253659847,
@@ -2198,7 +2324,7 @@
     "period": null
   },
   {
-    "id": "F158",
+    "id": "F167",
     "key": "campaign:m-0002|conversion_value|current_value",
     "label": "receita — meta_conv_retargeting_7d — semana atual",
     "value": 32930.98,
@@ -2212,7 +2338,7 @@
     "period": "current"
   },
   {
-    "id": "F159",
+    "id": "F168",
     "key": "campaign:m-0002|conversion_value|previous_value",
     "label": "receita — meta_conv_retargeting_7d — semana anterior",
     "value": 26154.73,
@@ -2226,7 +2352,7 @@
     "period": "previous"
   },
   {
-    "id": "F160",
+    "id": "F169",
     "key": "campaign:m-0002|conversion_value|delta_abs",
     "label": "receita — meta_conv_retargeting_7d — variação absoluta",
     "value": 6776.25,
@@ -2240,7 +2366,7 @@
     "period": null
   },
   {
-    "id": "F161",
+    "id": "F170",
     "key": "campaign:m-0002|conversion_value|delta_pct",
     "label": "receita — meta_conv_retargeting_7d — variação percentual",
     "value": 0.259083156,
@@ -2254,7 +2380,7 @@
     "period": null
   },
   {
-    "id": "F162",
+    "id": "F171",
     "key": "campaign:g-0003|conversion_value|current_value",
     "label": "receita — google_pmax_catalogo_full — semana atual",
     "value": 15829.36,
@@ -2268,7 +2394,7 @@
     "period": "current"
   },
   {
-    "id": "F163",
+    "id": "F172",
     "key": "campaign:g-0003|conversion_value|previous_value",
     "label": "receita — google_pmax_catalogo_full — semana anterior",
     "value": 14736.14,
@@ -2282,7 +2408,7 @@
     "period": "previous"
   },
   {
-    "id": "F164",
+    "id": "F173",
     "key": "campaign:g-0003|conversion_value|delta_abs",
     "label": "receita — google_pmax_catalogo_full — variação absoluta",
     "value": 1093.22,
@@ -2296,7 +2422,7 @@
     "period": null
   },
   {
-    "id": "F165",
+    "id": "F174",
     "key": "campaign:g-0003|conversion_value|delta_pct",
     "label": "receita — google_pmax_catalogo_full — variação percentual",
     "value": 0.07418632,
@@ -2310,7 +2436,7 @@
     "period": null
   },
   {
-    "id": "F166",
+    "id": "F175",
     "key": "campaign:g-0002|conversion_value|current_value",
     "label": "receita — google_search_generica_aquisicao — semana atual",
     "value": 26511.97,
@@ -2324,7 +2450,7 @@
     "period": "current"
   },
   {
-    "id": "F167",
+    "id": "F176",
     "key": "campaign:g-0002|conversion_value|previous_value",
     "label": "receita — google_search_generica_aquisicao — semana anterior",
     "value": 32465.51,
@@ -2338,7 +2464,7 @@
     "period": "previous"
   },
   {
-    "id": "F168",
+    "id": "F177",
     "key": "campaign:g-0002|conversion_value|delta_abs",
     "label": "receita — google_search_generica_aquisicao — variação absoluta",
     "value": -5953.54,
@@ -2352,7 +2478,7 @@
     "period": null
   },
   {
-    "id": "F169",
+    "id": "F178",
     "key": "campaign:g-0002|conversion_value|delta_pct",
     "label": "receita — google_search_generica_aquisicao — variação percentual",
     "value": -0.183380455,
@@ -2366,7 +2492,7 @@
     "period": null
   },
   {
-    "id": "F170",
+    "id": "F179",
     "key": "campaign:m-0001|conversion_value|current_value",
     "label": "receita — meta_conv_prospecting_interesses — semana atual",
     "value": 4228.88,
@@ -2380,7 +2506,7 @@
     "period": "current"
   },
   {
-    "id": "F171",
+    "id": "F180",
     "key": "campaign:m-0001|conversion_value|previous_value",
     "label": "receita — meta_conv_prospecting_interesses — semana anterior",
     "value": 6678.57,
@@ -2394,7 +2520,7 @@
     "period": "previous"
   },
   {
-    "id": "F172",
+    "id": "F181",
     "key": "campaign:m-0001|conversion_value|delta_abs",
     "label": "receita — meta_conv_prospecting_interesses — variação absoluta",
     "value": -2449.69,
@@ -2408,7 +2534,7 @@
     "period": null
   },
   {
-    "id": "F173",
+    "id": "F182",
     "key": "campaign:m-0001|conversion_value|delta_pct",
     "label": "receita — meta_conv_prospecting_interesses — variação percentual",
     "value": -0.366798581,
@@ -2422,7 +2548,7 @@
     "period": null
   },
   {
-    "id": "F174",
+    "id": "F183",
     "key": "campaign:m-0003|conversion_value|current_value",
     "label": "receita — meta_conv_lookalike_compradores — semana atual",
     "value": 9431.33,
@@ -2436,7 +2562,7 @@
     "period": "current"
   },
   {
-    "id": "F175",
+    "id": "F184",
     "key": "campaign:m-0003|conversion_value|previous_value",
     "label": "receita — meta_conv_lookalike_compradores — semana anterior",
     "value": 10938.4,
@@ -2450,7 +2576,7 @@
     "period": "previous"
   },
   {
-    "id": "F176",
+    "id": "F185",
     "key": "campaign:m-0003|conversion_value|delta_abs",
     "label": "receita — meta_conv_lookalike_compradores — variação absoluta",
     "value": -1507.07,
@@ -2464,7 +2590,7 @@
     "period": null
   },
   {
-    "id": "F177",
+    "id": "F186",
     "key": "campaign:m-0003|conversion_value|delta_pct",
     "label": "receita — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.13777792,
@@ -2478,7 +2604,7 @@
     "period": null
   },
   {
-    "id": "F178",
+    "id": "F187",
     "key": "channel:google|cvr|current_value",
     "label": "taxa de conversão — Google Ads — semana atual",
     "value": 0.06529882,
@@ -2492,7 +2618,7 @@
     "period": "current"
   },
   {
-    "id": "F179",
+    "id": "F188",
     "key": "channel:google|cvr|previous_value",
     "label": "taxa de conversão — Google Ads — semana anterior",
     "value": 0.061902754,
@@ -2506,7 +2632,7 @@
     "period": "previous"
   },
   {
-    "id": "F180",
+    "id": "F189",
     "key": "channel:google|cvr|delta_abs",
     "label": "taxa de conversão — Google Ads — variação absoluta",
     "value": 0.003396066,
@@ -2520,7 +2646,7 @@
     "period": null
   },
   {
-    "id": "F181",
+    "id": "F190",
     "key": "channel:google|cvr|delta_pct",
     "label": "taxa de conversão — Google Ads — variação percentual",
     "value": 0.054861311,
@@ -2534,7 +2660,7 @@
     "period": null
   },
   {
-    "id": "F182",
+    "id": "F191",
     "key": "channel:google|aov|current_value",
     "label": "ticket médio — Google Ads — semana atual",
     "value": 303.187402422,
@@ -2548,7 +2674,7 @@
     "period": "current"
   },
   {
-    "id": "F183",
+    "id": "F192",
     "key": "channel:google|aov|previous_value",
     "label": "ticket médio — Google Ads — semana anterior",
     "value": 304.576991814,
@@ -2562,7 +2688,7 @@
     "period": "previous"
   },
   {
-    "id": "F184",
+    "id": "F193",
     "key": "channel:google|aov|delta_abs",
     "label": "ticket médio — Google Ads — variação absoluta",
     "value": -1.389589392,
@@ -2576,7 +2702,7 @@
     "period": null
   },
   {
-    "id": "F185",
+    "id": "F194",
     "key": "channel:google|aov|delta_pct",
     "label": "ticket médio — Google Ads — variação percentual",
     "value": -0.004562358,
@@ -2590,7 +2716,7 @@
     "period": null
   },
   {
-    "id": "F186",
+    "id": "F195",
     "key": "channel:meta|cvr|current_value",
     "label": "taxa de conversão — Meta Ads — semana atual",
     "value": 0.040961341,
@@ -2604,7 +2730,7 @@
     "period": "current"
   },
   {
-    "id": "F187",
+    "id": "F196",
     "key": "channel:meta|cvr|previous_value",
     "label": "taxa de conversão — Meta Ads — semana anterior",
     "value": 0.041130508,
@@ -2618,7 +2744,7 @@
     "period": "previous"
   },
   {
-    "id": "F188",
+    "id": "F197",
     "key": "channel:meta|cvr|delta_abs",
     "label": "taxa de conversão — Meta Ads — variação absoluta",
     "value": -0.000169167,
@@ -2632,7 +2758,7 @@
     "period": null
   },
   {
-    "id": "F189",
+    "id": "F198",
     "key": "channel:meta|cvr|delta_pct",
     "label": "taxa de conversão — Meta Ads — variação percentual",
     "value": -0.004112932,
@@ -2646,7 +2772,7 @@
     "period": null
   },
   {
-    "id": "F190",
+    "id": "F199",
     "key": "channel:meta|aov|current_value",
     "label": "ticket médio — Meta Ads — semana atual",
     "value": 297.91592067,
@@ -2660,7 +2786,7 @@
     "period": "current"
   },
   {
-    "id": "F191",
+    "id": "F200",
     "key": "channel:meta|aov|previous_value",
     "label": "ticket médio — Meta Ads — semana anterior",
     "value": 308.915794956,
@@ -2674,7 +2800,7 @@
     "period": "previous"
   },
   {
-    "id": "F192",
+    "id": "F201",
     "key": "channel:meta|aov|delta_abs",
     "label": "ticket médio — Meta Ads — variação absoluta",
     "value": -10.999874286,
@@ -2688,7 +2814,7 @@
     "period": null
   },
   {
-    "id": "F193",
+    "id": "F202",
     "key": "channel:meta|aov|delta_pct",
     "label": "ticket médio — Meta Ads — variação percentual",
     "value": -0.035608002,
@@ -2702,7 +2828,7 @@
     "period": null
   },
   {
-    "id": "F194",
+    "id": "F203",
     "key": "campaign:g-0001|impressions|current_value",
     "label": "impressões — google_search_branded_institucional — semana atual",
     "value": 22715.0,
@@ -2716,7 +2842,7 @@
     "period": "current"
   },
   {
-    "id": "F195",
+    "id": "F204",
     "key": "campaign:g-0001|impressions|previous_value",
     "label": "impressões — google_search_branded_institucional — semana anterior",
     "value": 20060.0,
@@ -2730,7 +2856,7 @@
     "period": "previous"
   },
   {
-    "id": "F196",
+    "id": "F205",
     "key": "campaign:g-0001|impressions|delta_abs",
     "label": "impressões — google_search_branded_institucional — variação absoluta",
     "value": 2655.0,
@@ -2744,7 +2870,7 @@
     "period": null
   },
   {
-    "id": "F197",
+    "id": "F206",
     "key": "campaign:g-0001|impressions|delta_pct",
     "label": "impressões — google_search_branded_institucional — variação percentual",
     "value": 0.132352941,
@@ -2758,7 +2884,7 @@
     "period": null
   },
   {
-    "id": "F198",
+    "id": "F207",
     "key": "campaign:g-0001|ctr|current_value",
     "label": "CTR — google_search_branded_institucional — semana atual",
     "value": 0.087123046,
@@ -2772,7 +2898,7 @@
     "period": "current"
   },
   {
-    "id": "F199",
+    "id": "F208",
     "key": "campaign:g-0001|ctr|previous_value",
     "label": "CTR — google_search_branded_institucional — semana anterior",
     "value": 0.084695912,
@@ -2786,7 +2912,7 @@
     "period": "previous"
   },
   {
-    "id": "F200",
+    "id": "F209",
     "key": "campaign:g-0001|ctr|delta_abs",
     "label": "CTR — google_search_branded_institucional — variação absoluta",
     "value": 0.002427134,
@@ -2800,7 +2926,7 @@
     "period": null
   },
   {
-    "id": "F201",
+    "id": "F210",
     "key": "campaign:g-0001|ctr|delta_pct",
     "label": "CTR — google_search_branded_institucional — variação percentual",
     "value": 0.02865704,
@@ -2814,7 +2940,7 @@
     "period": null
   },
   {
-    "id": "F202",
+    "id": "F211",
     "key": "campaign:g-0001|clicks|current_value",
     "label": "cliques — google_search_branded_institucional — semana atual",
     "value": 1979.0,
@@ -2828,7 +2954,7 @@
     "period": "current"
   },
   {
-    "id": "F203",
+    "id": "F212",
     "key": "campaign:g-0001|clicks|previous_value",
     "label": "cliques — google_search_branded_institucional — semana anterior",
     "value": 1699.0,
@@ -2842,7 +2968,7 @@
     "period": "previous"
   },
   {
-    "id": "F204",
+    "id": "F213",
     "key": "campaign:g-0001|clicks|delta_abs",
     "label": "cliques — google_search_branded_institucional — variação absoluta",
     "value": 280.0,
@@ -2856,7 +2982,7 @@
     "period": null
   },
   {
-    "id": "F205",
+    "id": "F214",
     "key": "campaign:g-0001|clicks|delta_pct",
     "label": "cliques — google_search_branded_institucional — variação percentual",
     "value": 0.164802825,
@@ -2870,7 +2996,7 @@
     "period": null
   },
   {
-    "id": "F206",
+    "id": "F215",
     "key": "campaign:g-0001|cpc|current_value",
     "label": "CPC — google_search_branded_institucional — semana atual",
     "value": 1.095694795,
@@ -2884,7 +3010,7 @@
     "period": "current"
   },
   {
-    "id": "F207",
+    "id": "F216",
     "key": "campaign:g-0001|cpc|previous_value",
     "label": "CPC — google_search_branded_institucional — semana anterior",
     "value": 1.110653325,
@@ -2898,7 +3024,7 @@
     "period": "previous"
   },
   {
-    "id": "F208",
+    "id": "F217",
     "key": "campaign:g-0001|cpc|delta_abs",
     "label": "CPC — google_search_branded_institucional — variação absoluta",
     "value": -0.01495853,
@@ -2912,7 +3038,7 @@
     "period": null
   },
   {
-    "id": "F209",
+    "id": "F218",
     "key": "campaign:g-0001|cpc|delta_pct",
     "label": "CPC — google_search_branded_institucional — variação percentual",
     "value": -0.013468226,
@@ -2926,7 +3052,7 @@
     "period": null
   },
   {
-    "id": "F210",
+    "id": "F219",
     "key": "campaign:g-0001|spend|current_value",
     "label": "gasto — google_search_branded_institucional — semana atual",
     "value": 2168.38,
@@ -2940,7 +3066,7 @@
     "period": "current"
   },
   {
-    "id": "F211",
+    "id": "F220",
     "key": "campaign:g-0001|spend|previous_value",
     "label": "gasto — google_search_branded_institucional — semana anterior",
     "value": 1887.0,
@@ -2954,7 +3080,7 @@
     "period": "previous"
   },
   {
-    "id": "F212",
+    "id": "F221",
     "key": "campaign:g-0001|spend|delta_abs",
     "label": "gasto — google_search_branded_institucional — variação absoluta",
     "value": 281.38,
@@ -2968,7 +3094,7 @@
     "period": null
   },
   {
-    "id": "F213",
+    "id": "F222",
     "key": "campaign:g-0001|spend|delta_pct",
     "label": "gasto — google_search_branded_institucional — variação percentual",
     "value": 0.149114997,
@@ -2982,7 +3108,7 @@
     "period": null
   },
   {
-    "id": "F214",
+    "id": "F223",
     "key": "campaign:g-0001|cvr|current_value",
     "label": "taxa de conversão — google_search_branded_institucional — semana atual",
     "value": 0.13185144,
@@ -2996,7 +3122,7 @@
     "period": "current"
   },
   {
-    "id": "F215",
+    "id": "F224",
     "key": "campaign:g-0001|cvr|previous_value",
     "label": "taxa de conversão — google_search_branded_institucional — semana anterior",
     "value": 0.122639906,
@@ -3010,7 +3136,7 @@
     "period": "previous"
   },
   {
-    "id": "F216",
+    "id": "F225",
     "key": "campaign:g-0001|cvr|delta_abs",
     "label": "taxa de conversão — google_search_branded_institucional — variação absoluta",
     "value": 0.009211534,
@@ -3024,7 +3150,7 @@
     "period": null
   },
   {
-    "id": "F217",
+    "id": "F226",
     "key": "campaign:g-0001|cvr|delta_pct",
     "label": "taxa de conversão — google_search_branded_institucional — variação percentual",
     "value": 0.075110416,
@@ -3038,7 +3164,7 @@
     "period": null
   },
   {
-    "id": "F218",
+    "id": "F227",
     "key": "campaign:g-0001|conversions|current_value",
     "label": "conversões — google_search_branded_institucional — semana atual",
     "value": 260.934,
@@ -3052,7 +3178,7 @@
     "period": "current"
   },
   {
-    "id": "F219",
+    "id": "F228",
     "key": "campaign:g-0001|conversions|previous_value",
     "label": "conversões — google_search_branded_institucional — semana anterior",
     "value": 208.3652,
@@ -3066,7 +3192,7 @@
     "period": "previous"
   },
   {
-    "id": "F220",
+    "id": "F229",
     "key": "campaign:g-0001|conversions|delta_abs",
     "label": "conversões — google_search_branded_institucional — variação absoluta",
     "value": 52.5688,
@@ -3080,7 +3206,7 @@
     "period": null
   },
   {
-    "id": "F221",
+    "id": "F230",
     "key": "campaign:g-0001|conversions|delta_pct",
     "label": "conversões — google_search_branded_institucional — variação percentual",
     "value": 0.252291649,
@@ -3094,7 +3220,7 @@
     "period": null
   },
   {
-    "id": "F222",
+    "id": "F231",
     "key": "campaign:g-0001|aov|current_value",
     "label": "ticket médio — google_search_branded_institucional — semana atual",
     "value": 326.4676125,
@@ -3108,7 +3234,7 @@
     "period": "current"
   },
   {
-    "id": "F223",
+    "id": "F232",
     "key": "campaign:g-0001|aov|previous_value",
     "label": "ticket médio — google_search_branded_institucional — semana anterior",
     "value": 326.111318013,
@@ -3122,7 +3248,7 @@
     "period": "previous"
   },
   {
-    "id": "F224",
+    "id": "F233",
     "key": "campaign:g-0001|aov|delta_abs",
     "label": "ticket médio — google_search_branded_institucional — variação absoluta",
     "value": 0.356294487,
@@ -3136,7 +3262,7 @@
     "period": null
   },
   {
-    "id": "F225",
+    "id": "F234",
     "key": "campaign:g-0001|aov|delta_pct",
     "label": "ticket médio — google_search_branded_institucional — variação percentual",
     "value": 0.001092555,
@@ -3150,7 +3276,7 @@
     "period": null
   },
   {
-    "id": "F226",
+    "id": "F235",
     "key": "campaign:g-0001|cpa|current_value",
     "label": "CPA — google_search_branded_institucional — semana atual",
     "value": 8.310070746,
@@ -3164,7 +3290,7 @@
     "period": "current"
   },
   {
-    "id": "F227",
+    "id": "F236",
     "key": "campaign:g-0001|cpa|previous_value",
     "label": "CPA — google_search_branded_institucional — semana anterior",
     "value": 9.056214761,
@@ -3178,7 +3304,7 @@
     "period": "previous"
   },
   {
-    "id": "F228",
+    "id": "F237",
     "key": "campaign:g-0001|cpa|delta_abs",
     "label": "CPA — google_search_branded_institucional — variação absoluta",
     "value": -0.746144016,
@@ -3192,7 +3318,7 @@
     "period": null
   },
   {
-    "id": "F229",
+    "id": "F238",
     "key": "campaign:g-0001|cpa|delta_pct",
     "label": "CPA — google_search_branded_institucional — variação percentual",
     "value": -0.082390274,
@@ -3206,7 +3332,7 @@
     "period": null
   },
   {
-    "id": "F230",
+    "id": "F239",
     "key": "campaign:g-0001|roas|current_value",
     "label": "ROAS — google_search_branded_institucional — semana atual",
     "value": 39.285780168,
@@ -3220,7 +3346,7 @@
     "period": "current"
   },
   {
-    "id": "F231",
+    "id": "F240",
     "key": "campaign:g-0001|roas|previous_value",
     "label": "ROAS — google_search_branded_institucional — semana anterior",
     "value": 36.009671436,
@@ -3234,7 +3360,7 @@
     "period": "previous"
   },
   {
-    "id": "F232",
+    "id": "F241",
     "key": "campaign:g-0001|roas|delta_abs",
     "label": "ROAS — google_search_branded_institucional — variação absoluta",
     "value": 3.276108732,
@@ -3248,7 +3374,7 @@
     "period": null
   },
   {
-    "id": "F233",
+    "id": "F242",
     "key": "campaign:g-0001|roas|delta_pct",
     "label": "ROAS — google_search_branded_institucional — variação percentual",
     "value": 0.090978579,
@@ -3262,7 +3388,7 @@
     "period": null
   },
   {
-    "id": "F234",
+    "id": "F243",
     "key": "campaign:m-0002|impressions|current_value",
     "label": "impressões — meta_conv_retargeting_7d — semana atual",
     "value": 50380.0,
@@ -3276,7 +3402,7 @@
     "period": "current"
   },
   {
-    "id": "F235",
+    "id": "F244",
     "key": "campaign:m-0002|impressions|previous_value",
     "label": "impressões — meta_conv_retargeting_7d — semana anterior",
     "value": 32966.0,
@@ -3290,7 +3416,7 @@
     "period": "previous"
   },
   {
-    "id": "F236",
+    "id": "F245",
     "key": "campaign:m-0002|impressions|delta_abs",
     "label": "impressões — meta_conv_retargeting_7d — variação absoluta",
     "value": 17414.0,
@@ -3304,7 +3430,7 @@
     "period": null
   },
   {
-    "id": "F237",
+    "id": "F246",
     "key": "campaign:m-0002|impressions|delta_pct",
     "label": "impressões — meta_conv_retargeting_7d — variação percentual",
     "value": 0.528241218,
@@ -3318,7 +3444,7 @@
     "period": null
   },
   {
-    "id": "F238",
+    "id": "F247",
     "key": "campaign:m-0002|ctr|current_value",
     "label": "CTR — meta_conv_retargeting_7d — semana atual",
     "value": 0.027312426,
@@ -3332,7 +3458,7 @@
     "period": "current"
   },
   {
-    "id": "F239",
+    "id": "F248",
     "key": "campaign:m-0002|ctr|previous_value",
     "label": "CTR — meta_conv_retargeting_7d — semana anterior",
     "value": 0.030667961,
@@ -3346,7 +3472,7 @@
     "period": "previous"
   },
   {
-    "id": "F240",
+    "id": "F249",
     "key": "campaign:m-0002|ctr|delta_abs",
     "label": "CTR — meta_conv_retargeting_7d — variação absoluta",
     "value": -0.003355535,
@@ -3360,7 +3486,7 @@
     "period": null
   },
   {
-    "id": "F241",
+    "id": "F250",
     "key": "campaign:m-0002|ctr|delta_pct",
     "label": "CTR — meta_conv_retargeting_7d — variação percentual",
     "value": -0.109415014,
@@ -3374,7 +3500,7 @@
     "period": null
   },
   {
-    "id": "F242",
+    "id": "F251",
     "key": "campaign:m-0002|clicks|current_value",
     "label": "cliques — meta_conv_retargeting_7d — semana atual",
     "value": 1376.0,
@@ -3388,7 +3514,7 @@
     "period": "current"
   },
   {
-    "id": "F243",
+    "id": "F252",
     "key": "campaign:m-0002|clicks|previous_value",
     "label": "cliques — meta_conv_retargeting_7d — semana anterior",
     "value": 1011.0,
@@ -3402,7 +3528,7 @@
     "period": "previous"
   },
   {
-    "id": "F244",
+    "id": "F253",
     "key": "campaign:m-0002|clicks|delta_abs",
     "label": "cliques — meta_conv_retargeting_7d — variação absoluta",
     "value": 365.0,
@@ -3416,7 +3542,7 @@
     "period": null
   },
   {
-    "id": "F245",
+    "id": "F254",
     "key": "campaign:m-0002|clicks|delta_pct",
     "label": "cliques — meta_conv_retargeting_7d — variação percentual",
     "value": 0.361028684,
@@ -3430,7 +3556,7 @@
     "period": null
   },
   {
-    "id": "F246",
+    "id": "F255",
     "key": "campaign:m-0002|cpc|current_value",
     "label": "CPC — meta_conv_retargeting_7d — semana atual",
     "value": 0.558204942,
@@ -3444,7 +3570,7 @@
     "period": "current"
   },
   {
-    "id": "F247",
+    "id": "F256",
     "key": "campaign:m-0002|cpc|previous_value",
     "label": "CPC — meta_conv_retargeting_7d — semana anterior",
     "value": 0.574421365,
@@ -3458,7 +3584,7 @@
     "period": "previous"
   },
   {
-    "id": "F248",
+    "id": "F257",
     "key": "campaign:m-0002|cpc|delta_abs",
     "label": "CPC — meta_conv_retargeting_7d — variação absoluta",
     "value": -0.016216423,
@@ -3472,7 +3598,7 @@
     "period": null
   },
   {
-    "id": "F249",
+    "id": "F258",
     "key": "campaign:m-0002|cpc|delta_pct",
     "label": "CPC — meta_conv_retargeting_7d — variação percentual",
     "value": -0.028230884,
@@ -3486,63 +3612,7 @@
     "period": null
   },
   {
-    "id": "F250",
-    "key": "campaign:m-0002|spend|current_value",
-    "label": "gasto — meta_conv_retargeting_7d — semana atual",
-    "value": 768.09,
-    "display": "R$ 768",
-    "kind": "value",
-    "source": "funnel.sql",
-    "sign": 0,
-    "channel": "meta",
-    "campaign_id": "m-0002",
-    "metric": "spend",
-    "period": "current"
-  },
-  {
-    "id": "F251",
-    "key": "campaign:m-0002|spend|previous_value",
-    "label": "gasto — meta_conv_retargeting_7d — semana anterior",
-    "value": 580.74,
-    "display": "R$ 581",
-    "kind": "value",
-    "source": "funnel.sql",
-    "sign": 0,
-    "channel": "meta",
-    "campaign_id": "m-0002",
-    "metric": "spend",
-    "period": "previous"
-  },
-  {
-    "id": "F252",
-    "key": "campaign:m-0002|spend|delta_abs",
-    "label": "gasto — meta_conv_retargeting_7d — variação absoluta",
-    "value": 187.35,
-    "display": "+R$ 187",
-    "kind": "delta_abs",
-    "source": "funnel.sql",
-    "sign": 1,
-    "channel": "meta",
-    "campaign_id": "m-0002",
-    "metric": "spend",
-    "period": null
-  },
-  {
-    "id": "F253",
-    "key": "campaign:m-0002|spend|delta_pct",
-    "label": "gasto — meta_conv_retargeting_7d — variação percentual",
-    "value": 0.322605641,
-    "display": "+32,3%",
-    "kind": "delta_pct",
-    "source": "funnel.sql",
-    "sign": 1,
-    "channel": "meta",
-    "campaign_id": "m-0002",
-    "metric": "spend",
-    "period": null
-  },
-  {
-    "id": "F254",
+    "id": "F259",
     "key": "campaign:m-0002|cvr|current_value",
     "label": "taxa de conversão — meta_conv_retargeting_7d — semana atual",
     "value": 0.080013227,
@@ -3556,7 +3626,7 @@
     "period": "current"
   },
   {
-    "id": "F255",
+    "id": "F260",
     "key": "campaign:m-0002|cvr|previous_value",
     "label": "taxa de conversão — meta_conv_retargeting_7d — semana anterior",
     "value": 0.082987834,
@@ -3570,7 +3640,7 @@
     "period": "previous"
   },
   {
-    "id": "F256",
+    "id": "F261",
     "key": "campaign:m-0002|cvr|delta_abs",
     "label": "taxa de conversão — meta_conv_retargeting_7d — variação absoluta",
     "value": -0.002974607,
@@ -3584,7 +3654,7 @@
     "period": null
   },
   {
-    "id": "F257",
+    "id": "F262",
     "key": "campaign:m-0002|cvr|delta_pct",
     "label": "taxa de conversão — meta_conv_retargeting_7d — variação percentual",
     "value": -0.035843894,
@@ -3598,7 +3668,7 @@
     "period": null
   },
   {
-    "id": "F258",
+    "id": "F263",
     "key": "campaign:m-0002|conversions|current_value",
     "label": "conversões — meta_conv_retargeting_7d — semana atual",
     "value": 110.0982,
@@ -3612,7 +3682,7 @@
     "period": "current"
   },
   {
-    "id": "F259",
+    "id": "F264",
     "key": "campaign:m-0002|conversions|previous_value",
     "label": "conversões — meta_conv_retargeting_7d — semana anterior",
     "value": 83.9007,
@@ -3626,7 +3696,7 @@
     "period": "previous"
   },
   {
-    "id": "F260",
+    "id": "F265",
     "key": "campaign:m-0002|conversions|delta_abs",
     "label": "conversões — meta_conv_retargeting_7d — variação absoluta",
     "value": 26.1975,
@@ -3640,7 +3710,7 @@
     "period": null
   },
   {
-    "id": "F261",
+    "id": "F266",
     "key": "campaign:m-0002|conversions|delta_pct",
     "label": "conversões — meta_conv_retargeting_7d — variação percentual",
     "value": 0.312244117,
@@ -3654,7 +3724,7 @@
     "period": null
   },
   {
-    "id": "F262",
+    "id": "F267",
     "key": "campaign:m-0002|aov|current_value",
     "label": "ticket médio — meta_conv_retargeting_7d — semana atual",
     "value": 299.105525794,
@@ -3668,7 +3738,7 @@
     "period": "current"
   },
   {
-    "id": "F263",
+    "id": "F268",
     "key": "campaign:m-0002|aov|previous_value",
     "label": "ticket médio — meta_conv_retargeting_7d — semana anterior",
     "value": 311.734347866,
@@ -3682,7 +3752,7 @@
     "period": "previous"
   },
   {
-    "id": "F264",
+    "id": "F269",
     "key": "campaign:m-0002|aov|delta_abs",
     "label": "ticket médio — meta_conv_retargeting_7d — variação absoluta",
     "value": -12.628822072,
@@ -3696,7 +3766,7 @@
     "period": null
   },
   {
-    "id": "F265",
+    "id": "F270",
     "key": "campaign:m-0002|aov|delta_pct",
     "label": "ticket médio — meta_conv_retargeting_7d — variação percentual",
     "value": -0.040511487,
@@ -3710,7 +3780,7 @@
     "period": null
   },
   {
-    "id": "F266",
+    "id": "F271",
     "key": "campaign:m-0002|cpa|current_value",
     "label": "CPA — meta_conv_retargeting_7d — semana atual",
     "value": 6.976408334,
@@ -3724,7 +3794,7 @@
     "period": "current"
   },
   {
-    "id": "F267",
+    "id": "F272",
     "key": "campaign:m-0002|cpa|previous_value",
     "label": "CPA — meta_conv_retargeting_7d — semana anterior",
     "value": 6.921753931,
@@ -3738,7 +3808,7 @@
     "period": "previous"
   },
   {
-    "id": "F268",
+    "id": "F273",
     "key": "campaign:m-0002|cpa|delta_abs",
     "label": "CPA — meta_conv_retargeting_7d — variação absoluta",
     "value": 0.054654403,
@@ -3752,7 +3822,7 @@
     "period": null
   },
   {
-    "id": "F269",
+    "id": "F274",
     "key": "campaign:m-0002|cpa|delta_pct",
     "label": "CPA — meta_conv_retargeting_7d — variação percentual",
     "value": 0.007896034,
@@ -3766,7 +3836,7 @@
     "period": null
   },
   {
-    "id": "F270",
+    "id": "F275",
     "key": "campaign:m-0002|roas|current_value",
     "label": "ROAS — meta_conv_retargeting_7d — semana atual",
     "value": 42.873855928,
@@ -3780,7 +3850,7 @@
     "period": "current"
   },
   {
-    "id": "F271",
+    "id": "F276",
     "key": "campaign:m-0002|roas|previous_value",
     "label": "ROAS — meta_conv_retargeting_7d — semana anterior",
     "value": 45.036901195,
@@ -3794,7 +3864,7 @@
     "period": "previous"
   },
   {
-    "id": "F272",
+    "id": "F277",
     "key": "campaign:m-0002|roas|delta_abs",
     "label": "ROAS — meta_conv_retargeting_7d — variação absoluta",
     "value": -2.163045267,
@@ -3808,7 +3878,7 @@
     "period": null
   },
   {
-    "id": "F273",
+    "id": "F278",
     "key": "campaign:m-0002|roas|delta_pct",
     "label": "ROAS — meta_conv_retargeting_7d — variação percentual",
     "value": -0.048028288,
@@ -3822,7 +3892,7 @@
     "period": null
   },
   {
-    "id": "F274",
+    "id": "F279",
     "key": "campaign:g-0003|impressions|current_value",
     "label": "impressões — google_pmax_catalogo_full — semana atual",
     "value": 134269.0,
@@ -3836,7 +3906,7 @@
     "period": "current"
   },
   {
-    "id": "F275",
+    "id": "F280",
     "key": "campaign:g-0003|impressions|previous_value",
     "label": "impressões — google_pmax_catalogo_full — semana anterior",
     "value": 120822.0,
@@ -3850,7 +3920,7 @@
     "period": "previous"
   },
   {
-    "id": "F276",
+    "id": "F281",
     "key": "campaign:g-0003|impressions|delta_abs",
     "label": "impressões — google_pmax_catalogo_full — variação absoluta",
     "value": 13447.0,
@@ -3864,7 +3934,7 @@
     "period": null
   },
   {
-    "id": "F277",
+    "id": "F282",
     "key": "campaign:g-0003|impressions|delta_pct",
     "label": "impressões — google_pmax_catalogo_full — variação percentual",
     "value": 0.111295956,
@@ -3878,7 +3948,7 @@
     "period": null
   },
   {
-    "id": "F278",
+    "id": "F283",
     "key": "campaign:g-0003|ctr|current_value",
     "label": "CTR — google_pmax_catalogo_full — semana atual",
     "value": 0.012251525,
@@ -3892,7 +3962,7 @@
     "period": "current"
   },
   {
-    "id": "F279",
+    "id": "F284",
     "key": "campaign:g-0003|ctr|previous_value",
     "label": "CTR — google_pmax_catalogo_full — semana anterior",
     "value": 0.012299085,
@@ -3906,7 +3976,7 @@
     "period": "previous"
   },
   {
-    "id": "F280",
+    "id": "F285",
     "key": "campaign:g-0003|ctr|delta_abs",
     "label": "CTR — google_pmax_catalogo_full — variação absoluta",
     "value": -4.756e-05,
@@ -3920,7 +3990,7 @@
     "period": null
   },
   {
-    "id": "F281",
+    "id": "F286",
     "key": "campaign:g-0003|ctr|delta_pct",
     "label": "CTR — google_pmax_catalogo_full — variação percentual",
     "value": -0.003866928,
@@ -3934,7 +4004,7 @@
     "period": null
   },
   {
-    "id": "F282",
+    "id": "F287",
     "key": "campaign:g-0003|clicks|current_value",
     "label": "cliques — google_pmax_catalogo_full — semana atual",
     "value": 1645.0,
@@ -3948,7 +4018,7 @@
     "period": "current"
   },
   {
-    "id": "F283",
+    "id": "F288",
     "key": "campaign:g-0003|clicks|previous_value",
     "label": "cliques — google_pmax_catalogo_full — semana anterior",
     "value": 1486.0,
@@ -3962,7 +4032,7 @@
     "period": "previous"
   },
   {
-    "id": "F284",
+    "id": "F289",
     "key": "campaign:g-0003|clicks|delta_abs",
     "label": "cliques — google_pmax_catalogo_full — variação absoluta",
     "value": 159.0,
@@ -3976,7 +4046,7 @@
     "period": null
   },
   {
-    "id": "F285",
+    "id": "F290",
     "key": "campaign:g-0003|clicks|delta_pct",
     "label": "cliques — google_pmax_catalogo_full — variação percentual",
     "value": 0.106998654,
@@ -3990,7 +4060,7 @@
     "period": null
   },
   {
-    "id": "F286",
+    "id": "F291",
     "key": "campaign:g-0003|cpc|current_value",
     "label": "CPC — google_pmax_catalogo_full — semana atual",
     "value": 0.975610942,
@@ -4004,7 +4074,7 @@
     "period": "current"
   },
   {
-    "id": "F287",
+    "id": "F292",
     "key": "campaign:g-0003|cpc|previous_value",
     "label": "CPC — google_pmax_catalogo_full — semana anterior",
     "value": 0.954710633,
@@ -4018,7 +4088,7 @@
     "period": "previous"
   },
   {
-    "id": "F288",
+    "id": "F293",
     "key": "campaign:g-0003|cpc|delta_abs",
     "label": "CPC — google_pmax_catalogo_full — variação absoluta",
     "value": 0.02090031,
@@ -4032,7 +4102,7 @@
     "period": null
   },
   {
-    "id": "F289",
+    "id": "F294",
     "key": "campaign:g-0003|cpc|delta_pct",
     "label": "CPC — google_pmax_catalogo_full — variação percentual",
     "value": 0.021891774,
@@ -4046,7 +4116,7 @@
     "period": null
   },
   {
-    "id": "F290",
+    "id": "F295",
     "key": "campaign:g-0003|spend|current_value",
     "label": "gasto — google_pmax_catalogo_full — semana atual",
     "value": 1604.88,
@@ -4060,7 +4130,7 @@
     "period": "current"
   },
   {
-    "id": "F291",
+    "id": "F296",
     "key": "campaign:g-0003|spend|previous_value",
     "label": "gasto — google_pmax_catalogo_full — semana anterior",
     "value": 1418.7,
@@ -4074,7 +4144,7 @@
     "period": "previous"
   },
   {
-    "id": "F292",
+    "id": "F297",
     "key": "campaign:g-0003|spend|delta_abs",
     "label": "gasto — google_pmax_catalogo_full — variação absoluta",
     "value": 186.18,
@@ -4088,7 +4158,7 @@
     "period": null
   },
   {
-    "id": "F293",
+    "id": "F298",
     "key": "campaign:g-0003|spend|delta_pct",
     "label": "gasto — google_pmax_catalogo_full — variação percentual",
     "value": 0.131232819,
@@ -4102,7 +4172,7 @@
     "period": null
   },
   {
-    "id": "F294",
+    "id": "F299",
     "key": "campaign:g-0003|cvr|current_value",
     "label": "taxa de conversão — google_pmax_catalogo_full — semana atual",
     "value": 0.03236997,
@@ -4116,7 +4186,7 @@
     "period": "current"
   },
   {
-    "id": "F295",
+    "id": "F300",
     "key": "campaign:g-0003|cvr|previous_value",
     "label": "taxa de conversão — google_pmax_catalogo_full — semana anterior",
     "value": 0.031726514,
@@ -4130,7 +4200,7 @@
     "period": "previous"
   },
   {
-    "id": "F296",
+    "id": "F301",
     "key": "campaign:g-0003|cvr|delta_abs",
     "label": "taxa de conversão — google_pmax_catalogo_full — variação absoluta",
     "value": 0.000643455,
@@ -4144,7 +4214,7 @@
     "period": null
   },
   {
-    "id": "F297",
+    "id": "F302",
     "key": "campaign:g-0003|cvr|delta_pct",
     "label": "taxa de conversão — google_pmax_catalogo_full — variação percentual",
     "value": 0.020281316,
@@ -4158,7 +4228,7 @@
     "period": null
   },
   {
-    "id": "F298",
+    "id": "F303",
     "key": "campaign:g-0003|conversions|current_value",
     "label": "conversões — google_pmax_catalogo_full — semana atual",
     "value": 53.2486,
@@ -4172,7 +4242,7 @@
     "period": "current"
   },
   {
-    "id": "F299",
+    "id": "F304",
     "key": "campaign:g-0003|conversions|previous_value",
     "label": "conversões — google_pmax_catalogo_full — semana anterior",
     "value": 47.1456,
@@ -4186,7 +4256,7 @@
     "period": "previous"
   },
   {
-    "id": "F300",
+    "id": "F305",
     "key": "campaign:g-0003|conversions|delta_abs",
     "label": "conversões — google_pmax_catalogo_full — variação absoluta",
     "value": 6.103,
@@ -4200,7 +4270,7 @@
     "period": null
   },
   {
-    "id": "F301",
+    "id": "F306",
     "key": "campaign:g-0003|conversions|delta_pct",
     "label": "conversões — google_pmax_catalogo_full — variação percentual",
     "value": 0.129450044,
@@ -4214,7 +4284,7 @@
     "period": null
   },
   {
-    "id": "F302",
+    "id": "F307",
     "key": "campaign:g-0003|aov|current_value",
     "label": "ticket médio — google_pmax_catalogo_full — semana atual",
     "value": 297.272792149,
@@ -4228,7 +4298,7 @@
     "period": "current"
   },
   {
-    "id": "F303",
+    "id": "F308",
     "key": "campaign:g-0003|aov|previous_value",
     "label": "ticket médio — google_pmax_catalogo_full — semana anterior",
     "value": 312.566602186,
@@ -4242,7 +4312,7 @@
     "period": "previous"
   },
   {
-    "id": "F304",
+    "id": "F309",
     "key": "campaign:g-0003|aov|delta_abs",
     "label": "ticket médio — google_pmax_catalogo_full — variação absoluta",
     "value": -15.293810037,
@@ -4256,7 +4326,7 @@
     "period": null
   },
   {
-    "id": "F305",
+    "id": "F310",
     "key": "campaign:g-0003|aov|delta_pct",
     "label": "ticket médio — google_pmax_catalogo_full — variação percentual",
     "value": -0.048929764,
@@ -4270,7 +4340,7 @@
     "period": null
   },
   {
-    "id": "F306",
+    "id": "F311",
     "key": "campaign:g-0003|cpa|current_value",
     "label": "CPA — google_pmax_catalogo_full — semana atual",
     "value": 30.139383946,
@@ -4284,7 +4354,7 @@
     "period": "current"
   },
   {
-    "id": "F307",
+    "id": "F312",
     "key": "campaign:g-0003|cpa|previous_value",
     "label": "CPA — google_pmax_catalogo_full — semana anterior",
     "value": 30.091885563,
@@ -4298,7 +4368,7 @@
     "period": "previous"
   },
   {
-    "id": "F308",
+    "id": "F313",
     "key": "campaign:g-0003|cpa|delta_abs",
     "label": "CPA — google_pmax_catalogo_full — variação absoluta",
     "value": 0.047498383,
@@ -4312,7 +4382,7 @@
     "period": null
   },
   {
-    "id": "F309",
+    "id": "F314",
     "key": "campaign:g-0003|cpa|delta_pct",
     "label": "CPA — google_pmax_catalogo_full — variação percentual",
     "value": 0.001578445,
@@ -4326,7 +4396,7 @@
     "period": null
   },
   {
-    "id": "F310",
+    "id": "F315",
     "key": "campaign:g-0003|roas|current_value",
     "label": "ROAS — google_pmax_catalogo_full — semana atual",
     "value": 9.863267036,
@@ -4340,7 +4410,7 @@
     "period": "current"
   },
   {
-    "id": "F311",
+    "id": "F316",
     "key": "campaign:g-0003|roas|previous_value",
     "label": "ROAS — google_pmax_catalogo_full — semana anterior",
     "value": 10.387072672,
@@ -4354,7 +4424,7 @@
     "period": "previous"
   },
   {
-    "id": "F312",
+    "id": "F317",
     "key": "campaign:g-0003|roas|delta_abs",
     "label": "ROAS — google_pmax_catalogo_full — variação absoluta",
     "value": -0.523805637,
@@ -4368,7 +4438,7 @@
     "period": null
   },
   {
-    "id": "F313",
+    "id": "F318",
     "key": "campaign:g-0003|roas|delta_pct",
     "label": "ROAS — google_pmax_catalogo_full — variação percentual",
     "value": -0.05042861,
@@ -4382,7 +4452,7 @@
     "period": null
   },
   {
-    "id": "F314",
+    "id": "F319",
     "key": "campaign:g-0002|impressions|current_value",
     "label": "impressões — google_search_generica_aquisicao — semana atual",
     "value": 53813.0,
@@ -4396,7 +4466,7 @@
     "period": "current"
   },
   {
-    "id": "F315",
+    "id": "F320",
     "key": "campaign:g-0002|impressions|previous_value",
     "label": "impressões — google_search_generica_aquisicao — semana anterior",
     "value": 52620.0,
@@ -4410,7 +4480,7 @@
     "period": "previous"
   },
   {
-    "id": "F316",
+    "id": "F321",
     "key": "campaign:g-0002|impressions|delta_abs",
     "label": "impressões — google_search_generica_aquisicao — variação absoluta",
     "value": 1193.0,
@@ -4424,7 +4494,7 @@
     "period": null
   },
   {
-    "id": "F317",
+    "id": "F322",
     "key": "campaign:g-0002|impressions|delta_pct",
     "label": "impressões — google_search_generica_aquisicao — variação percentual",
     "value": 0.022671988,
@@ -4438,7 +4508,7 @@
     "period": null
   },
   {
-    "id": "F318",
+    "id": "F323",
     "key": "campaign:g-0002|ctr|current_value",
     "label": "CTR — google_search_generica_aquisicao — semana atual",
     "value": 0.041978704,
@@ -4452,7 +4522,7 @@
     "period": "current"
   },
   {
-    "id": "F319",
+    "id": "F324",
     "key": "campaign:g-0002|ctr|previous_value",
     "label": "CTR — google_search_generica_aquisicao — semana anterior",
     "value": 0.046427214,
@@ -4466,7 +4536,7 @@
     "period": "previous"
   },
   {
-    "id": "F320",
+    "id": "F325",
     "key": "campaign:g-0002|ctr|delta_abs",
     "label": "CTR — google_search_generica_aquisicao — variação absoluta",
     "value": -0.00444851,
@@ -4480,7 +4550,7 @@
     "period": null
   },
   {
-    "id": "F321",
+    "id": "F326",
     "key": "campaign:g-0002|ctr|delta_pct",
     "label": "CTR — google_search_generica_aquisicao — variação percentual",
     "value": -0.095816862,
@@ -4494,7 +4564,7 @@
     "period": null
   },
   {
-    "id": "F322",
+    "id": "F327",
     "key": "campaign:g-0002|clicks|current_value",
     "label": "cliques — google_search_generica_aquisicao — semana atual",
     "value": 2259.0,
@@ -4508,7 +4578,7 @@
     "period": "current"
   },
   {
-    "id": "F323",
+    "id": "F328",
     "key": "campaign:g-0002|clicks|previous_value",
     "label": "cliques — google_search_generica_aquisicao — semana anterior",
     "value": 2443.0,
@@ -4522,7 +4592,7 @@
     "period": "previous"
   },
   {
-    "id": "F324",
+    "id": "F329",
     "key": "campaign:g-0002|clicks|delta_abs",
     "label": "cliques — google_search_generica_aquisicao — variação absoluta",
     "value": -184.0,
@@ -4536,7 +4606,7 @@
     "period": null
   },
   {
-    "id": "F325",
+    "id": "F330",
     "key": "campaign:g-0002|clicks|delta_pct",
     "label": "cliques — google_search_generica_aquisicao — variação percentual",
     "value": -0.075317233,
@@ -4550,7 +4620,7 @@
     "period": null
   },
   {
-    "id": "F326",
+    "id": "F331",
     "key": "campaign:g-0002|cpc|current_value",
     "label": "CPC — google_search_generica_aquisicao — semana atual",
     "value": 3.391270474,
@@ -4564,7 +4634,7 @@
     "period": "current"
   },
   {
-    "id": "F327",
+    "id": "F332",
     "key": "campaign:g-0002|cpc|previous_value",
     "label": "CPC — google_search_generica_aquisicao — semana anterior",
     "value": 2.388612362,
@@ -4578,7 +4648,7 @@
     "period": "previous"
   },
   {
-    "id": "F328",
+    "id": "F333",
     "key": "campaign:g-0002|cpc|delta_abs",
     "label": "CPC — google_search_generica_aquisicao — variação absoluta",
     "value": 1.002658112,
@@ -4592,7 +4662,7 @@
     "period": null
   },
   {
-    "id": "F329",
+    "id": "F334",
     "key": "campaign:g-0002|cpc|delta_pct",
     "label": "CPC — google_search_generica_aquisicao — variação percentual",
     "value": 0.419765939,
@@ -4606,63 +4676,7 @@
     "period": null
   },
   {
-    "id": "F330",
-    "key": "campaign:g-0002|spend|current_value",
-    "label": "gasto — google_search_generica_aquisicao — semana atual",
-    "value": 7660.88,
-    "display": "R$ 7.661",
-    "kind": "value",
-    "source": "funnel.sql",
-    "sign": 0,
-    "channel": "google",
-    "campaign_id": "g-0002",
-    "metric": "spend",
-    "period": "current"
-  },
-  {
-    "id": "F331",
-    "key": "campaign:g-0002|spend|previous_value",
-    "label": "gasto — google_search_generica_aquisicao — semana anterior",
-    "value": 5835.38,
-    "display": "R$ 5.835",
-    "kind": "value",
-    "source": "funnel.sql",
-    "sign": 0,
-    "channel": "google",
-    "campaign_id": "g-0002",
-    "metric": "spend",
-    "period": "previous"
-  },
-  {
-    "id": "F332",
-    "key": "campaign:g-0002|spend|delta_abs",
-    "label": "gasto — google_search_generica_aquisicao — variação absoluta",
-    "value": 1825.5,
-    "display": "+R$ 1.826",
-    "kind": "delta_abs",
-    "source": "funnel.sql",
-    "sign": 1,
-    "channel": "google",
-    "campaign_id": "g-0002",
-    "metric": "spend",
-    "period": null
-  },
-  {
-    "id": "F333",
-    "key": "campaign:g-0002|spend|delta_pct",
-    "label": "gasto — google_search_generica_aquisicao — variação percentual",
-    "value": 0.312833097,
-    "display": "+31,3%",
-    "kind": "delta_pct",
-    "source": "funnel.sql",
-    "sign": 1,
-    "channel": "google",
-    "campaign_id": "g-0002",
-    "metric": "spend",
-    "period": null
-  },
-  {
-    "id": "F334",
+    "id": "F335",
     "key": "campaign:g-0002|cvr|current_value",
     "label": "taxa de conversão — google_search_generica_aquisicao — semana atual",
     "value": 0.043709385,
@@ -4676,7 +4690,7 @@
     "period": "current"
   },
   {
-    "id": "F335",
+    "id": "F336",
     "key": "campaign:g-0002|cvr|previous_value",
     "label": "taxa de conversão — google_search_generica_aquisicao — semana anterior",
     "value": 0.047519935,
@@ -4690,7 +4704,7 @@
     "period": "previous"
   },
   {
-    "id": "F336",
+    "id": "F337",
     "key": "campaign:g-0002|cvr|delta_abs",
     "label": "taxa de conversão — google_search_generica_aquisicao — variação absoluta",
     "value": -0.00381055,
@@ -4704,7 +4718,7 @@
     "period": null
   },
   {
-    "id": "F337",
+    "id": "F338",
     "key": "campaign:g-0002|cvr|delta_pct",
     "label": "taxa de conversão — google_search_generica_aquisicao — variação percentual",
     "value": -0.080188449,
@@ -4718,7 +4732,7 @@
     "period": null
   },
   {
-    "id": "F338",
+    "id": "F339",
     "key": "campaign:g-0002|conversions|current_value",
     "label": "conversões — google_search_generica_aquisicao — semana atual",
     "value": 98.7395,
@@ -4732,7 +4746,7 @@
     "period": "current"
   },
   {
-    "id": "F339",
+    "id": "F340",
     "key": "campaign:g-0002|conversions|previous_value",
     "label": "conversões — google_search_generica_aquisicao — semana anterior",
     "value": 116.0912,
@@ -4746,7 +4760,7 @@
     "period": "previous"
   },
   {
-    "id": "F340",
+    "id": "F341",
     "key": "campaign:g-0002|conversions|delta_abs",
     "label": "conversões — google_search_generica_aquisicao — variação absoluta",
     "value": -17.3517,
@@ -4760,7 +4774,7 @@
     "period": null
   },
   {
-    "id": "F341",
+    "id": "F342",
     "key": "campaign:g-0002|conversions|delta_pct",
     "label": "conversões — google_search_generica_aquisicao — variação percentual",
     "value": -0.149466109,
@@ -4774,7 +4788,7 @@
     "period": null
   },
   {
-    "id": "F342",
+    "id": "F343",
     "key": "campaign:g-0002|aov|current_value",
     "label": "ticket médio — google_search_generica_aquisicao — semana atual",
     "value": 268.504195383,
@@ -4788,7 +4802,7 @@
     "period": "current"
   },
   {
-    "id": "F343",
+    "id": "F344",
     "key": "campaign:g-0002|aov|previous_value",
     "label": "ticket médio — google_search_generica_aquisicao — semana anterior",
     "value": 279.655219345,
@@ -4802,7 +4816,7 @@
     "period": "previous"
   },
   {
-    "id": "F344",
+    "id": "F345",
     "key": "campaign:g-0002|aov|delta_abs",
     "label": "ticket médio — google_search_generica_aquisicao — variação absoluta",
     "value": -11.151023962,
@@ -4816,7 +4830,7 @@
     "period": null
   },
   {
-    "id": "F345",
+    "id": "F346",
     "key": "campaign:g-0002|aov|delta_pct",
     "label": "ticket médio — google_search_generica_aquisicao — variação percentual",
     "value": -0.039874185,
@@ -4830,7 +4844,7 @@
     "period": null
   },
   {
-    "id": "F346",
+    "id": "F347",
     "key": "campaign:g-0002|roas|current_value",
     "label": "ROAS — google_search_generica_aquisicao — semana atual",
     "value": 3.460695116,
@@ -4844,7 +4858,7 @@
     "period": "current"
   },
   {
-    "id": "F347",
+    "id": "F348",
     "key": "campaign:g-0002|roas|previous_value",
     "label": "ROAS — google_search_generica_aquisicao — semana anterior",
     "value": 5.563563984,
@@ -4858,7 +4872,7 @@
     "period": "previous"
   },
   {
-    "id": "F348",
+    "id": "F349",
     "key": "campaign:g-0002|roas|delta_abs",
     "label": "ROAS — google_search_generica_aquisicao — variação absoluta",
     "value": -2.102868868,
@@ -4872,7 +4886,7 @@
     "period": null
   },
   {
-    "id": "F349",
+    "id": "F350",
     "key": "campaign:g-0002|roas|delta_pct",
     "label": "ROAS — google_search_generica_aquisicao — variação percentual",
     "value": -0.377971544,
@@ -4886,7 +4900,7 @@
     "period": null
   },
   {
-    "id": "F350",
+    "id": "F351",
     "key": "campaign:m-0001|impressions|current_value",
     "label": "impressões — meta_conv_prospecting_interesses — semana atual",
     "value": 125132.0,
@@ -4900,7 +4914,7 @@
     "period": "current"
   },
   {
-    "id": "F351",
+    "id": "F352",
     "key": "campaign:m-0001|impressions|previous_value",
     "label": "impressões — meta_conv_prospecting_interesses — semana anterior",
     "value": 123273.0,
@@ -4914,7 +4928,7 @@
     "period": "previous"
   },
   {
-    "id": "F352",
+    "id": "F353",
     "key": "campaign:m-0001|impressions|delta_abs",
     "label": "impressões — meta_conv_prospecting_interesses — variação absoluta",
     "value": 1859.0,
@@ -4928,7 +4942,7 @@
     "period": null
   },
   {
-    "id": "F353",
+    "id": "F354",
     "key": "campaign:m-0001|impressions|delta_pct",
     "label": "impressões — meta_conv_prospecting_interesses — variação percentual",
     "value": 0.01508035,
@@ -4942,7 +4956,7 @@
     "period": null
   },
   {
-    "id": "F354",
+    "id": "F355",
     "key": "campaign:m-0001|ctr|current_value",
     "label": "CTR — meta_conv_prospecting_interesses — semana atual",
     "value": 0.010836557,
@@ -4956,7 +4970,7 @@
     "period": "current"
   },
   {
-    "id": "F355",
+    "id": "F356",
     "key": "campaign:m-0001|ctr|previous_value",
     "label": "CTR — meta_conv_prospecting_interesses — semana anterior",
     "value": 0.010415906,
@@ -4970,7 +4984,7 @@
     "period": "previous"
   },
   {
-    "id": "F356",
+    "id": "F357",
     "key": "campaign:m-0001|ctr|delta_abs",
     "label": "CTR — meta_conv_prospecting_interesses — variação absoluta",
     "value": 0.00042065,
@@ -4984,7 +4998,7 @@
     "period": null
   },
   {
-    "id": "F357",
+    "id": "F358",
     "key": "campaign:m-0001|ctr|delta_pct",
     "label": "CTR — meta_conv_prospecting_interesses — variação percentual",
     "value": 0.04038539,
@@ -4998,7 +5012,7 @@
     "period": null
   },
   {
-    "id": "F358",
+    "id": "F359",
     "key": "campaign:m-0001|clicks|current_value",
     "label": "cliques — meta_conv_prospecting_interesses — semana atual",
     "value": 1356.0,
@@ -5012,7 +5026,7 @@
     "period": "current"
   },
   {
-    "id": "F359",
+    "id": "F360",
     "key": "campaign:m-0001|clicks|previous_value",
     "label": "cliques — meta_conv_prospecting_interesses — semana anterior",
     "value": 1284.0,
@@ -5026,7 +5040,7 @@
     "period": "previous"
   },
   {
-    "id": "F360",
+    "id": "F361",
     "key": "campaign:m-0001|clicks|delta_abs",
     "label": "cliques — meta_conv_prospecting_interesses — variação absoluta",
     "value": 72.0,
@@ -5040,7 +5054,7 @@
     "period": null
   },
   {
-    "id": "F361",
+    "id": "F362",
     "key": "campaign:m-0001|clicks|delta_pct",
     "label": "cliques — meta_conv_prospecting_interesses — variação percentual",
     "value": 0.056074766,
@@ -5054,7 +5068,7 @@
     "period": null
   },
   {
-    "id": "F362",
+    "id": "F363",
     "key": "campaign:m-0001|cpc|current_value",
     "label": "CPC — meta_conv_prospecting_interesses — semana atual",
     "value": 0.749741888,
@@ -5068,7 +5082,7 @@
     "period": "current"
   },
   {
-    "id": "F363",
+    "id": "F364",
     "key": "campaign:m-0001|cpc|previous_value",
     "label": "CPC — meta_conv_prospecting_interesses — semana anterior",
     "value": 0.679423676,
@@ -5082,7 +5096,7 @@
     "period": "previous"
   },
   {
-    "id": "F364",
+    "id": "F365",
     "key": "campaign:m-0001|cpc|delta_abs",
     "label": "CPC — meta_conv_prospecting_interesses — variação absoluta",
     "value": 0.070318212,
@@ -5096,7 +5110,7 @@
     "period": null
   },
   {
-    "id": "F365",
+    "id": "F366",
     "key": "campaign:m-0001|cpc|delta_pct",
     "label": "CPC — meta_conv_prospecting_interesses — variação percentual",
     "value": 0.103496852,
@@ -5110,7 +5124,7 @@
     "period": null
   },
   {
-    "id": "F366",
+    "id": "F367",
     "key": "campaign:m-0001|spend|current_value",
     "label": "gasto — meta_conv_prospecting_interesses — semana atual",
     "value": 1016.65,
@@ -5124,7 +5138,7 @@
     "period": "current"
   },
   {
-    "id": "F367",
+    "id": "F368",
     "key": "campaign:m-0001|spend|previous_value",
     "label": "gasto — meta_conv_prospecting_interesses — semana anterior",
     "value": 872.38,
@@ -5138,7 +5152,7 @@
     "period": "previous"
   },
   {
-    "id": "F368",
+    "id": "F369",
     "key": "campaign:m-0001|spend|delta_abs",
     "label": "gasto — meta_conv_prospecting_interesses — variação absoluta",
     "value": 144.27,
@@ -5152,7 +5166,7 @@
     "period": null
   },
   {
-    "id": "F369",
+    "id": "F370",
     "key": "campaign:m-0001|spend|delta_pct",
     "label": "gasto — meta_conv_prospecting_interesses — variação percentual",
     "value": 0.165375181,
@@ -5166,7 +5180,7 @@
     "period": null
   },
   {
-    "id": "F370",
+    "id": "F371",
     "key": "campaign:m-0001|cvr|current_value",
     "label": "taxa de conversão — meta_conv_prospecting_interesses — semana atual",
     "value": 0.010435693,
@@ -5180,7 +5194,7 @@
     "period": "current"
   },
   {
-    "id": "F371",
+    "id": "F372",
     "key": "campaign:m-0001|cvr|previous_value",
     "label": "taxa de conversão — meta_conv_prospecting_interesses — semana anterior",
     "value": 0.018061604,
@@ -5194,7 +5208,7 @@
     "period": "previous"
   },
   {
-    "id": "F372",
+    "id": "F373",
     "key": "campaign:m-0001|cvr|delta_abs",
     "label": "taxa de conversão — meta_conv_prospecting_interesses — variação absoluta",
     "value": -0.007625911,
@@ -5208,7 +5222,7 @@
     "period": null
   },
   {
-    "id": "F373",
+    "id": "F374",
     "key": "campaign:m-0001|cvr|delta_pct",
     "label": "taxa de conversão — meta_conv_prospecting_interesses — variação percentual",
     "value": -0.422216709,
@@ -5222,7 +5236,7 @@
     "period": null
   },
   {
-    "id": "F374",
+    "id": "F375",
     "key": "campaign:m-0001|conversions|current_value",
     "label": "conversões — meta_conv_prospecting_interesses — semana atual",
     "value": 14.1508,
@@ -5236,7 +5250,7 @@
     "period": "current"
   },
   {
-    "id": "F375",
+    "id": "F376",
     "key": "campaign:m-0001|conversions|previous_value",
     "label": "conversões — meta_conv_prospecting_interesses — semana anterior",
     "value": 23.1911,
@@ -5250,7 +5264,7 @@
     "period": "previous"
   },
   {
-    "id": "F376",
+    "id": "F377",
     "key": "campaign:m-0001|conversions|delta_abs",
     "label": "conversões — meta_conv_prospecting_interesses — variação absoluta",
     "value": -9.0403,
@@ -5264,7 +5278,7 @@
     "period": null
   },
   {
-    "id": "F377",
+    "id": "F378",
     "key": "campaign:m-0001|conversions|delta_pct",
     "label": "conversões — meta_conv_prospecting_interesses — variação percentual",
     "value": -0.389817646,
@@ -5278,7 +5292,7 @@
     "period": null
   },
   {
-    "id": "F378",
+    "id": "F379",
     "key": "campaign:m-0001|aov|current_value",
     "label": "ticket médio — meta_conv_prospecting_interesses — semana atual",
     "value": 298.843881618,
@@ -5292,7 +5306,7 @@
     "period": "current"
   },
   {
-    "id": "F379",
+    "id": "F380",
     "key": "campaign:m-0001|aov|previous_value",
     "label": "ticket médio — meta_conv_prospecting_interesses — semana anterior",
     "value": 287.979871589,
@@ -5306,7 +5320,7 @@
     "period": "previous"
   },
   {
-    "id": "F380",
+    "id": "F381",
     "key": "campaign:m-0001|aov|delta_abs",
     "label": "ticket médio — meta_conv_prospecting_interesses — variação absoluta",
     "value": 10.864010029,
@@ -5320,7 +5334,7 @@
     "period": null
   },
   {
-    "id": "F381",
+    "id": "F382",
     "key": "campaign:m-0001|aov|delta_pct",
     "label": "ticket médio — meta_conv_prospecting_interesses — variação percentual",
     "value": 0.037724894,
@@ -5334,7 +5348,7 @@
     "period": null
   },
   {
-    "id": "F382",
+    "id": "F383",
     "key": "campaign:m-0001|roas|current_value",
     "label": "ROAS — meta_conv_prospecting_interesses — semana atual",
     "value": 4.159622289,
@@ -5348,7 +5362,7 @@
     "period": "current"
   },
   {
-    "id": "F383",
+    "id": "F384",
     "key": "campaign:m-0001|roas|previous_value",
     "label": "ROAS — meta_conv_prospecting_interesses — semana anterior",
     "value": 7.655574406,
@@ -5362,7 +5376,7 @@
     "period": "previous"
   },
   {
-    "id": "F384",
+    "id": "F385",
     "key": "campaign:m-0001|roas|delta_abs",
     "label": "ROAS — meta_conv_prospecting_interesses — variação absoluta",
     "value": -3.495952117,
@@ -5376,7 +5390,7 @@
     "period": null
   },
   {
-    "id": "F385",
+    "id": "F386",
     "key": "campaign:m-0001|roas|delta_pct",
     "label": "ROAS — meta_conv_prospecting_interesses — variação percentual",
     "value": -0.45665445,
@@ -5390,7 +5404,7 @@
     "period": null
   },
   {
-    "id": "F386",
+    "id": "F387",
     "key": "campaign:m-0003|impressions|current_value",
     "label": "impressões — meta_conv_lookalike_compradores — semana atual",
     "value": 74625.0,
@@ -5404,7 +5418,7 @@
     "period": "current"
   },
   {
-    "id": "F387",
+    "id": "F388",
     "key": "campaign:m-0003|impressions|previous_value",
     "label": "impressões — meta_conv_lookalike_compradores — semana anterior",
     "value": 75631.0,
@@ -5418,7 +5432,7 @@
     "period": "previous"
   },
   {
-    "id": "F388",
+    "id": "F389",
     "key": "campaign:m-0003|impressions|delta_abs",
     "label": "impressões — meta_conv_lookalike_compradores — variação absoluta",
     "value": -1006.0,
@@ -5432,7 +5446,7 @@
     "period": null
   },
   {
-    "id": "F389",
+    "id": "F390",
     "key": "campaign:m-0003|impressions|delta_pct",
     "label": "impressões — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.013301424,
@@ -5446,7 +5460,7 @@
     "period": null
   },
   {
-    "id": "F390",
+    "id": "F391",
     "key": "campaign:m-0003|ctr|current_value",
     "label": "CTR — meta_conv_lookalike_compradores — semana atual",
     "value": 0.014552764,
@@ -5460,7 +5474,7 @@
     "period": "current"
   },
   {
-    "id": "F391",
+    "id": "F392",
     "key": "campaign:m-0003|ctr|previous_value",
     "label": "CTR — meta_conv_lookalike_compradores — semana anterior",
     "value": 0.015205405,
@@ -5474,7 +5488,7 @@
     "period": "previous"
   },
   {
-    "id": "F392",
+    "id": "F393",
     "key": "campaign:m-0003|ctr|delta_abs",
     "label": "CTR — meta_conv_lookalike_compradores — variação absoluta",
     "value": -0.000652641,
@@ -5488,7 +5502,7 @@
     "period": null
   },
   {
-    "id": "F393",
+    "id": "F394",
     "key": "campaign:m-0003|ctr|delta_pct",
     "label": "CTR — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.042921669,
@@ -5502,7 +5516,7 @@
     "period": null
   },
   {
-    "id": "F394",
+    "id": "F395",
     "key": "campaign:m-0003|clicks|current_value",
     "label": "cliques — meta_conv_lookalike_compradores — semana atual",
     "value": 1086.0,
@@ -5516,7 +5530,7 @@
     "period": "current"
   },
   {
-    "id": "F395",
+    "id": "F396",
     "key": "campaign:m-0003|clicks|previous_value",
     "label": "cliques — meta_conv_lookalike_compradores — semana anterior",
     "value": 1150.0,
@@ -5530,7 +5544,7 @@
     "period": "previous"
   },
   {
-    "id": "F396",
+    "id": "F397",
     "key": "campaign:m-0003|clicks|delta_abs",
     "label": "cliques — meta_conv_lookalike_compradores — variação absoluta",
     "value": -64.0,
@@ -5544,7 +5558,7 @@
     "period": null
   },
   {
-    "id": "F397",
+    "id": "F398",
     "key": "campaign:m-0003|clicks|delta_pct",
     "label": "cliques — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.055652174,
@@ -5558,7 +5572,7 @@
     "period": null
   },
   {
-    "id": "F398",
+    "id": "F399",
     "key": "campaign:m-0003|cpc|current_value",
     "label": "CPC — meta_conv_lookalike_compradores — semana atual",
     "value": 0.788572744,
@@ -5572,7 +5586,7 @@
     "period": "current"
   },
   {
-    "id": "F399",
+    "id": "F400",
     "key": "campaign:m-0003|cpc|previous_value",
     "label": "CPC — meta_conv_lookalike_compradores — semana anterior",
     "value": 0.772765217,
@@ -5586,7 +5600,7 @@
     "period": "previous"
   },
   {
-    "id": "F400",
+    "id": "F401",
     "key": "campaign:m-0003|cpc|delta_abs",
     "label": "CPC — meta_conv_lookalike_compradores — variação absoluta",
     "value": 0.015807527,
@@ -5600,7 +5614,7 @@
     "period": null
   },
   {
-    "id": "F401",
+    "id": "F402",
     "key": "campaign:m-0003|cpc|delta_pct",
     "label": "CPC — meta_conv_lookalike_compradores — variação percentual",
     "value": 0.020455795,
@@ -5614,7 +5628,7 @@
     "period": null
   },
   {
-    "id": "F402",
+    "id": "F403",
     "key": "campaign:m-0003|spend|current_value",
     "label": "gasto — meta_conv_lookalike_compradores — semana atual",
     "value": 856.39,
@@ -5628,7 +5642,7 @@
     "period": "current"
   },
   {
-    "id": "F403",
+    "id": "F404",
     "key": "campaign:m-0003|spend|previous_value",
     "label": "gasto — meta_conv_lookalike_compradores — semana anterior",
     "value": 888.68,
@@ -5642,7 +5656,7 @@
     "period": "previous"
   },
   {
-    "id": "F404",
+    "id": "F405",
     "key": "campaign:m-0003|spend|delta_abs",
     "label": "gasto — meta_conv_lookalike_compradores — variação absoluta",
     "value": -32.29,
@@ -5656,7 +5670,7 @@
     "period": null
   },
   {
-    "id": "F405",
+    "id": "F406",
     "key": "campaign:m-0003|spend|delta_pct",
     "label": "gasto — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.036334789,
@@ -5670,7 +5684,7 @@
     "period": null
   },
   {
-    "id": "F406",
+    "id": "F407",
     "key": "campaign:m-0003|cvr|current_value",
     "label": "taxa de conversão — meta_conv_lookalike_compradores — semana atual",
     "value": 0.029596133,
@@ -5684,7 +5698,7 @@
     "period": "current"
   },
   {
-    "id": "F407",
+    "id": "F408",
     "key": "campaign:m-0003|cvr|previous_value",
     "label": "taxa de conversão — meta_conv_lookalike_compradores — semana anterior",
     "value": 0.030089391,
@@ -5698,7 +5712,7 @@
     "period": "previous"
   },
   {
-    "id": "F408",
+    "id": "F409",
     "key": "campaign:m-0003|cvr|delta_abs",
     "label": "taxa de conversão — meta_conv_lookalike_compradores — variação absoluta",
     "value": -0.000493259,
@@ -5712,7 +5726,7 @@
     "period": null
   },
   {
-    "id": "F409",
+    "id": "F410",
     "key": "campaign:m-0003|cvr|delta_pct",
     "label": "taxa de conversão — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.01639311,
@@ -5726,7 +5740,7 @@
     "period": null
   },
   {
-    "id": "F410",
+    "id": "F411",
     "key": "campaign:m-0003|conversions|current_value",
     "label": "conversões — meta_conv_lookalike_compradores — semana atual",
     "value": 32.1414,
@@ -5740,7 +5754,7 @@
     "period": "current"
   },
   {
-    "id": "F411",
+    "id": "F412",
     "key": "campaign:m-0003|conversions|previous_value",
     "label": "conversões — meta_conv_lookalike_compradores — semana anterior",
     "value": 34.6028,
@@ -5754,7 +5768,7 @@
     "period": "previous"
   },
   {
-    "id": "F412",
+    "id": "F413",
     "key": "campaign:m-0003|conversions|delta_abs",
     "label": "conversões — meta_conv_lookalike_compradores — variação absoluta",
     "value": -2.4614,
@@ -5768,7 +5782,7 @@
     "period": null
   },
   {
-    "id": "F413",
+    "id": "F414",
     "key": "campaign:m-0003|conversions|delta_pct",
     "label": "conversões — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.071132972,
@@ -5782,7 +5796,7 @@
     "period": null
   },
   {
-    "id": "F414",
+    "id": "F415",
     "key": "campaign:m-0003|aov|current_value",
     "label": "ticket médio — meta_conv_lookalike_compradores — semana atual",
     "value": 293.432457827,
@@ -5796,7 +5810,7 @@
     "period": "current"
   },
   {
-    "id": "F415",
+    "id": "F416",
     "key": "campaign:m-0003|aov|previous_value",
     "label": "ticket médio — meta_conv_lookalike_compradores — semana anterior",
     "value": 316.113146913,
@@ -5810,7 +5824,7 @@
     "period": "previous"
   },
   {
-    "id": "F416",
+    "id": "F417",
     "key": "campaign:m-0003|aov|delta_abs",
     "label": "ticket médio — meta_conv_lookalike_compradores — variação absoluta",
     "value": -22.680689086,
@@ -5824,7 +5838,7 @@
     "period": null
   },
   {
-    "id": "F417",
+    "id": "F418",
     "key": "campaign:m-0003|aov|delta_pct",
     "label": "ticket médio — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.071748642,
@@ -5838,7 +5852,7 @@
     "period": null
   },
   {
-    "id": "F418",
+    "id": "F419",
     "key": "campaign:m-0003|cpa|current_value",
     "label": "CPA — meta_conv_lookalike_compradores — semana atual",
     "value": 26.644452326,
@@ -5852,7 +5866,7 @@
     "period": "current"
   },
   {
-    "id": "F419",
+    "id": "F420",
     "key": "campaign:m-0003|cpa|previous_value",
     "label": "CPA — meta_conv_lookalike_compradores — semana anterior",
     "value": 25.682314726,
@@ -5866,7 +5880,7 @@
     "period": "previous"
   },
   {
-    "id": "F420",
+    "id": "F421",
     "key": "campaign:m-0003|cpa|delta_abs",
     "label": "CPA — meta_conv_lookalike_compradores — variação absoluta",
     "value": 0.9621376,
@@ -5880,7 +5894,7 @@
     "period": null
   },
   {
-    "id": "F421",
+    "id": "F422",
     "key": "campaign:m-0003|cpa|delta_pct",
     "label": "CPA — meta_conv_lookalike_compradores — variação percentual",
     "value": 0.037463041,
@@ -5894,7 +5908,7 @@
     "period": null
   },
   {
-    "id": "F422",
+    "id": "F423",
     "key": "campaign:m-0003|roas|current_value",
     "label": "ROAS — meta_conv_lookalike_compradores — semana atual",
     "value": 11.012891323,
@@ -5908,7 +5922,7 @@
     "period": "current"
   },
   {
-    "id": "F423",
+    "id": "F424",
     "key": "campaign:m-0003|roas|previous_value",
     "label": "ROAS — meta_conv_lookalike_compradores — semana anterior",
     "value": 12.308592519,
@@ -5922,7 +5936,7 @@
     "period": "previous"
   },
   {
-    "id": "F424",
+    "id": "F425",
     "key": "campaign:m-0003|roas|delta_abs",
     "label": "ROAS — meta_conv_lookalike_compradores — variação absoluta",
     "value": -1.295701196,
@@ -5936,7 +5950,7 @@
     "period": null
   },
   {
-    "id": "F425",
+    "id": "F426",
     "key": "campaign:m-0003|roas|delta_pct",
     "label": "ROAS — meta_conv_lookalike_compradores — variação percentual",
     "value": -0.105268023,

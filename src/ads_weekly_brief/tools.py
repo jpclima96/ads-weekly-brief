@@ -193,8 +193,8 @@ TOOL_DEFINITIONS: list[dict[str, Any]] = [
         "name": "get_alerts",
         "description": (
             "Alertas disparados pelas regras em SQL (reconciliação, dados incompletos, CPA "
-            "disparando, gasto sem conversão). Todo alerta retornado aqui é obrigatório na seção "
-            "de alertas do relatório, citando os seus fatos."
+            "disparando, gasto em alta, gasto sem conversão). Todo alerta retornado aqui é "
+            "obrigatório na seção de alertas do relatório, citando os seus fatos."
         ),
         "input_schema": _schema({}),
     },
@@ -222,6 +222,7 @@ class Toolbox:
             "min_capture_rate": self.thresholds.min_capture_rate,
             "capture_drop": self.thresholds.capture_drop_pp,
             "cpa_increase": self.thresholds.cpa_increase_pct,
+            "spend_increase": self.thresholds.spend_increase_pct,
             "min_spend": self.thresholds.min_spend_for_alert,
         }
         for name in ("prepare_metrics", "prepare_reconciliation", "prepare_coverage"):
@@ -657,7 +658,7 @@ class Toolbox:
                 facts["threshold"] = self._count_fact(
                     "days|expected", "dias esperados por semana", 7, "coverage.sql"
                 )
-            elif kind in ("cpa_spike", "spend_without_conversions"):
+            elif kind in ("cpa_spike", "spend_spike", "spend_without_conversions"):
                 mf = self._metric_facts(r, "alerts.sql")
                 for role, column in (
                     ("current", "current_value"),
@@ -673,6 +674,14 @@ class Toolbox:
                         "cpa",
                         self.thresholds.cpa_increase_pct,
                         "limiar de alta do CPA",
+                        pct=True,
+                    )
+                elif kind == "spend_spike":
+                    facts["threshold"] = self._threshold(
+                        "spend_increase_pct",
+                        "spend",
+                        self.thresholds.spend_increase_pct,
+                        "limiar de alta do gasto",
                         pct=True,
                     )
                 else:
