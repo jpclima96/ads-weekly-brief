@@ -100,6 +100,13 @@ tentativa, cada caso ficou mais barato e mais rápido.
 A queda em "investigados" é o `budget_boost` (m-0002), que o agente não abriu no funil em
 nenhum dos 2 casos (antes, em 1 de 2). Com uma seed por cenário, a diferença é de um caso só.
 
+## Régua de destaque indevido: nomes sem citação
+
+A partir daqui, uma campanha nomeada na 3ª frase ou nos alertas conta mesmo sem fato citado
+(antes só contavam as citadas). Nas rodadas acima, isso só muda a linha de base: no `none`, a 3ª
+frase nomeava a g-0002 sem citar fato dela, então a linha de base teria 2 destaques indevidos, não
+1. As mudanças 1 a 3 continuam com 0.
+
 ## Próximos passos
 
 1. Confirmar as três mudanças nas seeds de teste (`seed_start` 100), que não foram usadas no

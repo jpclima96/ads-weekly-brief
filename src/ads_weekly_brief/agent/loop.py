@@ -83,6 +83,8 @@ class AgentResult:
     usage: dict[str, int] = field(default_factory=dict)
     transcript: list[dict[str, Any]] = field(default_factory=list)
     error: str | None = None
+    # Model that answered the last turn; the server-side refusal fallback can switch it.
+    served_model: str | None = None
 
     @property
     def ok(self) -> bool:
@@ -164,6 +166,9 @@ class BriefAgent:
                 result.error = f"{type(exc).__name__}: {exc}"
                 return finish("api_error")
             _add_usage(result.usage, getattr(response, "usage", None))
+            served = getattr(response, "model", None)
+            if isinstance(served, str) and served:
+                result.served_model = served
             messages.append({"role": "assistant", "content": response.content})
 
             if response.stop_reason == "refusal":

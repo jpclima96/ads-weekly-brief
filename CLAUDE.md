@@ -96,7 +96,7 @@ Mantenha as dependências no mínimo. Uma dependência nova precisa de justifica
 ## Modo demo
 
 - Roda sem nenhuma credencial.
-- Sem `ANTHROPIC_API_KEY`, o texto sai pelos templates determinísticos: mesma seed e mesma data
+- Sem credenciais da API (chave, perfil do `ant auth login` ou federação), o texto sai pelos templates determinísticos: mesma seed e mesma data
   geram o mesmo relatório.
 - O modelo da API fica numa variável de ambiente (`ADS_BRIEF_MODEL`, padrão `claude-opus-5-5`).
   Nenhum nome de modelo fica fixo no código fora desse padrão. Outras: `ADS_BRIEF_EFFORT`,

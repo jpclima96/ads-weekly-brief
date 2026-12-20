@@ -45,8 +45,10 @@ def test_agent_writer(demo_db, captured, tmp_path):
     result = generate_brief(demo_db, tmp_path, client=client, generated_at=FIXED)
     assert result.writer == "agent"
     assert result.report.summary[0] == "Semana marcada pelo alerta da Meta [F1]."
-    assert "IA" in result.markdown and "claude-opus-5-5" in result.markdown
+    # The footer names the model that answered (the fake's), not only the one requested.
+    assert "IA" in result.markdown and "fake-model" in result.markdown
     trace = json.loads((tmp_path / "trace.json").read_text())
+    assert trace["model"] == "fake-model" and trace["requested_model"] == "claude-opus-5-5"
     assert trace["agent"]["stop"] == "submitted"
     assert trace["tool_calls"][0]["name"] == "get_alerts"
     assert {p.name for p in tmp_path.iterdir()} == {

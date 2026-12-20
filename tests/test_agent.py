@@ -210,6 +210,19 @@ def test_settings_from_env():
     }
     assert load_settings(federation).has_credentials
     assert not load_settings({**federation, "ANTHROPIC_IDENTITY_TOKEN_FILE": ""}).has_credentials
+
+
+def test_settings_detect_ant_auth_login_profile(tmp_path):
+    """`ant auth login` saves a profile on disk; the SDK reads it, so it counts."""
+    assert not load_settings({"ANTHROPIC_CONFIG_DIR": str(tmp_path)}).has_credentials
+    (tmp_path / "configs").mkdir()
+    (tmp_path / "configs" / "default.json").write_text("{}")
+    assert load_settings({"ANTHROPIC_CONFIG_DIR": str(tmp_path)}).has_credentials
+    home = tmp_path / "home"
+    (home / ".config" / "anthropic").mkdir(parents=True)
+    assert not load_settings({"HOME": str(home)}).has_credentials
+    (home / ".config" / "anthropic" / "active_config").write_text("work")
+    assert load_settings({"HOME": str(home)}).has_credentials
     assert not load_settings({"ADS_BRIEF_REFUSAL_FALLBACK": "0"}).refusal_fallback
     with pytest.raises(ValueError):
         load_settings({"ADS_BRIEF_EFFORT": "turbo"})

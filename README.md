@@ -32,13 +32,16 @@ Isso gera 13 semanas de dados sintéticos num DuckDB (`data/demo.duckdb`) e escr
 | `facts.json` | todos os fatos da execução: valor bruto, valor exibido e a consulta de origem |
 | `trace.json` | auditoria: ferramentas chamadas, tentativas, tokens e a conversa do agente |
 
-Sem `ANTHROPIC_API_KEY`, o texto sai pelos templates determinísticos: mesma seed e mesma data geram
-o mesmo relatório. Com a chave, quem escreve é o agente:
+Sem credenciais da API, o texto sai pelos templates determinísticos: mesma seed e mesma data geram
+o mesmo relatório. Com credenciais, quem escreve é o agente:
 
 ```bash
-export ANTHROPIC_API_KEY=...   # veja .env.example para as outras variáveis
+ant auth login                  # entra no Console pelo navegador; ou: export ANTHROPIC_API_KEY=...
 ads-brief demo                  # --writer agent força o agente; --writer template, o template
 ```
+
+O `ant auth login` grava um perfil em `~/.config/anthropic/`, que o SDK e o `ads-brief` reconhecem.
+Não deixe `ANTHROPIC_API_KEY` definida e vazia: o SDK a usaria antes do perfil.
 
 Outros comandos:
 
@@ -47,7 +50,7 @@ ads-brief demo --end-date 2026-12-13 --seed 7 --scenario conversion_drop   # out
 ads-brief report --duckdb caminho/para/banco.duckdb [--week-ending 2026-12-13]
 ads-brief check-contract --duckdb caminho/para/banco.duckdb
 ads-brief eval --writer template    # linha de base, offline
-ads-brief eval --writer agent       # precisa de ANTHROPIC_API_KEY (custa tokens)
+ads-brief eval --writer agent       # precisa de credenciais (custa tokens)
 ```
 
 ### Com os dados do Framework-Meta-Ads
@@ -154,13 +157,15 @@ o investigou (funil ou série diária da campanha afetada), se passou no validad
 tentativa, e quanto custou (ferramentas, tokens, tempo).
 
 Também conta **destaques indevidos**: campanhas apontadas como risco (3ª frase do resumo, o ponto
-de atenção, ou alertas) sem efeito plantado nem alerta do SQL. As frases 1 e 2 do resumo contam o
-resultado e o que o explica, então citar ali a campanha que puxou o resultado não conta e, quando o agente falha na 1ª tentativa, **o tipo de erro** (número inexistente,
-fato não citado na frase, verbo contra o sinal, alerta faltando...). Cada caso guarda
+de atenção, ou alertas), citadas ou só nomeadas, sem efeito plantado nem alerta do SQL. As frases 1
+e 2 do resumo contam o resultado e o que o explica, então citar ali a campanha que puxou o
+resultado não conta. Quando o agente falha na 1ª tentativa, a avaliação registra **o tipo de
+erro** (número inexistente, fato não citado na frase, verbo contra o sinal, alerta faltando...). Cada caso guarda
 `relatorio.md` e `trace.json` em `cases/`, para ler o que o agente escreveu e consultou.
 
 Linha de base do template (6 cenários × 3 seeds): detecta 100% dos efeitos, mas só 75% aparecem no
-resumo ou nos alertas: o aumento de orçamento nunca chega lá. É a régua para o agente.
+resumo ou nos alertas: o aumento de orçamento nunca chega lá. É a régua para o agente. Os
+resultados do agente e cada ajuste do prompt ficam em [`evals/RESULTADOS.md`](evals/RESULTADOS.md).
 
 ```bash
 ads-brief eval --writer agent --compare                      # agente e template nos mesmos casos
@@ -184,15 +189,20 @@ da Anthropic.
    regra valer para mais de um workspace). Esses ids não são segredos.
 3. Em *Actions → Agent eval → Run workflow*, escolha cenários, seeds, esforço e modelo. Comece
    pequeno (`default`, 1 seed) para ver os tokens por caso antes de uma rodada completa.
-4. A comparação agente × template aparece no resumo do job; os relatórios de cada caso ficam no
-   artefato `agent-eval-N`. Se a autenticação falhar, o motivo aparece no histórico de
-   autenticação da federação, no Console.
+4. A comparação agente × template aparece no resumo do job e no log, junto com o resumo e os
+   alertas de cada caso e o motivo de cada parada do agente; os arquivos completos ficam no
+   artefato `agent-eval-N`. Se algum caso cair no template por erro de API, o job mostra um
+   aviso; se nenhum chegar ao agente, o job falha. O motivo de uma falha de autenticação aparece
+   no histórico da federação, no Console.
+
+Custo medido (6 casos, 1 seed): de US$ 0,30 a 0,40 com `claude-sonnet-5-5` e esforço `medium`;
+cerca de US$ 0,25 por caso com `claude-opus-5-5` e esforço `high`.
 
 ## Configuração
 
 | variável | padrão | efeito |
 |---|---|---|
-| `ANTHROPIC_API_KEY` | | ativa o agente (ou `ant auth login`, ou federação de identidade, como no workflow) |
+| `ANTHROPIC_API_KEY` | | ativa o agente (ou um perfil do `ant auth login`, ou federação de identidade, como no workflow) |
 | `ADS_BRIEF_MODEL` | `claude-opus-5-5` | modelo do agente |
 | `ADS_BRIEF_EFFORT` | `high` | esforço de raciocínio: `low`, `medium`, `high`, `xhigh`, `max` |
 | `ADS_BRIEF_MAX_TOOL_CALLS` | `20` | limite de consultas por relatório |

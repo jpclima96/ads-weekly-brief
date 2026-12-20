@@ -41,6 +41,16 @@ def resolve_writer(writer: str, settings: Settings, client: Any) -> str:
     return writer
 
 
+def _model_used(
+    mode: str, final_writer: str, settings: Settings, agent_result: AgentResult | None
+) -> str | None:
+    if mode != "agent":
+        return None
+    if final_writer == "agent" and agent_result is not None and agent_result.served_model:
+        return agent_result.served_model
+    return settings.model
+
+
 def generate_brief(
     db_path: str | Path,
     out_dir: str | Path | None = None,
@@ -88,7 +98,9 @@ def generate_brief(
             period=toolbox.period,
             writer=final_writer,
             generated_at=generated_at,
-            model=settings.model if mode == "agent" else None,
+            # The footer names the model that wrote: with the refusal fallback it may differ
+            # from the one requested.
+            model=_model_used(mode, final_writer, settings, agent_result),
             submit_attempts=agent_result.submit_attempts if agent_result else 0,
             fallback_reason=fallback_reason,
             calls=list(toolbox.calls),
@@ -98,6 +110,7 @@ def generate_brief(
             "writer": final_writer,
             "requested_writer": writer,
             "model": context.model,
+            "requested_model": settings.model if mode == "agent" else None,
             "effort": settings.effort if mode == "agent" else None,
             "generated_at": generated_at.isoformat(),
             "period": {k: v.isoformat() for k, v in toolbox.period.items()},

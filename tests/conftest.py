@@ -16,7 +16,7 @@ DEMO_END = date(2026, 12, 13)
 
 
 @pytest.fixture(autouse=True)
-def _offline(monkeypatch: pytest.MonkeyPatch) -> None:
+def _offline(monkeypatch: pytest.MonkeyPatch, tmp_path_factory: pytest.TempPathFactory) -> None:
     for name in (
         "ANTHROPIC_API_KEY",
         "ANTHROPIC_AUTH_TOKEN",
@@ -28,6 +28,8 @@ def _offline(monkeypatch: pytest.MonkeyPatch) -> None:
         "ADS_BRIEF_MODEL",
     ):
         monkeypatch.delenv(name, raising=False)
+    # A developer's `ant auth login` profile must not switch tests to the real agent.
+    monkeypatch.setenv("ANTHROPIC_CONFIG_DIR", str(tmp_path_factory.mktemp("anthropic-config")))
 
     def blocked(*args, **kwargs):
         raise RuntimeError("Os testes não podem acessar a rede.")
