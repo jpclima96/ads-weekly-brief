@@ -163,8 +163,9 @@ resultado não conta. Quando o agente falha na 1ª tentativa, a avaliação regi
 erro** (número inexistente, fato não citado na frase, verbo contra o sinal, alerta faltando...). Cada caso guarda
 `relatorio.md` e `trace.json` em `cases/`, para ler o que o agente escreveu e consultou.
 
-Linha de base do template (6 cenários × 3 seeds): detecta 100% dos efeitos, mas só 75% aparecem no
-resumo ou nos alertas: o aumento de orçamento nunca chega lá. É a régua para o agente. Os
+Linha de base do template (6 cenários × 3 seeds): detecta 100% dos efeitos e põe 100% no resumo ou
+nos alertas. Até a regra `spend_spike` (gasto da campanha +30% ou mais, com pelo menos R$ 500 na
+semana), o aumento de orçamento não chegava lá e o template ficava em 75%. É a régua para o agente. Os
 resultados do agente e cada ajuste do prompt ficam em [`evals/RESULTADOS.md`](evals/RESULTADOS.md).
 
 ```bash

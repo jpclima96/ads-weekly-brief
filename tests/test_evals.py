@@ -23,8 +23,9 @@ def test_template_baseline(tmp_path):
         "budget_boost",
         "tracking_gap",
     }
-    # The template never puts the budget boost in the summary or alerts: room for the agent.
-    assert summary["per_effect"]["budget_boost"]["highlighted"] == 0
+    # Every planted effect reaches the summary or the alerts; the budget boost through the
+    # spend_spike alert (before it, no rule flagged a jump in spend).
+    assert all(e["highlighted"] == 1 for e in summary["per_effect"].values())
     assert "Avaliação do redator: template" in (run_dir / "resumo.md").read_text()
     assert (run_dir / "cases" / "none-42" / "relatorio.md").exists()
     assert (run_dir / "cases" / "default-42" / "trace.json").exists()

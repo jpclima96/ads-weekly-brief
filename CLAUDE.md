@@ -71,7 +71,8 @@ Seções, nesta ordem:
    CPC, CPM), sempre semana atual vs anterior.
 3. **Campanhas que mais puxaram para cima e para baixo**: o ranking é feito no SQL.
 4. **Alertas**: por exemplo, divergência na reconciliação de conversões (server-side vs
-   plataforma), dias sem dados, campanha com gasto e sem conversão. A regra de cada alerta
+   plataforma), dias sem dados, CPA disparando, gasto da campanha em alta, campanha com gasto e
+   sem conversão. A regra de cada alerta
    (limiar) é aplicada no SQL.
 5. **Próximos passos**: cada item começa com "Sugestão:". Sugestão não é fato e não pode trazer
    número que não esteja nos fatos.

@@ -87,13 +87,20 @@ def test_alert_rules_are_applied_in_sql(toolbox):
         ("incomplete_data", "meta"),
         ("reconciliation_gap", "meta"),
         ("cpa_spike", "g-1"),
+        ("spend_spike", "g-1"),  # +50% spend
     }
 
 
 def test_thresholds_change_alerts(tiny_db):
     with Warehouse(tiny_db) as wh:
         tb = Toolbox(
-            wh, Thresholds(cpa_increase_pct=0.6, min_capture_rate=0.4, capture_drop_pp=0.5)
+            wh,
+            Thresholds(
+                cpa_increase_pct=0.6,
+                spend_increase_pct=0.6,
+                min_capture_rate=0.4,
+                capture_drop_pp=0.5,
+            ),
         )
         types = {a.alert_type for a in tb.triggered_alerts()}
     assert types == {"incomplete_data"}

@@ -87,7 +87,7 @@ class TemplateWriter:
         if alerts:
             third = f"O principal ponto de atenção é este: {self._alert_headline(alerts[0])}."
         else:
-            third = "Nenhum alerta foi disparado pelas regras de qualidade e reconciliação."
+            third = "Nenhum alerta foi disparado pelas regras em SQL nesta semana."
         return [first, second, third]
 
     def _channel(self, channel: str) -> ChannelNote:
@@ -163,6 +163,8 @@ class TemplateWriter:
             return f"{label} tem {ref(f['current'])} dias com dados na semana atual"
         if alert.alert_type == "cpa_spike":
             return f"o CPA de {alert.campaign_name} variou {ref(f['change_pct'])}"
+        if alert.alert_type == "spend_spike":
+            return f"o gasto de {alert.campaign_name} variou {ref(f['change_pct'])}"
         return f"{alert.campaign_name} gastou {ref(f['current'])} sem conversões"
 
     def _alert(self, alert: Alert) -> str:
@@ -192,10 +194,18 @@ class TemplateWriter:
                 f"CPA em alta em {name}: {ref(f['current'])} contra {ref(f['previous'])} na semana "
                 f"anterior ({ref(f['change_pct'])}), acima do limiar de alerta de {ref(f['threshold'])}."
             )
+        if alert.alert_type == "spend_spike":
+            return (
+                f"Gasto em alta em {name}: {ref(f['current'])} contra {ref(f['previous'])} na "
+                f"semana anterior ({ref(f['change_pct'])}), acima do limiar de alerta de "
+                f"{ref(f['threshold'])}. Confirme se o aumento foi planejado."
+            )
         return f"Gasto sem conversão em {name}: {ref(f['current'])} na semana atual, sem nenhuma conversão registrada."
 
     def _next_steps(self, alerts: list[Alert], movers_up: list[dict]) -> list[str]:
         steps: list[str] = []
+        cpa_alerted = {a.campaign_id for a in alerts if a.alert_type == "cpa_spike"}
+        spend_alerted = {a.campaign_id for a in alerts if a.alert_type == "spend_spike"}
         for alert in alerts:
             label = CHANNEL_LABELS.get(alert.channel or "", alert.channel or "")
             name = alert.campaign_name
@@ -227,11 +237,19 @@ class TemplateWriter:
                     steps.append(
                         f"Sugestão: investigar a alta de CPA em {name} antes de ampliar o investimento."
                     )
+            elif alert.alert_type == "spend_spike":
+                if alert.campaign_id in cpa_alerted:
+                    continue  # the CPA suggestion already covers this campaign
+                steps.append(
+                    f"Sugestão: confirmar se o aumento de gasto em {name} foi planejado e "
+                    "acompanhar se o CPA e o ROAS da campanha se sustentam com o novo volume."
+                )
             else:
                 steps.append(
                     f"Sugestão: pausar ou revisar {name}, que gastou sem converter nesta semana."
                 )
-        if movers_up:
+        # Never suggest more budget for a campaign whose spend jump is still to be confirmed.
+        if movers_up and movers_up[0]["campaign_id"] not in spend_alerted:
             steps.append(
                 f"Sugestão: avaliar ampliar aos poucos o orçamento de {movers_up[0]['campaign_name']}, "
                 "a campanha com a maior alta de receita da semana, acompanhando o ROAS."

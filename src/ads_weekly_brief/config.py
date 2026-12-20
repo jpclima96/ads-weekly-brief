@@ -18,6 +18,9 @@ class Thresholds:
     min_capture_rate: float = 0.70  # server-side / platform conversions below this -> alert
     capture_drop_pp: float = 0.05  # capture rate fell by more than 5 p.p. week over week
     cpa_increase_pct: float = 0.30  # campaign CPA up 30% or more -> alert
+    # Campaign spend up 30% or more -> alert (budget raised or pacing off). In the demo the
+    # largest natural week-over-week rise across 120 scenario x seed cases is about 28%.
+    spend_increase_pct: float = 0.30
     min_spend_for_alert: float = 500.0  # campaign alerts only above this weekly spend
     top_n: int = 3  # campaigns listed as top movers by default
 

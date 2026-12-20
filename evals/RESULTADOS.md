@@ -107,9 +107,66 @@ A partir daqui, uma campanha nomeada na 3ª frase ou nos alertas conta mesmo sem
 frase nomeava a g-0002 sem citar fato dela, então a linha de base teria 2 destaques indevidos, não
 1. As mudanças 1 a 3 continuam com 0.
 
+## Confirmação nas seeds de teste (seed 100) — mudanças 1 a 3 se mantêm
+
+Rodada: 6 cenários × seed 100, que não foi usada no ajuste. `claude-sonnet-5-5`, esforço `medium`,
+commit `f06a572`, com a régua de destaque que conta nomes sem citação.
+
+| métrica | linha de base (42) | mudança 3 (42) | **seed 100** | template (100) |
+|---|---|---|---|---|
+| efeitos detectados | 100% | 100% | **100%** | 100% |
+| efeitos no resumo ou nos alertas | 75% | 75% | **75%** | 75% |
+| efeitos investigados | 88% | 75% | **88%** | 100% |
+| válido na 1ª tentativa | 50% | 100% | **100%** | 100% |
+| caiu no template | 0% | 0% | **0%** | 0% |
+| destaques indevidos | 2 | 0 | **0** | 0 |
+| chamadas de ferramenta (média) | 9,0 | — | **8,2** | 12,8 |
+| fatos citados (média) | — | — | **36,3** | 85,0 |
+| tokens de entrada / saída (média) | 46.827 / 2.672 | 30.685 / 1.860 | **29.925 / 1.813** | 0 |
+| segundos (média) | 19,4 | 13,2 | **13,2** | 0,1 |
+| custo da rodada (estimado) | US$ 0,40 | US$ 0,29 | **US$ 0,27** | — |
+
+Os 6 casos enviaram o relatório na 1ª tentativa, sem nenhum erro do validador nem erro de API.
+As melhorias valem em seeds que o prompt não viu. O agente iguala o template em detecção e
+destaque com menos consultas e menos da metade dos fatos citados.
+
+O que não mudou: o `budget_boost` (m-0002) segue fora do resumo e dos alertas nos dois redatores
+(0 de 2), e o agente investigou esse efeito em 1 de 2 casos.
+
+## Mudança 4: alerta de gasto em alta (`spend_spike`) — regra no SQL, não no prompt
+
+Como o template também deixava o aumento de orçamento de fora, a lacuna estava nas regras: nada
+apontava um salto de gasto. Regra nova em `alerts.sql`: gasto da campanha com alta de 30% ou mais
+sobre a semana anterior, com pelo menos R$ 500 na semana (o mesmo piso dos outros alertas de
+campanha). O prompt não mudou: todo alerta já é obrigatório na seção de alertas.
+
+Limiar medido no demo antes de escolher: em 720 semanas-campanha sem efeito plantado (6 cenários
+× seeds 42–51 e 100–109), a maior alta natural de gasto foi de 28%, então nenhum alarme falso a 30%.
+No aumento de orçamento plantado, a alta foi de 24% a 71%: o alerta dispara em 38 de 40 casos (só a
+seed 49 fica abaixo, com 24%).
+
+Template, offline (as duas colunas rodam o mesmo código, antes e depois da regra):
+
+| efeito em destaque (resumo ou alertas) | seeds 42–44 antes | seeds 42–44 depois | seeds 100–102 antes | seeds 100–102 depois |
+|---|---|---|---|---|
+| budget_boost | 0/6 | **6/6** | 0/6 | **6/6** |
+| cpc_spike | 6/6 | 6/6 | 2/6 | **4/6** |
+| conversion_drop | 6/6 | 6/6 | 6/6 | 6/6 |
+| tracking_gap | 6/6 | 6/6 | 6/6 | 6/6 |
+| **total** | 75% | **100%** | 58% | **92%** |
+
+Destaques indevidos seguem em 0 e o template segue 100% válido. O cenário `none` continua sem
+nenhum alerta. A alta de CPC também ganha com a regra: com +35% de CPC o gasto da g-0002 sobe, e
+na seed 102 o CPA não chegava a +30% mas o gasto passou. Na seed 101, nem o CPA nem o gasto da
+g-0002 passam de 30%, e nenhuma regra dispara.
+
+No template, os próximos passos não repetem a campanha que já tem sugestão de CPA, e não sugerem
+ampliar o orçamento da campanha cujo salto de gasto ainda precisa ser confirmado.
+
+Agente: falta medir no workflow (seeds 42 e 100).
+
 ## Próximos passos
 
-1. Confirmar as três mudanças nas seeds de teste (`seed_start` 100), que não foram usadas no
-   ajuste, antes de mexer em mais coisa.
-2. Aumento de orçamento (`budget_boost`): nenhum dos dois redatores o põe no resumo, e o agente
-   quase não o investiga. É o próximo alvo de ajuste.
+1. Medir a mudança 4 com o agente: 6 cenários × seed 42 e depois × seed 100.
+2. Alta de CPC sem alerta (seed 101): o CPA da g-0002 subiu menos de 30%. Avaliar uma regra de CPC
+   em alta só se aparecer em mais seeds; não baixar limiares para encaixar uma seed.
