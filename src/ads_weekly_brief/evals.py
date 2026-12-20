@@ -35,6 +35,7 @@ from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
+from ads_weekly_brief.agent.loop import AnthropicMessages
 from ads_weekly_brief.config import Settings, load_settings
 from ads_weekly_brief.demo.generator import build_demo_database
 from ads_weekly_brief.demo.scenarios import SCENARIOS, Effect, get_scenario
@@ -416,10 +417,17 @@ def _run_cases(
     client_factory: Callable[[], Any] | None,
 ) -> list[CaseResult]:
     cases: list[CaseResult] = []
+    shared_client = None
+    if writer == "agent" and client_factory is None:
+        # One real client for the whole run. With workload identity federation each new
+        # client exchanges the identity token again, and a token already exchanged is
+        # refused; a shared client keeps its access token and refreshes it when it expires.
+        shared_client = AnthropicMessages(settings)
     with tempfile.TemporaryDirectory(prefix="ads-brief-eval-") as tmp:
         for name in names:
             for seed in seeds:
-                client = client_factory() if client_factory and writer == "agent" else None
+                use_factory = client_factory is not None and writer == "agent"
+                client = client_factory() if use_factory else shared_client
                 cases.append(
                     run_case(name, seed, writer, settings, Path(tmp), client, artifacts_dir)
                 )
