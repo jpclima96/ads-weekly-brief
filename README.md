@@ -153,8 +153,9 @@ cenários × seeds e mede se o relatório encontrou cada efeito, se o pôs no re
 o investigou (funil ou série diária da campanha afetada), se passou no validador na primeira
 tentativa, e quanto custou (ferramentas, tokens, tempo).
 
-Também conta **destaques indevidos** (campanhas no resumo ou nos alertas sem efeito plantado nem
-alerta do SQL) e, quando o agente falha na 1ª tentativa, **o tipo de erro** (número inexistente,
+Também conta **destaques indevidos**: campanhas apontadas como risco (3ª frase do resumo, o ponto
+de atenção, ou alertas) sem efeito plantado nem alerta do SQL. As frases 1 e 2 do resumo contam o
+resultado e o que o explica, então citar ali a campanha que puxou o resultado não conta e, quando o agente falha na 1ª tentativa, **o tipo de erro** (número inexistente,
 fato não citado na frase, verbo contra o sinal, alerta faltando...). Cada caso guarda
 `relatorio.md` e `trace.json` em `cases/`, para ler o que o agente escreveu e consultou.
 

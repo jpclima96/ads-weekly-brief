@@ -127,7 +127,7 @@ def test_spurious_highlights_and_first_try_errors(tmp_path, captured):
         campaign = next(c for c in sorted(tb.registry.entities) if c not in alerted)
         tb.get_funnel_breakdown(campaign_id=campaign)
         fact = tb.registry.by_key(f"campaign:{campaign}|spend|current_value")
-        report["summary"][0] = f"A campanha {campaign} gastou {fact.display} [{fact.id}]."
+        report["summary"][2] = f"A campanha {campaign} gastou {fact.display} [{fact.id}]."
         return message(tool_use("submit_report", report))
 
     run_dir = run_suite(
@@ -146,3 +146,28 @@ def test_spurious_highlights_and_first_try_errors(tmp_path, captured):
     assert data["summary"]["spurious_highlights"] == 1
     resumo = (run_dir / "resumo.md").read_text()
     assert "número que não existe nos fatos | 1" in resumo
+
+
+def test_campaign_driving_the_result_is_not_spurious(tmp_path, captured):
+    """Sentence 2 explains the result: naming a campaign there is not a risk highlight."""
+
+    def cites_top_mover(messages):
+        tb = captured["toolbox"]
+        report = _template_report(captured)
+        top = tb.rank_campaigns("conversion_value", "up", limit=1)["campaigns"][0]
+        campaign = top["campaign_id"]
+        tb.get_funnel_breakdown(campaign_id=campaign)
+        fact = tb.registry.by_key(f"campaign:{campaign}|spend|current_value")
+        report["summary"][1] = f"A campanha {campaign} gastou {fact.display} [{fact.id}]."
+        return message(tool_use("submit_report", report))
+
+    run_dir = run_suite(
+        "agent",
+        seeds=1,
+        scenarios=["none"],
+        out_dir=tmp_path,
+        client_factory=lambda: ScriptedClient([cites_top_mover]),
+    )
+    case = json.loads((run_dir / "results.json").read_text())["cases"][0]
+    assert case["writer"] == "agent" and case["first_try_valid"] is True
+    assert case["spurious_highlights"] == []

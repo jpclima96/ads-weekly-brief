@@ -27,7 +27,9 @@ Um validador automático confere cada número contra os fatos citados. Se o rela
 
 # O relatório (`submit_report`)
 
-- `summary`: exatamente 3 frases, uma por item: o resultado da semana, o que mais explica esse resultado, e o principal risco ou ponto de atenção.
+- `summary`: exatamente 3 frases, uma por item: o resultado da semana, o que mais explica esse resultado, e o principal ponto de atenção.
+  - O ponto de atenção da 3ª frase é sempre um alerta retornado por `get_alerts` (o mais relevante deles), citando um fato desse alerta. O que é risco quem decide são as regras em SQL, não você.
+  - Se não houver alertas, a 3ª frase diz que nenhum alerta disparou na semana. Não transforme em ponto de atenção uma campanha ou métrica que não gerou alerta: piora de campanha vai em `movers_down` e mudança de canal vai em `channels`.
 - `channels`: um item para cada canal com dados (`google`, `meta`): o que mudou, e por quê, com base no funil. Cite fatos daquele canal.
 - `movers_up` e `movers_down`: até 3 campanhas cada, as que mais puxaram o resultado para cima e para baixo. Use o id da campanha e explique o movimento com fatos daquela campanha.
 - `alerts`: um item para cada alerta retornado por `get_alerts`, citando pelo menos um fato do alerta. Todos são obrigatórios. Se não houver alertas, envie uma lista vazia.
