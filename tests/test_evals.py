@@ -2,7 +2,7 @@ import json
 
 import pytest
 
-from ads_weekly_brief import pipeline
+from ads_weekly_brief import evals, pipeline
 from ads_weekly_brief.config import Settings
 from ads_weekly_brief.evals import run_suite
 from ads_weekly_brief.template_writer import TemplateWriter
@@ -91,6 +91,25 @@ def test_agent_with_scripted_client_and_comparison(tmp_path, captured):
     assert (run_dir / "cases-template" / "tracking_gap-42" / "relatorio.md").exists()
     template = json.loads((run_dir / "results-template.json").read_text())
     assert template["writer"] == "template" and template["summary"]["cases"] == 1
+
+
+def test_real_client_is_shared_across_cases(tmp_path, captured, monkeypatch):
+    # With federation, a second client would exchange the same identity token again
+    # and be refused, so the run builds one real client for all cases.
+    def submit(messages):
+        return message(tool_use("submit_report", _template_report(captured)))
+
+    built = []
+
+    def fake_real_client(settings):
+        built.append(settings)
+        return ScriptedClient([submit, submit])
+
+    monkeypatch.setattr(evals, "AnthropicMessages", fake_real_client)
+    run_dir = run_suite("agent", seeds=2, scenarios=["none"], out_dir=tmp_path, settings=Settings())
+    cases = json.loads((run_dir / "results.json").read_text())["cases"]
+    assert len(built) == 1
+    assert [c["writer"] for c in cases] == ["agent", "agent"]
 
 
 def test_spurious_highlights_and_first_try_errors(tmp_path, captured):
