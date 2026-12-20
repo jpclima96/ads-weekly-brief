@@ -132,15 +132,26 @@ def score_effect(effect: Effect, result: BriefResult) -> EffectScore:
     return EffectScore(effect.name, bool(evidence), highlighted, diagnosed, evidence)
 
 
+# Where the report flags something as a risk: the summary's third sentence (the point of
+# attention) and the alerts. Sentences 1 and 2 report the result and what drove it, so
+# naming the campaign that drove it there is not a highlight.
+RISK_SECTIONS = ("resumo[3]", "alertas")
+
+
 def spurious_highlights(scenario: str, result: BriefResult) -> list[str]:
-    """Campaigns in the summary or alerts with no planted effect and no SQL alert."""
+    """Campaigns flagged as a risk (summary sentence 3 or alerts) with no planted effect
+    and no SQL alert."""
     planted = {e.campaign_id for e in get_scenario(scenario).effects if e.campaign_id}
     alerted = {a["campaign_id"] for a in result.trace.get("alerts", []) if a["campaign_id"]}
-    cited = cited_by_section(result)
-    highlighted = {
-        f.campaign_id for s in HIGHLIGHT_SECTIONS for f in cited.get(s, []) if f.campaign_id
-    }
-    return sorted(highlighted - planted - alerted)
+    registry = result.context.registry
+    flagged = set()
+    for section, text in result.report.texts():
+        if section == RISK_SECTIONS[0] or _section(section) in RISK_SECTIONS[1:]:
+            for fact_id in CITATION.findall(text):
+                fact = registry.get(fact_id)
+                if fact is not None and fact.campaign_id:
+                    flagged.add(fact.campaign_id)
+    return sorted(flagged - planted - alerted)
 
 
 def _first_issue_kinds(result: BriefResult) -> dict[str, int]:
