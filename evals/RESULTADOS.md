@@ -107,9 +107,34 @@ A partir daqui, uma campanha nomeada na 3ª frase ou nos alertas conta mesmo sem
 frase nomeava a g-0002 sem citar fato dela, então a linha de base teria 2 destaques indevidos, não
 1. As mudanças 1 a 3 continuam com 0.
 
+## Confirmação nas seeds de teste (seed 100) — mudanças 1 a 3 se mantêm
+
+Rodada: 6 cenários × seed 100, que não foi usada no ajuste. `claude-sonnet-5-5`, esforço `medium`,
+commit `f06a572`, com a régua de destaque que conta nomes sem citação.
+
+| métrica | linha de base (42) | mudança 3 (42) | **seed 100** | template (100) |
+|---|---|---|---|---|
+| efeitos detectados | 100% | 100% | **100%** | 100% |
+| efeitos no resumo ou nos alertas | 75% | 75% | **75%** | 75% |
+| efeitos investigados | 88% | 75% | **88%** | 100% |
+| válido na 1ª tentativa | 50% | 100% | **100%** | 100% |
+| caiu no template | 0% | 0% | **0%** | 0% |
+| destaques indevidos | 2 | 0 | **0** | 0 |
+| chamadas de ferramenta (média) | 9,0 | — | **8,2** | 12,8 |
+| fatos citados (média) | — | — | **36,3** | 85,0 |
+| tokens de entrada / saída (média) | 46.827 / 2.672 | 30.685 / 1.860 | **29.925 / 1.813** | 0 |
+| segundos (média) | 19,4 | 13,2 | **13,2** | 0,1 |
+| custo da rodada (estimado) | US$ 0,40 | US$ 0,29 | **US$ 0,27** | — |
+
+Os 6 casos enviaram o relatório na 1ª tentativa, sem nenhum erro do validador nem erro de API.
+As melhorias valem em seeds que o prompt não viu. O agente iguala o template em detecção e
+destaque com menos consultas e menos da metade dos fatos citados.
+
+O que não mudou: o `budget_boost` (m-0002) segue fora do resumo e dos alertas nos dois redatores
+(0 de 2), e o agente investigou esse efeito em 1 de 2 casos.
+
 ## Próximos passos
 
-1. Confirmar as três mudanças nas seeds de teste (`seed_start` 100), que não foram usadas no
-   ajuste, antes de mexer em mais coisa.
-2. Aumento de orçamento (`budget_boost`): nenhum dos dois redatores o põe no resumo, e o agente
-   quase não o investiga. É o próximo alvo de ajuste.
+1. Aumento de orçamento (`budget_boost`): como o template também não o destaca, a lacuna está nas
+   regras de alerta, não no prompt. Não há alerta para um salto de gasto, então nada obriga o
+   relatório a apontá-lo.
