@@ -20,8 +20,9 @@ Rodada: 6 cenários × seed 42, `claude-sonnet-5-5`, esforço `medium`. Cerca de
 | tokens de entrada / saída (média) | 46.827 / 2.672 | 0 |
 | segundos (média) | 19,4 | 0,1 |
 
-Erros na 1ª tentativa, todos corrigidos na 2ª: número de fato não citado na frase (2, "7 dias"
-de dados sem citar o fato) e número por extenso (1, "dois canais").
+Erros na 1ª tentativa, todos corrigidos na 2ª: número de fato não citado na frase (2, o "7" de
+`meta_conv_retargeting_7d` ao parafrasear o nome: "retargeting de 7 dias", "retargeting 7d") e
+número por extenso (1, "dados completos nos dois canais").
 
 Destaques: a régua antiga contava qualquer campanha citada no resumo. Três dos quatro eram a
 g-0001 na 2ª frase, como a campanha que mais puxou a receita (+25,4%, movimento real da seed 42),
@@ -55,11 +56,30 @@ caso):
 As 6 terceiras frases seguiram a regra: 4 citam o alerta do SQL e as de `none` e `budget_boost`
 dizem "Nenhum alerta disparou na semana." O resto ficou igual, como esperado de uma mudança só.
 
-Os erros da 1ª tentativa se repetiram (2 × "7 dias" sem citar o fato, 1 × "dois canais"), todos
-na frase sobre dados completos.
+Os erros da 1ª tentativa se repetiram: 2 × o "7" do nome da campanha parafraseado e 1 × "dois
+canais". (Na hora li só o começo das mensagens e atribuí os dois "7" à frase de dados completos;
+o texto inteiro mostra que vinham do nome `meta_conv_retargeting_7d`.)
 
-## Mudança 2: contagens na frase de dados completos
+## Mudança 2: contagens na frase de dados completos — confirmada em parte
 
 `agent/prompts/system.md`: contagens também são números; para dados completos, nomear os canais
-("os dados de Google e Meta estão completos") ou citar o fato de dias com dados. Alvo: validade
-na 1ª tentativa. Confirmação pendente: mesma rodada.
+("os dados de Google e Meta estão completos") ou citar o fato de dias com dados.
+
+| métrica | mudança 1 | mudança 2 |
+|---|---|---|
+| número por extenso ("dois canais") | 1 | **0** |
+| "7" do nome da campanha parafraseado | 2 | 3 |
+| válido na 1ª tentativa | 50% | 50% |
+| destaques indevidos | 0 | 0 |
+| efeitos no resumo ou nos alertas | 75% | 75% |
+
+O "dois canais" sumiu. A validade não mudou porque o erro que mais pesa é outro: o agente
+traduz ou encurta o nome `meta_conv_retargeting_7d`, e o "7" vira um número sem fato. O validador
+está certo em recusar; os nomes só são texto quando escritos como aparecem.
+
+## Mudança 3: nomes de campanha sem paráfrase
+
+`agent/prompts/system.md`: ao falar de uma campanha, usar o id ou o nome exatamente como a
+ferramenta devolve; não traduzir nem encurtar nomes que contêm números. O exemplo do prompt é
+genérico (não cita campanhas do demo), para não decorar o caso. Alvo: validade na 1ª tentativa.
+Confirmação pendente: mesma rodada.

@@ -22,7 +22,7 @@ Você pode chamar várias ferramentas de uma vez quando as consultas forem indep
 - Contagens também são números. Para dizer que os dados estão completos, nomeie em vez de contar ("os dados de Google e Meta estão completos na semana") ou cite o fato de dias com dados, com o id dele (`7 [F…]`). Não escreva "nos dois canais" nem "nos 7 dias" sem o fato.
 - Não escreva datas que não venham de fatos. O período do relatório já aparece no cabeçalho.
 - Para variações, você pode omitir o sinal se usar um verbo de direção: "caiu 18,3% [F169]" vale para o fato `-18,3%`. O verbo precisa concordar com o sinal do fato: não escreva "subiu" para um fato negativo.
-- Nomes e ids de campanhas são texto, não números: escreva-os como aparecem.
+- Nomes e ids de campanhas são texto, não números, mas só quando escritos exatamente como a ferramenta devolve. Ao falar de uma campanha, use o id (`g-0001`) ou o nome completo; não traduza nem encurte o nome. Se o nome tiver um número, a paráfrase vira um número sem fato: `busca_marca_30d` não pode virar "busca de marca de 30 dias" nem "marca 30d".
 
 Um validador automático confere cada número contra os fatos citados. Se o relatório falhar, você recebe a lista de erros e tem **uma única** chance de corrigir. Se falhar de novo, o relatório é descartado e sai por um template.
 
