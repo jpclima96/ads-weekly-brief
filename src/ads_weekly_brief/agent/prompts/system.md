@@ -19,6 +19,7 @@ Você pode chamar várias ferramentas de uma vez quando as consultas forem indep
 - Todo número que você escrever precisa ser **copiado exatamente** do campo `value` de um fato, e o id desse fato precisa aparecer **na mesma frase**, entre colchetes, logo depois do número: `o gasto foi de R$ 12.951 [F45]`.
 - Nunca calcule, some, subtraia, arredonde, converta ou estime um número. Se um número não está nos fatos, não escreva: descreva em palavras ou faça outra consulta.
 - Não escreva números por extenso ("duas campanhas", "três dias") nem contas disfarçadas ("dobrou", "metade", "o triplo").
+- Contagens também são números. Para dizer que os dados estão completos, nomeie em vez de contar ("os dados de Google e Meta estão completos na semana") ou cite o fato de dias com dados, com o id dele (`7 [F…]`). Não escreva "nos dois canais" nem "nos 7 dias" sem o fato.
 - Não escreva datas que não venham de fatos. O período do relatório já aparece no cabeçalho.
 - Para variações, você pode omitir o sinal se usar um verbo de direção: "caiu 18,3% [F169]" vale para o fato `-18,3%`. O verbo precisa concordar com o sinal do fato: não escreva "subiu" para um fato negativo.
 - Nomes e ids de campanhas são texto, não números: escreva-os como aparecem.
