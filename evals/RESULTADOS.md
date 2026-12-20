@@ -163,10 +163,35 @@ g-0002 passam de 30%, e nenhuma regra dispara.
 No template, os próximos passos não repetem a campanha que já tem sugestão de CPA, e não sugerem
 ampliar o orçamento da campanha cujo salto de gasto ainda precisa ser confirmado.
 
-Agente: falta medir no workflow (seeds 42 e 100).
+### Agente com a regra nova (seed 100)
+
+Rodada: 6 cenários × seed 100, `claude-sonnet-5-5`, esforço `medium`, branch do PR (`dbf05c9`).
+A coluna "antes" é a rodada de confirmação da seed 100, sem a regra. Ela foi repetida por engano
+na mesma seed e no mesmo código, e as métricas saíram iguais, o que mostra pouca variação de uma
+execução para outra.
+
+| métrica | antes (seed 100) | **com `spend_spike`** | template |
+|---|---|---|---|
+| efeitos no resumo ou nos alertas | 75% | **100%** | 100% |
+| budget_boost em destaque | 0/2 | **2/2** | 2/2 |
+| efeitos investigados | 88% | 88% | 100% |
+| válido na 1ª tentativa | 100% | 100% | 100% |
+| caiu no template | 0% | 0% | 0% |
+| destaques indevidos | 0 | 0 | 0 |
+| chamadas de ferramenta (média) | 8,2 | 7,8 | 12,8 |
+| tokens de entrada / saída (média) | 29.925 / 1.813 | 36.115 / 1.817 | 0 |
+| custo da rodada (estimado) | US$ 0,27 | US$ 0,27 | — |
+
+No `budget_boost`, a 3ª frase do resumo passou a ser o alerta ("O alerta de gasto em alta
+disparou na campanha m-0002, que gastou R$ 928 contra R$ 619 na semana anterior"), e a seção de
+alertas traz a alta de 49,9% e o limiar. Os 6 relatórios passaram no validador de primeira. Os
+tokens de entrada subiram porque há mais alertas e fatos para ler, mas o custo ficou igual
+(a maior parte vem do cache).
+
+Falta a seed 42 para fechar o protocolo.
 
 ## Próximos passos
 
-1. Medir a mudança 4 com o agente: 6 cenários × seed 42 e depois × seed 100.
+1. Medir a mudança 4 com o agente na seed 42 (a seed 100 já está acima).
 2. Alta de CPC sem alerta (seed 101): o CPA da g-0002 subiu menos de 30%. Avaliar uma regra de CPC
    em alta só se aparecer em mais seeds; não baixar limiares para encaixar uma seed.
