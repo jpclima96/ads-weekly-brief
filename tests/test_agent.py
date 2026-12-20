@@ -78,6 +78,8 @@ def test_invalid_then_valid(toolbox):
     assert feedback["is_error"] is True
     assert "R$ 999.999" in feedback["content"]
     assert "última tentativa" in feedback["content"]
+    assert [len(a) > 0 for a in result.attempt_issues] == [True, False]
+    assert {i.kind for i in result.attempt_issues[0]} == {"invented_number"}
 
 
 def test_two_invalid_submissions_give_up(toolbox):
@@ -96,6 +98,7 @@ def test_malformed_submission_is_a_validation_error(toolbox):
     result, client = run(toolbox, steps)
     assert result.ok
     assert "lista" in last_tool_results(client.requests[1]["messages"])[0]["content"]
+    assert result.attempt_issues[0][0].kind == "format"
 
 
 def test_api_error_stops_the_loop(toolbox):
@@ -155,20 +158,34 @@ def test_max_turns(toolbox):
 
 
 class _RecordingSDK:
+    """Imitates client.beta.messages.stream(...) as a context manager."""
+
     def __init__(self):
         self.kwargs: dict[str, Any] = {}
         self.beta = self
         self.messages = self
+        self.closed = False
 
-    def create(self, **kwargs):
+    def stream(self, **kwargs):
         self.kwargs = kwargs
-        return "ok"
+        return self
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        self.closed = True
+        return False
+
+    def get_final_message(self):
+        return message(text("ok"))
 
 
 def test_real_client_request_shape():
     sdk = _RecordingSDK()
     settings = load_settings({"ADS_BRIEF_MODEL": "modelo-x", "ADS_BRIEF_EFFORT": "medium"})
-    AnthropicMessages(settings, client=sdk).create(system="s", tools=[], messages=[])
+    response = AnthropicMessages(settings, client=sdk).create(system="s", tools=[], messages=[])
+    assert response.content[0].text == "ok" and sdk.closed
     kw = sdk.kwargs
     assert kw["model"] == "modelo-x"
     assert kw["output_config"] == {"effort": "medium"}
@@ -183,8 +200,16 @@ def test_real_client_request_shape():
 
 def test_settings_from_env():
     s = load_settings({})
-    assert s.model == "claude-opus-5-5" and not s.has_api_key
-    assert load_settings({"ANTHROPIC_API_KEY": "x"}).has_api_key
+    assert s.model == "claude-opus-5-5" and not s.has_credentials
+    assert load_settings({"ANTHROPIC_API_KEY": "x"}).has_credentials
+    assert not load_settings({"ANTHROPIC_API_KEY": " "}).has_credentials
+    federation = {
+        "ANTHROPIC_FEDERATION_RULE_ID": "fdrl_x",
+        "ANTHROPIC_ORGANIZATION_ID": "org",
+        "ANTHROPIC_IDENTITY_TOKEN_FILE": "/tmp/jwt",
+    }
+    assert load_settings(federation).has_credentials
+    assert not load_settings({**federation, "ANTHROPIC_IDENTITY_TOKEN_FILE": ""}).has_credentials
     assert not load_settings({"ADS_BRIEF_REFUSAL_FALLBACK": "0"}).refusal_fallback
     with pytest.raises(ValueError):
         load_settings({"ADS_BRIEF_EFFORT": "turbo"})

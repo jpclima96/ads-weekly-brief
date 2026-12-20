@@ -94,8 +94,12 @@ def cmd_eval(args: argparse.Namespace) -> int:
     from ads_weekly_brief.evals import run_suite
 
     settings = load_settings()
-    if args.writer == "agent" and not settings.has_api_key:
-        print("A avaliação do agente precisa de ANTHROPIC_API_KEY.", file=sys.stderr)
+    if args.writer == "agent" and not settings.has_credentials:
+        print(
+            "A avaliação do agente precisa de credenciais da API: ANTHROPIC_API_KEY ou "
+            "federação de identidade (veja o README).",
+            file=sys.stderr,
+        )
         return 2
     path = run_suite(
         writer=args.writer,
@@ -103,6 +107,8 @@ def cmd_eval(args: argparse.Namespace) -> int:
         scenarios=args.scenarios,
         out_dir=Path(args.out),
         settings=settings,
+        seed_start=args.seed_start,
+        compare=args.compare,
     )
     print(f"Resultados: {path}", file=sys.stderr)
     return 0
@@ -113,7 +119,7 @@ def _writer_args(p: argparse.ArgumentParser) -> None:
         "--writer",
         choices=WRITERS,
         default="auto",
-        help="auto: agente se houver ANTHROPIC_API_KEY, senão template",
+        help="auto: agente se houver credenciais da API, senão template",
     )
     p.add_argument("--out", default=str(DEFAULT_OUT), help="pasta de saída (padrão: out/)")
     p.add_argument(
@@ -161,6 +167,17 @@ def build_parser() -> argparse.ArgumentParser:
     p = sub.add_parser("eval", help="avalia o redator nos cenários do demo")
     p.add_argument("--writer", choices=["agent", "template"], default="agent")
     p.add_argument("--seeds", type=int, default=3)
+    p.add_argument(
+        "--seed-start",
+        type=int,
+        default=42,
+        help="primeira seed (42-44 para ajustar o prompt; 100+ para confirmar)",
+    )
+    p.add_argument(
+        "--compare",
+        action="store_true",
+        help="roda também o template nos mesmos casos e escreve comparacao.md",
+    )
     p.add_argument("--scenarios", nargs="*", default=None, help="padrão: todos")
     p.add_argument("--out", default="evals/results")
     p.set_defaults(func=cmd_eval)

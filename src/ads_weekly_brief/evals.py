@@ -11,12 +11,16 @@ generate the brief and score:
   who skims the report would see it;
 - diagnosis: the writer looked deeper at the affected entity (funnel or daily
   series of the campaign, or the reconciliation check for tracking);
+- precision: campaigns put in the summary or alerts that have neither a planted
+  effect nor an SQL alert ("spurious highlights");
 - validity: the report passed the validator on the first submission, and did
-  not fall back to the template;
+  not fall back to the template; failures are counted by kind;
 - cost: tool calls, tokens and latency.
 
-The template writer runs offline and is the baseline. The agent needs an API
-key (or an injected client factory, as in the tests).
+The template writer runs offline and is the baseline: with `compare=True` it runs
+on the same cases and `comparacao.md` puts both side by side. The agent needs an
+API key (or an injected client factory, as in the tests). Seeds 42-44 are for
+tuning the prompt; confirm a change on unseen seeds (seed_start=100).
 """
 
 from __future__ import annotations
@@ -35,7 +39,7 @@ from ads_weekly_brief.config import Settings, load_settings
 from ads_weekly_brief.demo.generator import build_demo_database
 from ads_weekly_brief.demo.scenarios import SCENARIOS, Effect, get_scenario
 from ads_weekly_brief.facts import Fact, format_number
-from ads_weekly_brief.pipeline import BriefResult, generate_brief
+from ads_weekly_brief.pipeline import BriefResult, generate_brief, write_outputs
 
 EVAL_END_DATE = date(2026, 12, 13)
 EVAL_GENERATED_AT = datetime(2026, 12, 14, 8, 0)
@@ -68,6 +72,8 @@ class CaseResult:
     output_tokens: int
     seconds: float
     stop: str | None = None
+    spurious_highlights: list[str] = field(default_factory=list)  # campaign ids
+    first_issue_kinds: dict[str, int] = field(default_factory=dict)  # 1st submit failures
 
     @property
     def detection_rate(self) -> float | None:
@@ -125,6 +131,27 @@ def score_effect(effect: Effect, result: BriefResult) -> EffectScore:
     return EffectScore(effect.name, bool(evidence), highlighted, diagnosed, evidence)
 
 
+def spurious_highlights(scenario: str, result: BriefResult) -> list[str]:
+    """Campaigns in the summary or alerts with no planted effect and no SQL alert."""
+    planted = {e.campaign_id for e in get_scenario(scenario).effects if e.campaign_id}
+    alerted = {a["campaign_id"] for a in result.trace.get("alerts", []) if a["campaign_id"]}
+    cited = cited_by_section(result)
+    highlighted = {
+        f.campaign_id for s in HIGHLIGHT_SECTIONS for f in cited.get(s, []) if f.campaign_id
+    }
+    return sorted(highlighted - planted - alerted)
+
+
+def _first_issue_kinds(result: BriefResult) -> dict[str, int]:
+    agent = result.agent
+    if agent is None or not agent.attempt_issues:
+        return {}
+    counts: dict[str, int] = {}
+    for issue in agent.attempt_issues[0]:
+        counts[issue.kind] = counts.get(issue.kind, 0) + 1
+    return dict(sorted(counts.items()))
+
+
 def score_case(scenario: str, seed: int, result: BriefResult, seconds: float) -> CaseResult:
     agent = result.agent
     usage = agent.usage if agent else {}
@@ -150,6 +177,8 @@ def score_case(scenario: str, seed: int, result: BriefResult, seconds: float) ->
         output_tokens=usage.get("output_tokens", 0),
         seconds=round(seconds, 2),
         stop=agent.stop if agent else None,
+        spurious_highlights=spurious_highlights(scenario, result),
+        first_issue_kinds=_first_issue_kinds(result),
     )
 
 
@@ -160,7 +189,9 @@ def run_case(
     settings: Settings,
     workdir: Path,
     client: Any = None,
+    artifacts_dir: Path | None = None,
 ) -> CaseResult:
+    """One scenario x seed. With artifacts_dir, keeps the report and trace for reading."""
     db = workdir / f"{scenario}-{seed}.duckdb"
     build_demo_database(db, end=EVAL_END_DATE, seed=seed, scenario=scenario)
     start = time.perf_counter()
@@ -171,12 +202,23 @@ def run_case(
         client=client,
         generated_at=EVAL_GENERATED_AT,
     )
-    return score_case(scenario, seed, result, time.perf_counter() - start)
+    seconds = time.perf_counter() - start
+    if artifacts_dir is not None:
+        write_outputs(result, artifacts_dir / f"{scenario}-{seed}")
+    return score_case(scenario, seed, result, seconds)
 
 
 def _mean(values: Iterable[float]) -> float | None:
     values = list(values)
     return round(sum(values) / len(values), 3) if values else None
+
+
+def _sum_kinds(items: Iterable[dict[str, int]]) -> dict[str, int]:
+    total: dict[str, int] = {}
+    for item in items:
+        for kind, n in item.items():
+            total[kind] = total.get(kind, 0) + n
+    return dict(sorted(total.items()))
 
 
 def summarize(cases: list[CaseResult]) -> dict[str, Any]:
@@ -197,6 +239,8 @@ def summarize(cases: list[CaseResult]) -> dict[str, Any]:
         "diagnosis_rate": _mean(float(e.diagnosed) for e in effects),
         "first_try_valid_rate": _mean(float(c.first_try_valid) for c in cases),
         "fallback_rate": _mean(float(c.fallback) for c in cases),
+        "spurious_highlights": sum(len(c.spurious_highlights) for c in cases),
+        "first_issue_kinds": _sum_kinds(c.first_issue_kinds for c in cases),
         "mean_tool_calls": _mean(c.tool_calls for c in cases),
         "mean_facts_cited": _mean(c.facts_cited for c in cases),
         "mean_input_tokens": _mean(c.input_tokens for c in cases),
@@ -227,6 +271,7 @@ def summary_markdown(writer: str, summary: dict[str, Any], cases: list[CaseResul
         f"| efeitos investigados | {_pct(summary['diagnosis_rate'])} |",
         f"| válido na 1ª tentativa | {_pct(summary['first_try_valid_rate'])} |",
         f"| caiu no template | {_pct(summary['fallback_rate'])} |",
+        f"| destaques indevidos (total) | {summary['spurious_highlights']} |",
         f"| chamadas de ferramenta (média) | {_num(summary['mean_tool_calls'])} |",
         f"| fatos citados (média) | {_num(summary['mean_facts_cited'])} |",
         f"| tokens de entrada (média) | {_num(summary['mean_input_tokens'])} |",
@@ -246,8 +291,9 @@ def summary_markdown(writer: str, summary: dict[str, Any], cases: list[CaseResul
         "",
         "## Casos",
         "",
-        "| cenário | seed | redator | detectados | em destaque | tentativas | ferramentas |",
-        "|---|---|---|---|---|---|---|",
+        "| cenário | seed | redator | detectados | em destaque | indevidos | tentativas "
+        "| ferramentas |",
+        "|---|---|---|---|---|---|---|---|",
     ]
     for c in cases:
         found = sum(e.detected for e in c.effects)
@@ -255,9 +301,144 @@ def summary_markdown(writer: str, summary: dict[str, Any], cases: list[CaseResul
         n = len(c.effects)
         lines.append(
             f"| {c.scenario} | {c.seed} | {c.writer} | {found}/{n} | {top}/{n} "
-            f"| {c.submit_attempts} | {c.tool_calls} |"
+            f"| {_ids(c.spurious_highlights)} | {c.submit_attempts} | {c.tool_calls} |"
         )
+    lines += _issue_kinds_lines(summary["first_issue_kinds"])
     return "\n".join(lines) + "\n"
+
+
+ISSUE_KIND_LABELS = {
+    "invented_number": "número que não existe nos fatos",
+    "uncited_number": "número de um fato não citado na frase",
+    "unknown_fact": "id de fato inexistente",
+    "number_words": "número por extenso ou conta implícita",
+    "direction": "verbo contra o sinal da variação",
+    "missing_alert": "alerta obrigatório faltando",
+    "structure": "estrutura (resumo, canais, campanhas, sugestões)",
+    "format": "formato do envio",
+}
+
+
+def _ids(values: list[str]) -> str:
+    return ", ".join(values) if values else "—"
+
+
+def _issue_kinds_lines(kinds: dict[str, int]) -> list[str]:
+    if not kinds:
+        return []
+    lines = ["", "## Erros na 1ª tentativa", "", "| tipo | ocorrências |", "|---|---|"]
+    for kind, n in sorted(kinds.items(), key=lambda kv: -kv[1]):
+        lines.append(f"| {ISSUE_KIND_LABELS.get(kind, kind)} | {n} |")
+    return lines
+
+
+COMPARE_ROWS = (
+    ("efeitos detectados", "detection_rate", _pct),
+    ("efeitos no resumo ou nos alertas", "highlight_rate", _pct),
+    ("efeitos investigados", "diagnosis_rate", _pct),
+    ("válido na 1ª tentativa", "first_try_valid_rate", _pct),
+    ("caiu no template", "fallback_rate", _pct),
+    ("destaques indevidos (total)", "spurious_highlights", str),
+    ("chamadas de ferramenta (média)", "mean_tool_calls", _num),
+    ("fatos citados (média)", "mean_facts_cited", _num),
+    ("tokens de entrada (média)", "mean_input_tokens", _num),
+    ("tokens de saída (média)", "mean_output_tokens", _num),
+    ("segundos (média)", "mean_seconds", _num),
+)
+
+
+def comparison_markdown(
+    meta: dict[str, Any],
+    agent: tuple[dict[str, Any], list[CaseResult]],
+    template: tuple[dict[str, Any], list[CaseResult]],
+) -> str:
+    (a_sum, a_cases), (t_sum, t_cases) = agent, template
+    lines = [
+        "# Agente × template",
+        "",
+        f"Modelo: {meta['model']}, esforço: {meta['effort']}. Data final do demo: "
+        f"{EVAL_END_DATE:%d/%m/%Y}. Casos: {a_sum['cases']} (seeds {meta['seeds']}).",
+        "",
+        "| métrica | agente | template |",
+        "|---|---|---|",
+    ]
+    for label, key, fmt in COMPARE_ROWS:
+        lines.append(f"| {label} | {fmt(a_sum[key])} | {fmt(t_sum[key])} |")
+    lines += [
+        "",
+        "## Por efeito (detectado / em destaque / investigado)",
+        "",
+        "| efeito | casos | agente | template |",
+        "|---|---|---|---|",
+    ]
+    for name in sorted(set(a_sum["per_effect"]) | set(t_sum["per_effect"])):
+        a = a_sum["per_effect"].get(name, {})
+        t = t_sum["per_effect"].get(name, {})
+
+        def cell(e: dict[str, Any]) -> str:
+            if not e:
+                return "—"
+            return f"{e['detected']} / {e['highlighted']} / {e['diagnosed']}"
+
+        lines.append(f"| {name} | {a.get('cases', t.get('cases', 0))} | {cell(a)} | {cell(t)} |")
+    lines += [
+        "",
+        "## Casos",
+        "",
+        "| cenário | seed | redator do agente | em destaque (agente / template) "
+        "| indevidos do agente | tentativas | ferramentas |",
+        "|---|---|---|---|---|---|---|",
+    ]
+    baseline = {(c.scenario, c.seed): c for c in t_cases}
+    for c in a_cases:
+        t = baseline.get((c.scenario, c.seed))
+        n = len(c.effects)
+        top_a = sum(e.highlighted for e in c.effects)
+        top_t = sum(e.highlighted for e in t.effects) if t else 0
+        lines.append(
+            f"| {c.scenario} | {c.seed} | {c.writer} | {top_a}/{n} / {top_t}/{n} "
+            f"| {_ids(c.spurious_highlights)} | {c.submit_attempts} | {c.tool_calls} |"
+        )
+    lines += _issue_kinds_lines(a_sum["first_issue_kinds"])
+    lines += [
+        "",
+        "Leia os relatórios de cada caso em `cases/` (agente) e `cases-template/` (template).",
+    ]
+    return "\n".join(lines) + "\n"
+
+
+def _run_cases(
+    writer: str,
+    names: list[str],
+    seeds: list[int],
+    settings: Settings,
+    artifacts_dir: Path,
+    client_factory: Callable[[], Any] | None,
+) -> list[CaseResult]:
+    cases: list[CaseResult] = []
+    with tempfile.TemporaryDirectory(prefix="ads-brief-eval-") as tmp:
+        for name in names:
+            for seed in seeds:
+                client = client_factory() if client_factory and writer == "agent" else None
+                cases.append(
+                    run_case(name, seed, writer, settings, Path(tmp), client, artifacts_dir)
+                )
+    return cases
+
+
+def _write_results(
+    path: Path, writer: str, settings: Settings, summary: dict[str, Any], cases: list[CaseResult]
+) -> None:
+    payload = {
+        "writer": writer,
+        "model": settings.model if writer == "agent" else None,
+        "effort": settings.effort if writer == "agent" else None,
+        "end_date": EVAL_END_DATE.isoformat(),
+        "seeds": sorted({c.seed for c in cases}),
+        "summary": summary,
+        "cases": [asdict(c) | {"detection_rate": c.detection_rate} for c in cases],
+    }
+    path.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
 def run_suite(
@@ -267,32 +448,41 @@ def run_suite(
     out_dir: Path,
     settings: Settings | None = None,
     client_factory: Callable[[], Any] | None = None,
+    seed_start: int = 42,
+    compare: bool = False,
 ) -> Path:
-    """Run scenarios × seeds and write results.json and resumo.md. Returns the run folder."""
+    """Run scenarios x seeds; write results.json, resumo.md and the reports of each case.
+
+    With compare=True (agent only), the template runs on the same cases too, and
+    comparacao.md puts both side by side. Returns the run folder.
+    """
     settings = settings or load_settings()
     names = scenarios or sorted(SCENARIOS)
     for name in names:
         get_scenario(name)  # fail fast on typos
-    cases: list[CaseResult] = []
-    with tempfile.TemporaryDirectory(prefix="ads-brief-eval-") as tmp:
-        for name in names:
-            for seed in range(42, 42 + seeds):
-                client = client_factory() if client_factory else None
-                cases.append(run_case(name, seed, writer, settings, Path(tmp), client))
+    if seeds < 1:
+        raise ValueError("seeds precisa ser pelo menos 1.")
+    seed_list = list(range(seed_start, seed_start + seeds))
 
-    summary = summarize(cases)
     run_dir = out_dir / f"{writer}-{datetime.now():%Y%m%d-%H%M%S}"
     run_dir.mkdir(parents=True, exist_ok=True)
-    payload = {
-        "writer": writer,
-        "model": settings.model if writer == "agent" else None,
-        "effort": settings.effort if writer == "agent" else None,
-        "end_date": EVAL_END_DATE.isoformat(),
-        "summary": summary,
-        "cases": [asdict(c) | {"detection_rate": c.detection_rate} for c in cases],
-    }
-    (run_dir / "results.json").write_text(
-        json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
-    )
+    cases = _run_cases(writer, names, seed_list, settings, run_dir / "cases", client_factory)
+    summary = summarize(cases)
+    _write_results(run_dir / "results.json", writer, settings, summary, cases)
     (run_dir / "resumo.md").write_text(summary_markdown(writer, summary, cases), encoding="utf-8")
+
+    if compare and writer != "template":
+        t_cases = _run_cases(
+            "template", names, seed_list, settings, run_dir / "cases-template", None
+        )
+        t_summary = summarize(t_cases)
+        _write_results(run_dir / "results-template.json", "template", settings, t_summary, t_cases)
+        meta = {
+            "model": settings.model,
+            "effort": settings.effort,
+            "seeds": f"{seed_list[0]}–{seed_list[-1]}",
+        }
+        (run_dir / "comparacao.md").write_text(
+            comparison_markdown(meta, (summary, cases), (t_summary, t_cases)), encoding="utf-8"
+        )
     return run_dir

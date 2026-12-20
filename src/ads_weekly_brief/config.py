@@ -29,13 +29,26 @@ class Settings:
     max_tool_calls: int = 20
     max_turns: int = 30
     refusal_fallback: bool = True
-    has_api_key: bool = False
+    has_credentials: bool = False  # API key, auth token, profile or federation
     thresholds: Thresholds = field(default_factory=Thresholds)
 
 
 def _int(env: Mapping[str, str], name: str, default: int) -> int:
     raw = env.get(name, "").strip()
     return int(raw) if raw else default
+
+
+def has_credentials(env: Mapping[str, str]) -> bool:
+    """True when the SDK has a way to authenticate (same sources it reads, minus disk profiles)."""
+
+    def present(name: str) -> bool:
+        return bool(env.get(name, "").strip())
+
+    if any(present(n) for n in ("ANTHROPIC_API_KEY", "ANTHROPIC_AUTH_TOKEN", "ANTHROPIC_PROFILE")):
+        return True
+    federation = present("ANTHROPIC_FEDERATION_RULE_ID") and present("ANTHROPIC_ORGANIZATION_ID")
+    token = present("ANTHROPIC_IDENTITY_TOKEN_FILE") or present("ANTHROPIC_IDENTITY_TOKEN")
+    return federation and token
 
 
 def load_settings(env: Mapping[str, str] | None = None) -> Settings:
@@ -45,7 +58,10 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
     ADS_BRIEF_EFFORT           low | medium | high | xhigh | max (default high)
     ADS_BRIEF_MAX_TOOL_CALLS   agent query budget (default 20)
     ADS_BRIEF_REFUSAL_FALLBACK "0" disables the server-side refusal fallback
-    ANTHROPIC_API_KEY          only its presence is read here; the SDK reads the value
+    Credentials: only their presence is read here; the SDK reads the values.
+    ANTHROPIC_API_KEY | ANTHROPIC_AUTH_TOKEN | ANTHROPIC_PROFILE, or workload identity
+    federation (ANTHROPIC_FEDERATION_RULE_ID + ANTHROPIC_ORGANIZATION_ID + an identity
+    token in ANTHROPIC_IDENTITY_TOKEN_FILE or ANTHROPIC_IDENTITY_TOKEN), as in GitHub Actions.
     """
     env = os.environ if env is None else env
     effort = env.get("ADS_BRIEF_EFFORT", "high").strip() or "high"
@@ -56,5 +72,5 @@ def load_settings(env: Mapping[str, str] | None = None) -> Settings:
         effort=effort,
         max_tool_calls=_int(env, "ADS_BRIEF_MAX_TOOL_CALLS", 20),
         refusal_fallback=env.get("ADS_BRIEF_REFUSAL_FALLBACK", "1").strip() != "0",
-        has_api_key=bool(env.get("ANTHROPIC_API_KEY", "").strip()),
+        has_credentials=has_credentials(env),
     )

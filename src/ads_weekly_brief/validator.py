@@ -57,6 +57,9 @@ DOWN_WORDS = re.compile(
 class Issue:
     section: str
     message: str
+    # unknown_fact | uncited_number | invented_number | number_words | direction |
+    # missing_alert | structure | format
+    kind: str = "structure"
 
     def __str__(self) -> str:
         return f"[{self.section}] {self.message}"
@@ -97,7 +100,9 @@ def _check_sentence(
     for fact_id in ids:
         fact = registry.get(fact_id)
         if fact is None:
-            issues.append(Issue(section, f"O fato {fact_id} não existe: «{sentence}»"))
+            issues.append(
+                Issue(section, f"O fato {fact_id} não existe: «{sentence}»", "unknown_fact")
+            )
         else:
             facts.append(fact)
 
@@ -115,6 +120,7 @@ def _check_sentence(
                     section,
                     f"O número «{token}» não é de nenhum fato citado nesta frase. Ele aparece em "
                     f"{hint}: cite o fato certo na mesma frase. Frase: «{sentence}»",
+                    "uncited_number",
                 )
             )
         else:
@@ -124,6 +130,7 @@ def _check_sentence(
                     section,
                     f"O número «{token}» não existe nos fatos (fatos citados: {cited}). Copie o "
                     f"valor exatamente como está no fato ou remova o número. Frase: «{sentence}»",
+                    "invented_number",
                 )
             )
 
@@ -134,6 +141,7 @@ def _check_sentence(
                 section,
                 f"Não escreva números por extenso nem contas implícitas («{match.group(0)}»): "
                 f"use apenas valores dos fatos, citados. Frase: «{sentence}»",
+                "number_words",
             )
         )
 
@@ -151,6 +159,7 @@ def _check_sentence(
                         section,
                         f"O texto fala em {word}, mas {fact.id} ({fact.label}) é {fact.display}. "
                         f"Trecho: «{clause.strip()}»",
+                        "direction",
                     )
                 )
 
@@ -234,6 +243,7 @@ def validate_report(
                     "alertas",
                     f"O alerta '{alert.alert_type}' ({scope}) é obrigatório: descreva-o na seção "
                     f"de alertas citando pelo menos um destes fatos: {options}.",
+                    "missing_alert",
                 )
             )
     return issues

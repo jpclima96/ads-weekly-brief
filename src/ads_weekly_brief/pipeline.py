@@ -37,7 +37,7 @@ def resolve_writer(writer: str, settings: Settings, client: Any) -> str:
     if writer not in WRITERS:
         raise ValueError(f"writer inválido: {writer!r} (use {', '.join(WRITERS)})")
     if writer == "auto":
-        return "agent" if (settings.has_api_key or client is not None) else "template"
+        return "agent" if (settings.has_credentials or client is not None) else "template"
     return writer
 
 
@@ -105,6 +105,10 @@ def generate_brief(
                 {"name": c.name, "arguments": c.arguments, "facts": c.fact_ids, "error": c.error}
                 for c in toolbox.calls
             ],
+            "alerts": [
+                {"type": a.alert_type, "channel": a.channel, "campaign_id": a.campaign_id}
+                for a in toolbox.triggered_alerts()
+            ],
             "agent": None
             if agent_result is None
             else {
@@ -114,6 +118,10 @@ def generate_brief(
                 "turns": agent_result.turns,
                 "usage": agent_result.usage,
                 "issues": [str(i) for i in agent_result.issues],
+                "attempt_issues": [
+                    [{"kind": i.kind, "section": i.section, "message": i.message} for i in attempt]
+                    for attempt in agent_result.attempt_issues
+                ],
                 "error": agent_result.error,
                 "transcript": agent_result.transcript,
             },
