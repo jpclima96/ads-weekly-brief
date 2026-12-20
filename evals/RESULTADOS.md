@@ -35,8 +35,31 @@ Antes, com `claude-opus-5-5`, esforço `high` (`default` e `none`, seed 42; cerc
 caso): 0% de fallback, 1 de 2 válido na 1ª tentativa ("dois canais"), e no `none` a 3ª frase
 elegeu a g-0002 (CPA em alta) como ponto de atenção sem alerta.
 
-## Mudança 1: ponto de atenção vem dos alertas
+## Mudança 1: ponto de atenção vem dos alertas — confirmada
 
 `agent/prompts/system.md`: a 3ª frase do resumo é sempre um alerta de `get_alerts`; sem alertas,
-ela diz que nenhum alerta disparou. Confirmação pendente: mesma rodada (6 cenários × seed 42,
-Sonnet 5.5, `medium`).
+ela diz que nenhum alerta disparou.
+
+Mesma rodada da linha de base (6 cenários × seed 42, Sonnet 5.5, `medium`, cerca de US$ 0,06 por
+caso):
+
+| métrica | linha de base | mudança 1 |
+|---|---|---|
+| destaques indevidos (régua nova) | 1 | **0** |
+| efeitos no resumo ou nos alertas | 75% | 75% |
+| efeitos investigados | 88% | 88% |
+| válido na 1ª tentativa | 50% | 50% |
+| caiu no template | 0% | 0% |
+| tokens de entrada / saída (média) | 46.827 / 2.672 | 38.350 / 2.705 |
+
+As 6 terceiras frases seguiram a regra: 4 citam o alerta do SQL e as de `none` e `budget_boost`
+dizem "Nenhum alerta disparou na semana." O resto ficou igual, como esperado de uma mudança só.
+
+Os erros da 1ª tentativa se repetiram (2 × "7 dias" sem citar o fato, 1 × "dois canais"), todos
+na frase sobre dados completos.
+
+## Mudança 2: contagens na frase de dados completos
+
+`agent/prompts/system.md`: contagens também são números; para dados completos, nomear os canais
+("os dados de Google e Meta estão completos") ou citar o fato de dias com dados. Alvo: validade
+na 1ª tentativa. Confirmação pendente: mesma rodada.
