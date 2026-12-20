@@ -47,11 +47,12 @@ jobs:
       contents: read
       id-token: write  # lets the job request its OIDC token for the federation exchange
     env:
-      SCENARIOS: ${{ inputs.scenarios }}
-      SEEDS: ${{ inputs.seeds }}
-      SEED_START: ${{ inputs.seed_start }}
-      ADS_BRIEF_EFFORT: ${{ inputs.effort }}
-      ADS_BRIEF_MODEL: ${{ inputs.model }}
+      # Raw form values; "Check inputs" trims them and exports the clean names.
+      RAW_SCENARIOS: ${{ inputs.scenarios }}
+      RAW_SEEDS: ${{ inputs.seeds }}
+      RAW_SEED_START: ${{ inputs.seed_start }}
+      RAW_EFFORT: ${{ inputs.effort }}
+      RAW_MODEL: ${{ inputs.model }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -61,10 +62,27 @@ jobs:
       - run: pip install -e .
       - name: Check inputs
         run: |
-          [[ "$SEEDS" =~ ^[1-9][0-9]?$ ]] || { echo "seeds inválido: $SEEDS"; exit 1; }
-          [[ "$SEED_START" =~ ^[0-9]{1,6}$ ]] || { echo "seed_start inválido: $SEED_START"; exit 1; }
-          [[ "$SCENARIOS" =~ ^[a-z_\ ]+$ ]] || { echo "cenários inválidos: $SCENARIOS"; exit 1; }
-          [[ -z "$ADS_BRIEF_MODEL" || "$ADS_BRIEF_MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "modelo inválido"; exit 1; }
+          # Pasting on a phone often adds spaces or line breaks at the ends: trim them,
+          # and collapse runs of whitespace inside the scenario list.
+          clean() { printf '%s' "$1" | tr -s '[:space:]' ' ' | sed -e 's/^ //' -e 's/ $//'; }
+          SCENARIOS=$(clean "$RAW_SCENARIOS")
+          SEEDS=$(clean "$RAW_SEEDS")
+          SEED_START=$(clean "$RAW_SEED_START")
+          EFFORT=$(clean "$RAW_EFFORT")
+          MODEL=$(clean "$RAW_MODEL")
+          [[ "$SEEDS" =~ ^[1-9][0-9]?$ ]] || { echo "seeds inválido: «$SEEDS»"; exit 1; }
+          [[ "$SEED_START" =~ ^[0-9]{1,6}$ ]] || { echo "seed_start inválido: «$SEED_START»"; exit 1; }
+          [[ "$SCENARIOS" =~ ^[a-z_\ ]+$ ]] || { echo "cenários inválidos: «$SCENARIOS»"; exit 1; }
+          [[ "$EFFORT" =~ ^[a-z]+$ ]] || { echo "esforço inválido: «$EFFORT»"; exit 1; }
+          [[ -z "$MODEL" || "$MODEL" =~ ^[a-z0-9.-]+$ ]] || { echo "modelo inválido: «$MODEL»"; exit 1; }
+          {
+            echo "SCENARIOS=$SCENARIOS"
+            echo "SEEDS=$SEEDS"
+            echo "SEED_START=$SEED_START"
+            echo "ADS_BRIEF_EFFORT=$EFFORT"
+            if [[ -n "$MODEL" ]]; then echo "ADS_BRIEF_MODEL=$MODEL"; fi
+          } >> "$GITHUB_ENV"
+          echo "Cenários: $SCENARIOS | seeds: $SEEDS a partir de $SEED_START | esforço: $EFFORT | modelo: ${MODEL:-padrão}"
       - name: Configure Anthropic federation
         env:
           RULE_ID: ${{ vars.ANTHROPIC_FEDERATION_RULE_ID }}
